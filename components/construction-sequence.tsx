@@ -70,7 +70,7 @@ async function decodeFrame(index: number): Promise<FrameSource> {
 }
 
 export function ConstructionSequence() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hudRef = useRef<HTMLDivElement>(null);
@@ -402,7 +402,7 @@ export function ConstructionSequence() {
       });
       ScrollTrigger.refresh();
     },
-    { scope: sectionRef, dependencies: [locale] },
+    { scope: sectionRef },
   );
 
   useEffect(() => {
@@ -425,9 +425,9 @@ export function ConstructionSequence() {
           <div className="max-w-[min(100%,36rem)]">
             <p className="mono text-[10px] uppercase leading-4 text-[#8FAAD0] md:text-[11px]">{t.hero.kicker}</p>
             <h1 className="display mt-3 text-[2.6rem] font-extralight leading-[1.16] tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:mt-4 md:text-7xl">
-              HMZ S.R.L.
+              HMZ Edile
             </h1>
-            <div className="relative mt-4 h-[4.4rem] max-w-xl overflow-hidden pb-[0.18em] pt-[0.08em] md:mt-5 md:h-[7.4rem]">
+            <div className="relative mt-4 h-[5.8rem] max-w-xl overflow-hidden pb-[0.22em] pt-[0.1em] md:mt-5 md:h-[8.8rem]">
               {t.sequence.phases.map((item, index) => (
                 <p
                   key={item.code}

@@ -103,7 +103,7 @@ export function WorksGallery() {
   const supporting = items.slice(1);
 
   return (
-    <section id="opere" ref={sectionRef} className="scroll-mt-32 bg-[#071426] py-28 md:py-36">
+    <section id="servizi" ref={sectionRef} className="scroll-mt-32 bg-[#071426] py-28 md:py-36">
       <div className="site-shell">
         <div className="arch-grid items-end">
           <div className="col-span-12 md:col-span-7">
@@ -133,22 +133,22 @@ export function WorksGallery() {
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061121]/78 via-[#061121]/18 to-transparent p-5 md:p-8">
             <p className="mono text-[10px] uppercase text-[#8FAAD0]">
-              01 · {lead.year} · {lead.typology}
+              01 · {lead.typology}
             </p>
             <h3 className="display mt-2 text-3xl leading-[1.16] text-white md:text-5xl">{lead.title}</h3>
             <p className="mt-1 text-sm text-[#DCE8F8]">{lead.place}</p>
           </div>
         </button>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {supporting.map((item, index) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setOpenIndex(index + 1)}
-              className={`work-window group relative overflow-hidden rounded-[28px] text-left ${index === 1 ? "md:mb-10" : ""}`}
+              className="work-window group relative overflow-hidden rounded-[28px] text-left"
             >
-              <div className={`relative overflow-hidden ${index === 0 ? "aspect-[5/4] md:aspect-[4/3]" : "aspect-[4/5] md:aspect-[3/4]"}`}>
+              <div className="relative aspect-[5/4] overflow-hidden md:aspect-[4/3]">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -159,7 +159,7 @@ export function WorksGallery() {
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061121]/82 to-transparent p-5">
                 <p className="mono text-[10px] uppercase text-[#8FAAD0]">
-                  {String(index + 2).padStart(2, "0")} · {item.year} · {item.typology}
+                  {String(index + 2).padStart(2, "0")} · {item.typology}
                 </p>
                 <h3 className="display mt-2 text-2xl leading-[1.16] text-white md:text-3xl">{item.title}</h3>
                 <p className="mt-1 text-sm text-[#DCE8F8]">{item.place}</p>
@@ -178,7 +178,7 @@ export function WorksGallery() {
             <div className="relative min-h-[42vh] flex-1 bg-[#10294C]">
               <Image src={active.image} alt={active.title} fill className="object-cover" sizes="60vw" />
             </div>
-            <div className="lightbox-copy flex w-full flex-col justify-between p-6 min-[900px]:w-[380px] min-[900px]:p-8">
+            <div className="lightbox-copy flex w-full flex-col justify-between overflow-y-auto p-6 min-[900px]:w-[380px] min-[900px]:p-8">
               <div>
                 <div className="flex items-center justify-between">
                   <p className="mono text-[11px] text-[#60A5FA]">
@@ -189,9 +189,7 @@ export function WorksGallery() {
                   </button>
                 </div>
                 <h3 className="display mt-6 text-4xl leading-[1.16] text-white">{active.title}</h3>
-                <p className="mt-2 text-sm text-[#8FAAD0]">
-                  {active.place} · {active.year}
-                </p>
+                <p className="mt-2 text-sm text-[#8FAAD0]">{active.place}</p>
                 <p className="mt-6 text-sm leading-7 text-[#DCE8F8]">{active.summary}</p>
                 <ul className="mt-6 space-y-2">
                   {active.specs.map((spec) => (

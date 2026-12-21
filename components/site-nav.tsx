@@ -5,9 +5,7 @@ import { FlagSwitcher } from "@/components/flag-switcher";
 import { useLanguage } from "@/components/language-provider";
 
 const SECTIONS = [
-  { id: "cantiere", key: "sequence" as const },
-  { id: "manifesto", key: "manifesto" as const },
-  { id: "opere", key: "works" as const },
+  { id: "servizi", key: "works" as const },
   { id: "metodo", key: "method" as const },
   { id: "preventivo", key: "quote" as const },
 ];
@@ -15,7 +13,7 @@ const SECTIONS = [
 export function SiteNav({ onQuote }: { onQuote: () => void }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("cantiere");
+  const [active, setActive] = useState("servizi");
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -80,7 +78,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
             onClick={() => setOpen((value) => !value)}
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#60A5FA]" />
-            <span className="display truncate text-[12px] font-normal tracking-[0.08em] md:text-[13px]">HMZ S.R.L.</span>
+            <span className="display truncate text-[12px] font-normal tracking-[0.08em] md:text-[13px]">HMZ Edile</span>
           </button>
 
           <div

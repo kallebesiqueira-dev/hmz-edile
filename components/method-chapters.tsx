@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/language-provider";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function MethodChapters() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -68,7 +68,7 @@ export function MethodChapters() {
         pin,
         scrub: 0.4,
         onUpdate: (self) => {
-          const next = Math.min(2, Math.floor(self.progress * 3));
+          const next = Math.min(3, Math.floor(self.progress * 4));
           setActive(next);
         },
       });
@@ -83,7 +83,7 @@ export function MethodChapters() {
         },
       );
     },
-    { scope: rootRef, dependencies: [locale] },
+    { scope: rootRef },
   );
 
   const chapter = t.method.chapters[active] ?? t.method.chapters[0];
@@ -92,7 +92,7 @@ export function MethodChapters() {
     <section
       id="metodo"
       ref={rootRef}
-      className={`relative scroll-mt-32 bg-[#0B1E38] ${reducedMotion ? "" : "min-[900px]:h-[320vh]"}`}
+      className={`relative scroll-mt-32 bg-[#0B1E38] ${reducedMotion ? "" : "min-[900px]:h-[400vh]"}`}
     >
       <div className="method-pin min-[900px]:flex min-[900px]:h-screen min-[900px]:items-center">
         <div className="site-shell w-full py-28 min-[900px]:py-0">
@@ -106,7 +106,7 @@ export function MethodChapters() {
             <div className="relative">
               <div className="absolute bottom-2 left-1/2 top-2 w-px -translate-x-1/2 bg-white/10" />
               <div className="method-progress absolute bottom-2 left-1/2 top-2 w-px origin-top -translate-x-1/2 bg-[#60A5FA]" />
-              <div className="relative flex h-full min-h-[280px] flex-col justify-between py-2">
+              <div className="relative flex h-full min-h-[320px] flex-col justify-between py-2">
                 {t.method.chapters.map((item, index) => (
                   <p
                     key={item.code}

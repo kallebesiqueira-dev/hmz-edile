@@ -1,18 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/components/language-provider";
-import {
-  computeQuote,
-  formatEuro,
-  type FinishId,
-  type InterventionId,
-  type ModuleId,
-  type QuoteConfig,
-} from "@/lib/quote";
+import { BUSINESS, mailtoHref, whatsappHref } from "@/lib/contact";
+import { isServiceId, type QuoteConfig, type ServiceId } from "@/lib/quote";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -26,11 +20,6 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
   const { locale, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
-  const minRef = useRef<HTMLSpanElement>(null);
-  const maxRef = useRef<HTMLSpanElement>(null);
-  const monthsRef = useRef<HTMLSpanElement>(null);
-  const result = useMemo(() => computeQuote(config), [config]);
-  const previous = useRef(result);
 
   useGSAP(
     () => {
@@ -68,45 +57,18 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
     { scope: sectionRef },
   );
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const from = previous.current;
-    previous.current = result;
-    const write = (min: number, max: number, months: number) => {
-      if (minRef.current) minRef.current.textContent = formatEuro(Math.round(min), locale);
-      if (maxRef.current) maxRef.current.textContent = formatEuro(Math.round(max), locale);
-      if (monthsRef.current) monthsRef.current.textContent = `${Math.round(months)} ${t.quote.months}`;
-    };
+  const selected = t.works.items.filter((item) => isServiceId(item.id) && config.services.includes(item.id));
+  const summary =
+    selected.length > 0 ? selected.map((item) => item.title).join(" · ") : t.quote.empty;
+  const message =
+    locale === "it"
+      ? `Buongiorno, vorrei un sopralluogo e un preventivo per: ${selected.map((item) => item.title).join(", ") || "un intervento"}.`
+      : `Hello, I would like a site visit and a quote for: ${selected.map((item) => item.title).join(", ") || "a job"}.`;
 
-    if (reduced) {
-      write(result.min, result.max, result.months);
-      return;
-    }
-
-    const proxy = { min: from.min, max: from.max, months: from.months };
-    const tween = gsap.to(proxy, {
-      min: result.min,
-      max: result.max,
-      months: result.months,
-      duration: 0.7,
-      ease: "power3.out",
-      onUpdate: () => write(proxy.min, proxy.max, proxy.months),
-    });
-
-    if (plateRef.current) {
-      gsap.fromTo(plateRef.current, { y: 10, scale: 0.985 }, { y: 0, scale: 1, duration: 0.45, ease: "power3.out" });
-    }
-
-    return () => {
-      tween.kill();
-    };
-  }, [locale, result, t.quote.months]);
-
-  const toggleModule = (id: ModuleId) => {
-    const exists = config.modules.includes(id);
+  const toggleService = (id: ServiceId) => {
+    const exists = config.services.includes(id);
     onChange({
-      ...config,
-      modules: exists ? config.modules.filter((item) => item !== id) : [...config.modules, id],
+      services: exists ? config.services.filter((item) => item !== id) : [...config.services, id],
     });
   };
 
@@ -124,83 +86,22 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
           <div className="glass-card rounded-[32px] p-6 md:p-8">
             <fieldset>
               <legend className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.typeLabel}</legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {t.quote.types.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onChange({ ...config, intervention: item.id as InterventionId })}
-                    className={`rounded-2xl border px-4 py-3 text-left text-sm ${
-                      config.intervention === item.id
-                        ? "border-[#60A5FA] bg-white text-[#071426]"
-                        : "border-white/14 bg-[#10294C]/60 text-[#DCE8F8]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="mt-8">
-              <div className="flex items-center justify-between">
-                <label htmlFor="area" className="mono text-[11px] uppercase text-[#8FAAD0]">
-                  {t.quote.areaLabel}
-                </label>
-                <span className="mono text-sm text-white">{config.area} m²</span>
-              </div>
-              <input
-                id="area"
-                type="range"
-                min={80}
-                max={2500}
-                step={10}
-                value={config.area}
-                onChange={(event) => onChange({ ...config, area: Number(event.target.value) })}
-                className="mt-4 w-full accent-[#3B82F6]"
-              />
-              <div className="mono mt-2 flex justify-between text-[10px] text-[#8FAAD0]">
-                <span>80 m²</span>
-                <span>2.500 m²</span>
-              </div>
-            </div>
-
-            <fieldset className="mt-8">
-              <legend className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.finishLabel}</legend>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {t.quote.finishes.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onChange({ ...config, finish: item.id as FinishId })}
-                    className={`rounded-full border px-4 py-2 text-sm ${
-                      config.finish === item.id
-                        ? "border-white bg-white text-[#071426]"
-                        : "border-white/14 bg-[#10294C] text-[#DCE8F8]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="mt-8">
-              <legend className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.modulesLabel}</legend>
               <div className="mt-3 grid gap-2">
-                {t.quote.modules.map((item) => {
-                  const active = config.modules.includes(item.id as ModuleId);
+                {t.works.items.map((item) => {
+                  const active = isServiceId(item.id) && config.services.includes(item.id);
                   return (
                     <button
                       key={item.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => toggleModule(item.id as ModuleId)}
+                      onClick={() => {
+                        if (isServiceId(item.id)) toggleService(item.id);
+                      }}
                       className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm ${
                         active ? "border-[#60A5FA] bg-[#10294C] text-white" : "border-white/14 bg-[#0B1E38] text-[#DCE8F8]"
                       }`}
                     >
-                      <span>{item.label}</span>
+                      <span>{item.title}</span>
                       <span className={`h-2.5 w-2.5 rounded-full ${active ? "bg-[#3B82F6]" : "bg-white/15"}`} />
                     </button>
                   );
@@ -211,29 +112,9 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
 
           <div ref={plateRef} className="rounded-[32px] border border-white/14 bg-[#10294C] p-6 text-white md:p-8">
             <p className="mono text-[11px] uppercase tracking-[0.16em] text-[#8FAAD0]">{t.quote.plateRef}</p>
-            <div className="mt-8 space-y-6">
-              <div>
-                <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.estimate}</p>
-                <p className="mono mt-2 text-2xl text-white md:text-3xl">
-                  <span ref={minRef}>{formatEuro(result.min, locale)}</span>
-                  {" – "}
-                  <span ref={maxRef}>{formatEuro(result.max, locale)}</span>
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.duration}</p>
-                  <p className="mono mt-2 text-xl text-white">
-                    <span ref={monthsRef}>
-                      {result.months} {t.quote.months}
-                    </span>
-                  </p>
-                </div>
-                <div>
-                  <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.energy}</p>
-                  <p className="mono mt-2 text-xl text-white">{result.energyClass}</p>
-                </div>
-              </div>
+            <div className="mt-8">
+              <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.summary}</p>
+              <p className="mt-3 text-base leading-7 text-white">{summary}</p>
             </div>
             <button
               type="button"
@@ -242,6 +123,25 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
             >
               {t.quote.request}
             </button>
+            <div className="mt-4 grid gap-2">
+              <a
+                href={whatsappHref(message)}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/20 px-5 py-3 text-center text-sm text-white"
+              >
+                {t.quote.whatsapp}
+              </a>
+              <a href={`tel:${BUSINESS.phoneTel}`} className="rounded-full border border-white/20 px-5 py-3 text-center text-sm text-white">
+                {t.quote.phone} · {BUSINESS.phoneDisplay}
+              </a>
+              <a
+                href={mailtoHref(t.quote.request, message)}
+                className="rounded-full border border-white/20 px-5 py-3 text-center text-sm text-white"
+              >
+                {t.quote.email} · {BUSINESS.email}
+              </a>
+            </div>
             <p className="mt-4 text-xs leading-5 text-[#8FAAD0]">{t.quote.disclaimer}</p>
           </div>
         </div>

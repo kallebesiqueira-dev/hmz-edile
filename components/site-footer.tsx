@@ -5,18 +5,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/components/language-provider";
+import { BUSINESS, whatsappHref } from "@/lib/contact";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const NAV_LINKS = [
-  { href: "#cantiere", key: "sequence" as const },
-  { href: "#opere", key: "works" as const },
+  { href: "#servizi", key: "works" as const },
   { href: "#metodo", key: "method" as const },
   { href: "#preventivo", key: "quote" as const },
 ];
 
 export function SiteFooter({ onQuote }: { onQuote: () => void }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const rootRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -42,6 +42,11 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
+
+  const whatsappMessage =
+    locale === "it"
+      ? "Buongiorno, vorrei un sopralluogo e un preventivo."
+      : "Hello, I would like a site visit and a quote.";
 
   return (
     <footer ref={rootRef} className="bg-[#071426] text-[#DCE8F8]">
@@ -76,7 +81,7 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
       <div className="border-t border-white/14">
         <div className="site-shell grid gap-12 py-16 md:grid-cols-3 md:gap-10 md:py-20">
           <div>
-            <p className="display text-2xl font-light tracking-[0.06em] text-white">HMZ S.R.L.</p>
+            <p className="display text-2xl font-light leading-[1.16] tracking-[0.04em] text-white">{BUSINESS.legalName}</p>
             <p className="mt-4 max-w-xs text-sm leading-6 text-[#DCE8F8]">{t.footer.positioning}</p>
             <p className="mono mt-5 text-[11px] uppercase tracking-[0.14em] text-[#8FAAD0]">{t.footer.credentials}</p>
           </div>
@@ -95,13 +100,7 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
           <div>
             <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.footer.contactTitle}</p>
             <address className="mt-5 not-italic">
-              <p className="text-sm leading-6 text-[#DCE8F8]">
-                {t.footer.addressLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </p>
+              <p className="text-sm leading-6 text-[#DCE8F8]">{t.footer.area}</p>
               <p className="mt-4 text-sm leading-6">
                 <a href={`mailto:${t.footer.email}`} className="text-[#DCE8F8] transition hover:text-white">
                   {t.footer.email}
@@ -112,7 +111,16 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
                   {t.footer.phone}
                 </a>
               </p>
-              <p className="mt-4 text-sm leading-6 text-[#8FAAD0]">{t.footer.hours}</p>
+              <p className="mt-1 text-sm leading-6">
+                <a
+                  href={whatsappHref(whatsappMessage)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#DCE8F8] transition hover:text-white"
+                >
+                  {t.footer.whatsapp}
+                </a>
+              </p>
             </address>
           </div>
         </div>
@@ -120,11 +128,7 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
 
       <div className="border-t border-white/14">
         <div className="site-shell flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#8FAAD0]">
-            {t.footer.copy}
-            <span className="mx-2 text-white/25">·</span>
-            {t.footer.legal}
-          </p>
+          <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#8FAAD0]">{t.footer.copy}</p>
           <button
             type="button"
             onClick={scrollToTop}

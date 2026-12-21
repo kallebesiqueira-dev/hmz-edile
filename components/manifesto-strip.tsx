@@ -37,31 +37,13 @@ export function ManifestoStrip() {
         ease: "power3.out",
         scrollTrigger: { trigger: root, start: "top 72%" },
       });
-
-      root.querySelectorAll<HTMLElement>("[data-metric]").forEach((node) => {
-        const target = Number(node.dataset.metric ?? "0");
-        const suffix = node.dataset.suffix ?? "";
-        const display = node.dataset.display;
-        if (display) {
-          gsap.from(node, {
-            y: 24,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: { trigger: node, start: "top 88%" },
-          });
-          return;
-        }
-        const proxy = { value: 0 };
-        gsap.to(proxy, {
-          value: target,
-          duration: 1.4,
-          ease: "power3.out",
-          scrollTrigger: { trigger: node, start: "top 88%" },
-          onUpdate: () => {
-            node.textContent = `${Math.round(proxy.value)}${suffix}`;
-          },
-        });
+      gsap.from("[data-metric]", {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.7,
+        stagger: 0.06,
+        ease: "power3.out",
+        scrollTrigger: { trigger: root, start: "top 70%" },
       });
     },
     { scope: rootRef },
@@ -82,14 +64,9 @@ export function ManifestoStrip() {
         <div className="manifesto-rule col-span-12 mt-10 h-px origin-left bg-white/20" />
         <div className="col-span-12 mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.manifesto.metrics.map((metric) => (
-            <div key={metric.label} className="border-t border-white/14 pt-4">
-              <p
-                className="mono text-3xl text-white md:text-4xl"
-                data-metric={metric.value}
-                data-suffix={metric.suffix}
-                data-display={"display" in metric ? metric.display : undefined}
-              >
-                {"display" in metric && metric.display ? metric.display : `${metric.value}${metric.suffix}`}
+            <div key={metric.id} className="border-t border-white/14 pt-4">
+              <p className="mono text-3xl text-white md:text-4xl" data-metric={metric.id}>
+                {metric.display}
               </p>
               <p className="mono mt-2 text-[11px] uppercase text-[#8FAAD0]">{metric.label}</p>
             </div>

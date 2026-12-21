@@ -1,8 +1,8 @@
-# HMZ S.R.L. — Impresa Edile & Ingegneria Civile
+# HMZ Edile — Abdelaziz Mohamed
 
-Luxury European construction flagship for **HMZ S.R.L.** Deep architectural navy, white ink, a photorealistic 121-frame palace construction sequence, bespoke blue-hour photography, and a bilingual IT/EN quote configurator.
+Bilingual site for **HMZ Edile — Abdelaziz Mohamed**. Residential works in Milan and province: bathroom and apartment renovations, drywall, external thermal insulation, skim coating / decorative plaster / painting, and repairs for dampness, leaks and cracks. In Italy since 2015 · 3 years in business.
 
-Flagship di cantiere europeo per **HMZ S.R.L.** Blu notte architettonico, inchiostro bianco, sequenza fotorealistica del palazzo in 121 fotogrammi, fotografia blue-hour e configuratore di preventivo bilingue IT/EN.
+Sito bilingue di **HMZ Edile — Abdelaziz Mohamed**. Lavori residenziali a Milano e provincia: ristrutturazioni di bagni e appartamenti, cartongesso, cappotto termico, rasatura / gesso finto / pittura, e riparazioni per umidità, infiltrazioni e crepe. In Italia dal 2015, impresa da 3 anni.
 
 Repository: [`kallebesiqueira-dev/hmz-edile`](https://github.com/kallebesiqueira-dev/hmz-edile)
 
@@ -33,14 +33,20 @@ Typography:
 
 ### Architecture
 
-The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`.
+The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`. Real contact details live in `lib/contact.ts`. Switching language updates the copy in place and refreshes ScrollTrigger; pinned Hero and Method timelines are not torn down.
 
-1. Full-viewport pinned construction hero. A real European palace rises from foundations to handover while a tower crane works over the site. Typography, phase title, elevation `0.0 m → 24.5 m` and progress sit on a clean stage.
-2. Manifesto and engineering metrics: 38+ years, 140+ works, Class A4, ISO 9001 · SOA.
-3. Opere selezionate: three blue-hour photographs in an asymmetric gallery, opening into a split GSAP lightbox.
-4. Metodo costruttivo: a scroll-pinned timeline of Ingegneria & BIM, Strutture & Involucro A4, and Chiavi in Mano.
-5. Preventivo indicativo configurator and official-request drawer.
-6. Closing band with a quote CTA, then a three-column footer for brand, navigation and Milan office contacts. The legal bar `© 2026 HMZ S.R.L.` sits at the very bottom, with Back to top on the right.
+1. Full-viewport pinned construction hero. The canvas sequence is a visual of site work, not a claimed completed project. The stage names **HMZ Edile — Abdelaziz Mohamed**, Milan & Province, and the real experience line.
+2. Intro with the verified facts: in Italy since 2015, 3 years in business, Milan & Province, five services.
+3. Services: five cards, one for each real service, opening into a split lightbox.
+4. Method: a scroll-pinned timeline of site visit, clear quote, careful execution, and clean handover.
+5. Quote request: select the real services, then contact by WhatsApp, phone or email. No invented prices.
+6. Closing band, then a three-column footer with brand, navigation and real contacts. The copyright `© 2026 HMZ Edile — Abdelaziz Mohamed` sits at the very bottom.
+
+### Contact
+
+- Phone / WhatsApp: `+39 366 166 3347` (`tel:+393661663347`, `https://wa.me/393661663347`)
+- Email: `edilehmz@gmail.com`
+- Area: Milan & Province
 
 ### Frame pipeline
 
@@ -48,11 +54,13 @@ The live Hero uses 121 photorealistic WebP frames of a European palace under con
 
 `scripts/construction-scene.html` and `scripts/generate-construction-frames.mjs` remain in the repo as the earlier procedural renderer. The shipped sequence is the photorealistic set.
 
-Gallery photographs:
+Service photographs and frames:
 
-- `public/images/residenza-alpina.jpg` — Residenza Alpina Bianca
-- `public/images/polo-direzionale.jpg` — Polo Direzionale Azzurro
-- `public/images/palazzo-nord.jpg` — Riqualificazione Palazzo Nord
+- `public/images/palazzo-nord.jpg`
+- `public/images/polo-direzionale.jpg`
+- `public/images/residenza-alpina.jpg`
+- `public/frames/construction/frame-078.webp`
+- `public/frames/construction/frame-036.webp`
 
 ### Motion
 
@@ -60,11 +68,11 @@ Gallery photographs:
 
 A dedicated `requestAnimationFrame` loop lerps `currentFrame += (targetFrame - currentFrame) * 0.22`. The loop pauses when the Hero leaves the viewport or the tab is hidden. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, pin distance `+=2800` on desktop) only writes `targetFrameRef`. A `ResizeObserver` plus window and visual-viewport listeners keep the canvas backing store matched to the Hero CSS size after reload or live resize, at a `devicePixelRatio` capped at 2. Drawing is full-bleed `cover`: landscape frames sit edge-to-edge with a bottom-weighted vertical anchor so the palace, crane and stone plaza stay visible; portrait frames cover the Hero and bias toward the palace. On mobile the phase and scroll HUD stays pinned to the bottom of the viewport. Phase copy and HUD values update in the DOM; React state does not change on every scroll tick. Remaining frames decode in small batches that yield to the main thread. `/frames` and `/images` are served with long-lived immutable cache headers.
 
-Display titles use a `1.16` line-height and padded reveal masks so descenders and Italian accents stay fully visible. Other sections use masked title lifts, horizontal rule sweeps, transform/opacity reveals, gallery parallax, a pinned method timeline, a split lightbox, animated Preventivo figures, and a staggered drawer entrance. `prefers-reduced-motion` shows the completed palace and skips the choreography.
+Display titles use a `1.16` line-height and padded reveal masks so descenders and Italian accents stay fully visible. Other sections use masked title lifts, horizontal rule sweeps, transform/opacity reveals, gallery parallax, a pinned method timeline, a split lightbox, and a staggered drawer entrance. `prefers-reduced-motion` shows the completed palace and skips the choreography.
 
-### Quote configurator
+### Quote request
 
-`lib/quote.ts` computes an indicative range from intervention type, area (`80–2.500 m²`), finish level and optional modules. The specification plate shows estimate, duration and energy class. **Richiedi Preventivo Ufficiale** opens a drawer prefilled with the current configuration. Submission stays in the browser and returns a local receipt — this demo does not send data to a server.
+`lib/quote.ts` stores the selected real services. The plate lists those services and offers **Request a site visit and quote**. WhatsApp opens `https://wa.me/393661663347` with a prefilled summary. Phone and email links use the real contacts. No online price is shown.
 
 ### Local development
 
@@ -106,14 +114,20 @@ Tipografia:
 
 ### Architettura
 
-Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`.
+Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`. I recapiti reali sono in `lib/contact.ts`. Il cambio lingua aggiorna i testi sul posto e ricalcola ScrollTrigger; i pin di Hero e Metodo non vengono smontati.
 
-1. Hero pinnato a tutto schermo. Un palazzo europeo reale cresce dalle fondazioni alla consegna mentre una gru a torre lavora sul cantiere. Titolo di fase, quota `0.0 m → 24.5 m` e avanzamento restano su uno stage pulito.
-2. Manifesto e misure: 38+ anni, 140+ opere, Classe A4, ISO 9001 · SOA.
-3. Opere selezionate: tre fotografie blue-hour in una galleria asimmetrica, con lightbox GSAP a due colonne.
-4. Metodo costruttivo: timeline pinnata di Ingegneria & BIM, Strutture & Involucro A4 e Chiavi in Mano.
-5. Configuratore Preventivo indicativo e drawer di richiesta ufficiale.
-6. Fascia di chiusura con CTA di preventivo, poi footer a tre colonne per marchio, navigazione e sede di Milano. La barra legale `© 2026 HMZ S.R.L.` sta in fondo, con Torna su a destra.
+1. Hero pinnato a tutto schermo. La sequenza canvas è una visuale di cantiere, non un’opera dichiarata come realizzata. Lo stage riporta **HMZ Edile — Abdelaziz Mohamed**, Milano e provincia e l’esperienza reale.
+2. Introduzione con i fatti verificati: in Italia dal 2015, impresa da 3 anni, Milano e provincia, cinque servizi.
+3. Servizi: cinque schede, una per ogni servizio reale, con lightbox a due colonne.
+4. Metodo: timeline pinnata di sopralluogo, preventivo chiaro, esecuzione curata e consegna pulita.
+5. Richiesta di preventivo: si scelgono i servizi reali, poi si contatta via WhatsApp, telefono o email. Nessun prezzo inventato.
+6. Fascia di chiusura, poi footer a tre colonne con marchio, navigazione e recapiti reali. Il copyright `© 2026 HMZ Edile — Abdelaziz Mohamed` sta in fondo.
+
+### Contatti
+
+- Telefono / WhatsApp: `+39 366 166 3347` (`tel:+393661663347`, `https://wa.me/393661663347`)
+- Email: `edilehmz@gmail.com`
+- Area: Milano e provincia
 
 ### Pipeline dei fotogrammi
 
@@ -121,11 +135,13 @@ L’Hero usa 121 fotogrammi WebP fotorealistici di un palazzo europeo in costruz
 
 `scripts/construction-scene.html` e `scripts/generate-construction-frames.mjs` restano nel repository come precedente renderer procedurale. La sequenza pubblicata è quella fotorealistica.
 
-Fotografie di galleria:
+Fotografie e fotogrammi dei servizi:
 
-- `public/images/residenza-alpina.jpg` — Residenza Alpina Bianca
-- `public/images/polo-direzionale.jpg` — Polo Direzionale Azzurro
-- `public/images/palazzo-nord.jpg` — Riqualificazione Palazzo Nord
+- `public/images/palazzo-nord.jpg`
+- `public/images/polo-direzionale.jpg`
+- `public/images/residenza-alpina.jpg`
+- `public/frames/construction/frame-078.webp`
+- `public/frames/construction/frame-036.webp`
 
 ### Movimento
 
@@ -133,11 +149,11 @@ Fotografie di galleria:
 
 Un loop `requestAnimationFrame` interpola `currentFrame += (targetFrame - currentFrame) * 0.22`. Il loop si ferma quando l’Hero esce dalla viewport o la scheda è nascosta. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, distanza di pin `+=2800` su desktop) aggiorna solo `targetFrameRef`. Un `ResizeObserver` e i listener di resize tengono il backing store del canvas allineato alla misura CSS dell’Hero dopo reload o ridimensionamento, con `devicePixelRatio` limitato a 2. Il disegno è `cover` a tutto schermo: in landscape l’immagine riempie l’Hero con ancoraggio verso il basso, così palazzo, gru e piazza restano visibili; in portrait copre l’Hero e punta sul palazzo. Su mobile fase e testo di scorrimento restano ancorati in fondo. I fotogrammi restanti si decodificano in piccoli batch che cedono il main thread. `/frames` e `/images` usano cache immutable a lunga durata.
 
-I titoli display usano interlinea `1.16` e maschere con padding, così discendenti e accenti italiani restano interamente visibili. Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni in transform/opacity, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne, cifre animate del Preventivo e ingresso staggered del drawer. Con `prefers-reduced-motion` viene mostrato il palazzo completato e la coreografia viene saltata.
+I titoli display usano interlinea `1.16` e maschere con padding, così discendenti e accenti italiani restano interamente visibili. Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni in transform/opacity, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne e ingresso staggered del drawer. Con `prefers-reduced-motion` viene mostrato il palazzo completato e la coreografia viene saltata.
 
 ### Preventivo
 
-`lib/quote.ts` calcola una forchetta indicativa da tipo di intervento, superficie (`80–2.500 m²`), finitura e moduli. La piastra di specifica mostra stima, durata e classe energetica. **Richiedi Preventivo Ufficiale** apre un drawer già compilato con la configurazione. L’invio resta nel browser e restituisce una ricevuta locale: questa demo non invia dati a un server.
+`lib/quote.ts` conserva i servizi reali selezionati. La piastra elenca quei servizi e offre **Richiedi sopralluogo e preventivo**. WhatsApp apre `https://wa.me/393661663347` con un riepilogo precompilato. Telefono ed email usano i recapiti reali. Nessun prezzo è mostrato online.
 
 ### Sviluppo locale
 

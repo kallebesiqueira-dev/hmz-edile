@@ -1,19 +1,19 @@
-# HMZ S.R.L. — Design System
+# HMZ Edile — Design System
 
-European architectural engineering flagship for HMZ S.R.L. The system is a deep navy field, white architectural ink, and cobalt signals. It is documented here and implemented as CSS tokens in `app/tokens.css`.
+Residential works site for HMZ Edile — Abdelaziz Mohamed. The system is a deep navy field, white architectural ink, and cobalt signals. It is documented here and implemented as CSS tokens in `app/tokens.css`.
 
-Sistema di progettazione per HMZ S.R.L. Campo blu notte, inchiostro bianco e segnali cobalto. I token vivono in `app/tokens.css`.
+Sistema per HMZ Edile — Abdelaziz Mohamed. Campo blu notte, inchiostro bianco e segnali cobalto. I token vivono in `app/tokens.css`.
 
 ## Design plan
 
 The page is a single vertical sequence, not a brochure grid copied from another studio.
 
-1. **Cantiere** — full-viewport construction stage. The palace rises from the survey grid to handover. Typography stays on the left; the building stays readable.
-2. **Manifesto** — asymmetric editorial statement and four engineering measures.
-3. **Opere** — one wide photographic plate, then two supporting plates, opening into a split lightbox.
-4. **Metodo** — three construction chapters on a scroll timeline.
-5. **Preventivo** — two-column configurator and a request drawer.
-6. **Chiusura** — architectural closing statement and quote CTA, then a structured footer. The copyright bar is the last line of the page.
+1. **Cantiere** — full-viewport construction stage. The visual sequence stays on a clean stage with the real business name.
+2. **Impresa** — editorial statement and the verified facts: 2015, 3 years, Milan, five services.
+3. **Servizi** — five service plates opening into a split lightbox.
+4. **Metodo** — four practical chapters on a scroll timeline.
+5. **Preventivo** — service selection and a request drawer that opens WhatsApp, phone or email.
+6. **Chiusura** — closing statement and contact CTA, then a structured footer. The copyright bar is the last line of the page.
 
 ## Color architecture
 
@@ -71,12 +71,12 @@ GSAP and ScrollTrigger drive the page. Curves:
 
 - **Navigation pill** — brand, section links, SVG flags, quote action.
 - **Hero HUD** — phase title, elevation `0.0 m → 24.5 m`, progress needle, scroll cue. No crosshair rules.
-- **Metric strip** — four tabular counters.
-- **Opera plate** — photograph, year, place, lightbox trigger.
+- **Fact strip** — four verified facts.
+- **Service plate** — photograph, service name, area, lightbox trigger.
 - **Method chapter** — code, badges, statement, three measures.
-- **Quote controls** — intervention, area, finish, modules.
-- **Drawer** — prefilled summary and local receipt. No server submission.
-- **Footer** — closing CTA, brand / navigation / contacts grid, legal bar with back to top.
+- **Quote controls** — the five real services.
+- **Drawer** — prefilled service summary and WhatsApp, phone and email actions.
+- **Footer** — closing CTA, brand / navigation / contacts grid, copyright bar with back to top.
 
 ## Architecture
 
