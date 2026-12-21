@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { FlagSwitcher } from "@/components/flag-switcher";
 import { useLanguage } from "@/components/language-provider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -444,7 +443,6 @@ export function ConstructionSequence() {
             </p>
           </div>
           <div className="hidden flex-col items-end gap-4 md:flex">
-            <FlagSwitcher />
             <div className="flex items-stretch gap-3">
               <div className="flex flex-col justify-between py-1" aria-hidden="true">
                 {["24.5", "18.0", "12.0", "6.0", "0.0"].map((tick) => (

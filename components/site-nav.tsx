@@ -134,9 +134,6 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
                 </a>
               ))}
             </div>
-            <div className="mt-3 flex justify-center">
-              <FlagSwitcher />
-            </div>
           </div>
         ) : null}
       </div>
