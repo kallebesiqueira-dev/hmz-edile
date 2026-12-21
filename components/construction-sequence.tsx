@@ -17,6 +17,8 @@ const STAGE = "#071426";
 const LOAD_CONCURRENCY = 10;
 const DESKTOP_PIN = 2800;
 const MOBILE_PIN = 2200;
+const LANDSCAPE_FOCUS_Y = 0.88;
+const PORTRAIT_FOCUS_X = 0.58;
 
 type FrameSource = ImageBitmap | HTMLImageElement;
 
@@ -104,17 +106,26 @@ export function ConstructionSequence() {
     let dirty = true;
     let cssWidth = 0;
     let cssHeight = 0;
+    let refreshTimer = 0;
 
-    const resize = () => {
+    const syncCanvasSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cssWidth = canvas.clientWidth;
-      cssHeight = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.round(cssWidth * dpr));
-      canvas.height = Math.max(1, Math.round(cssHeight * dpr));
+      const nextWidth = Math.max(1, canvas.clientWidth || section.clientWidth || window.innerWidth);
+      const nextHeight = Math.max(1, canvas.clientHeight || section.clientHeight || window.innerHeight);
+      const storeWidth = Math.max(1, Math.round(nextWidth * dpr));
+      const storeHeight = Math.max(1, Math.round(nextHeight * dpr));
+      const sizeChanged = canvas.width !== storeWidth || canvas.height !== storeHeight;
+      cssWidth = nextWidth;
+      cssHeight = nextHeight;
+      if (sizeChanged) {
+        canvas.width = storeWidth;
+        canvas.height = storeHeight;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       dirty = true;
+      return sizeChanged;
     };
 
     const nearestSource = (index: number): FrameSource | null => {
@@ -130,28 +141,16 @@ export function ConstructionSequence() {
 
     const drawVignette = () => {
       const top = ctx.createLinearGradient(0, 0, 0, cssHeight * 0.22);
-      top.addColorStop(0, "rgba(7, 20, 38, 0.55)");
+      top.addColorStop(0, "rgba(7, 20, 38, 0.5)");
       top.addColorStop(1, "rgba(7, 20, 38, 0)");
       ctx.fillStyle = top;
       ctx.fillRect(0, 0, cssWidth, cssHeight * 0.22);
 
-      const bottom = ctx.createLinearGradient(0, cssHeight * 0.86, 0, cssHeight);
+      const bottom = ctx.createLinearGradient(0, cssHeight * 0.62, 0, cssHeight);
       bottom.addColorStop(0, "rgba(7, 20, 38, 0)");
-      bottom.addColorStop(1, "rgba(7, 20, 38, 0.28)");
+      bottom.addColorStop(1, "rgba(7, 20, 38, 0.72)");
       ctx.fillStyle = bottom;
-      ctx.fillRect(0, cssHeight * 0.86, cssWidth, cssHeight * 0.14);
-
-      const left = ctx.createLinearGradient(0, 0, cssWidth * 0.08, 0);
-      left.addColorStop(0, "rgba(7, 20, 38, 0.42)");
-      left.addColorStop(1, "rgba(7, 20, 38, 0)");
-      ctx.fillStyle = left;
-      ctx.fillRect(0, 0, cssWidth * 0.08, cssHeight);
-
-      const right = ctx.createLinearGradient(cssWidth, 0, cssWidth * 0.92, 0);
-      right.addColorStop(0, "rgba(7, 20, 38, 0.42)");
-      right.addColorStop(1, "rgba(7, 20, 38, 0)");
-      ctx.fillStyle = right;
-      ctx.fillRect(cssWidth * 0.92, 0, cssWidth * 0.08, cssHeight);
+      ctx.fillRect(0, cssHeight * 0.62, cssWidth, cssHeight * 0.38);
     };
 
     const paint = (frameIndex: number) => {
@@ -161,11 +160,24 @@ export function ConstructionSequence() {
       if (!source) return;
 
       const { sw, sh } = sourceSize(source);
-      const scale = Math.min(cssWidth / sw, cssHeight / sh);
+      const scale = Math.max(cssWidth / sw, cssHeight / sh);
       const dw = sw * scale;
       const dh = sh * scale;
-      const dx = (cssWidth - dw) / 2;
-      const dy = cssHeight - dh;
+      const portrait = cssHeight / cssWidth > 1.05;
+      const focusX = portrait ? PORTRAIT_FOCUS_X : 0.5;
+      let dx = cssWidth * 0.5 - focusX * dw;
+      dx = Math.min(0, Math.max(cssWidth - dw, dx));
+
+      const overflowY = dh - cssHeight;
+      let dy = 0;
+      if (overflowY <= 0.5) {
+        dy = cssHeight - dh;
+      } else if (portrait) {
+        dy = (cssHeight - dh) / 2;
+      } else {
+        dy = -overflowY * LANDSCAPE_FOCUS_Y;
+      }
+
       ctx.drawImage(source, dx, dy, dw, dh);
       drawVignette();
     };
@@ -199,6 +211,28 @@ export function ConstructionSequence() {
       });
     };
 
+    const currentRounded = () =>
+      Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(currentFrameRef.current)));
+
+    const redrawNow = () => {
+      syncCanvasSize();
+      paint(currentRounded());
+      lastDrawn = currentRounded();
+      dirty = false;
+    };
+
+    const scheduleRefresh = () => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        if (!disposed) ScrollTrigger.refresh();
+      }, 80);
+    };
+
+    const onViewportChange = () => {
+      redrawNow();
+      scheduleRefresh();
+    };
+
     const tick = () => {
       if (disposed) return;
       const target = reduced ? FRAME_COUNT - 1 : targetFrameRef.current;
@@ -207,7 +241,11 @@ export function ConstructionSequence() {
         currentFrameRef.current = target;
       }
 
-      const rounded = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(currentFrameRef.current)));
+      if (canvas.clientWidth !== cssWidth || canvas.clientHeight !== cssHeight) {
+        syncCanvasSize();
+      }
+
+      const rounded = currentRounded();
       if (dirty || rounded !== lastDrawn) {
         paint(rounded);
         lastDrawn = rounded;
@@ -220,7 +258,11 @@ export function ConstructionSequence() {
     };
 
     const loadAll = async () => {
-      frames[0] = await decodeFrame(0);
+      try {
+        frames[0] = await decodeFrame(0);
+      } catch {
+        frames[0] = null;
+      }
       if (disposed) {
         if (frames[0] instanceof ImageBitmap) frames[0].close();
         frames[0] = null;
@@ -254,8 +296,14 @@ export function ConstructionSequence() {
       }
     };
 
-    resize();
-    window.addEventListener("resize", resize);
+    syncCanvasSize();
+    const observer = new ResizeObserver(() => {
+      onViewportChange();
+    });
+    observer.observe(canvas);
+    observer.observe(section);
+    window.addEventListener("resize", onViewportChange);
+    window.visualViewport?.addEventListener("resize", onViewportChange);
 
     if (reduced) {
       targetFrameRef.current = FRAME_COUNT - 1;
@@ -268,7 +316,10 @@ export function ConstructionSequence() {
     return () => {
       disposed = true;
       window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.clearTimeout(refreshTimer);
+      observer.disconnect();
+      window.removeEventListener("resize", onViewportChange);
+      window.visualViewport?.removeEventListener("resize", onViewportChange);
       frames.forEach((source, index) => {
         if (source instanceof ImageBitmap) source.close();
         frames[index] = null;
@@ -298,6 +349,12 @@ export function ConstructionSequence() {
         onUpdate: (self) => {
           targetFrameRef.current = reduced ? FRAME_COUNT - 1 : self.progress * (FRAME_COUNT - 1);
         },
+        onRefresh: () => {
+          const canvas = canvasRef.current;
+          if (!canvas) return;
+          canvas.style.width = "100%";
+          canvas.style.height = "100%";
+        },
       });
       ScrollTrigger.refresh();
     },
@@ -313,30 +370,31 @@ export function ConstructionSequence() {
   const active = t.sequence.phases[0];
 
   return (
-    <section id="cantiere" ref={sectionRef} className="relative h-[100svh] overflow-hidden bg-[#071426]">
+    <section id="cantiere" ref={sectionRef} className="relative h-[100dvh] min-h-[100svh] w-full overflow-hidden bg-[#071426]">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,20,38,0.72)_0%,rgba(7,20,38,0.28)_36%,transparent_62%)] md:bg-[linear-gradient(90deg,rgba(7,20,38,0.62)_0%,rgba(7,20,38,0.22)_32%,transparent_58%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(7,20,38,0.55)_0%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,20,38,0.62)_0%,rgba(7,20,38,0.22)_36%,transparent_64%)] md:bg-[linear-gradient(90deg,rgba(7,20,38,0.55)_0%,rgba(7,20,38,0.18)_32%,transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(7,20,38,0.5)_0%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(180deg,transparent_0%,rgba(7,20,38,0.55)_58%,rgba(7,20,38,0.88)_100%)] md:hidden" />
 
-      <div ref={hudRef} className="relative z-10 flex h-full flex-col justify-between px-5 pb-8 pt-24 md:px-10 md:pb-10 md:pt-28">
+      <div ref={hudRef} className="relative z-10 flex h-full flex-col justify-between px-5 pb-[max(1.1rem,env(safe-area-inset-bottom))] pt-24 md:px-10 md:pb-10 md:pt-28">
         <div className="site-shell flex items-start justify-between gap-6">
-          <div>
-            <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.hero.kicker}</p>
-            <h1 className="display mt-4 text-5xl font-extralight tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:text-7xl">
+          <div className="max-w-[min(100%,36rem)]">
+            <p className="mono text-[10px] uppercase leading-4 text-[#8FAAD0] md:text-[11px]">{t.hero.kicker}</p>
+            <h1 className="display mt-3 text-[2.6rem] font-extralight tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:mt-4 md:text-7xl">
               HMZ S.R.L.
             </h1>
-            <div className="relative mt-5 h-[4.6rem] max-w-xl overflow-hidden md:h-[6.4rem]">
+            <div className="relative mt-4 h-[3.6rem] max-w-xl overflow-hidden md:mt-5 md:h-[6.4rem]">
               {t.sequence.phases.map((item, index) => (
                 <p
                   key={item.code}
                   data-phase={index}
-                  className="display absolute inset-x-0 top-0 text-3xl font-light text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
+                  className="display absolute inset-x-0 top-0 text-[1.7rem] font-light text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
                 >
                   {item.code} / {item.name}
                 </p>
               ))}
             </div>
-            <p ref={phaseNoteRef} className="mt-3 max-w-md text-sm leading-6 text-[#DCE8F8] [text-shadow:0_1px_16px_rgba(7,20,38,0.9)]">
+            <p ref={phaseNoteRef} className="mt-2 max-w-md text-sm leading-6 text-[#DCE8F8] [text-shadow:0_1px_16px_rgba(7,20,38,0.9)] md:mt-3">
               {active.note}
             </p>
           </div>
@@ -361,14 +419,14 @@ export function ConstructionSequence() {
           </div>
         </div>
 
-        <div className="site-shell grid gap-4 max-md:mb-[min(56.25vw,38svh)] md:grid-cols-[1fr_auto] md:items-end">
+        <div className="site-shell grid gap-3 md:grid-cols-[1fr_auto] md:items-end md:gap-4">
           <div className="max-w-md">
             <p ref={phaseBadgeRef} className="mono text-[11px] text-[#60A5FA]">
               {active.code} / {active.name}
             </p>
-            <p className="mono mt-3 text-[11px] uppercase text-[#8FAAD0]">{t.hero.scroll} ↓</p>
+            <p className="mono mt-2 text-[11px] uppercase text-[#8FAAD0] md:mt-3">{t.hero.scroll} ↓</p>
           </div>
-          <div className="min-w-[220px]">
+          <div className="min-w-0 md:min-w-[220px]">
             <div className="mb-2 flex items-center justify-between">
               <span className="mono text-[11px] uppercase text-[#8FAAD0]">{t.sequence.progress}</span>
               <span ref={percentRef} className="mono text-[12px] text-white">

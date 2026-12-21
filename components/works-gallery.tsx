@@ -35,6 +35,8 @@ export function WorksGallery() {
 
   useGSAP(
     () => {
+      const section = sectionRef.current;
+      if (!section) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
 
@@ -42,12 +44,12 @@ export function WorksGallery() {
         yPercent: 110,
         duration: 1.05,
         ease: "power4.out",
-        scrollTrigger: { trigger: "#opere", start: "top 78%" },
+        scrollTrigger: { trigger: section, start: "top 78%" },
       });
       gsap.fromTo(
         ".works-rule",
         { scaleX: 0 },
-        { scaleX: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#opere", start: "top 74%" } },
+        { scaleX: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: section, start: "top 74%" } },
       );
 
       gsap.utils.toArray<HTMLElement>(".work-window").forEach((card, index) => {

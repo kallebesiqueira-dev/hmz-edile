@@ -42,40 +42,49 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
     function onPointer(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
+    function onResize() {
+      if (window.innerWidth >= 768) setOpen(false);
+    }
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onPointer);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onPointer);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-4">
       <div
         ref={rootRef}
-        className="pointer-events-auto"
+        className="pointer-events-auto w-[min(100%,420px)] md:w-auto md:max-w-[min(100%,760px)]"
         onMouseEnter={() => {
-          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setOpen(true);
+          if (window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) {
+            setOpen(true);
+          }
         }}
         onMouseLeave={() => {
-          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setOpen(false);
+          if (window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) {
+            setOpen(false);
+          }
         }}
       >
-        <div className="flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/88 px-2 py-2 backdrop-blur-xl">
+        <div className="flex w-full items-center justify-between gap-1.5 overflow-hidden rounded-full border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/88 px-1.5 py-1.5 backdrop-blur-xl md:inline-flex md:w-auto md:justify-start md:gap-2 md:px-2 md:py-2">
           <button
             type="button"
-            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-white"
+            className="flex min-w-0 items-center gap-2 rounded-full px-2.5 py-1.5 text-white md:px-3"
             aria-expanded={open}
             aria-label={open ? t.nav.close : t.nav.open}
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
-            <span className="display text-[13px] font-normal tracking-[0.08em]">HMZ S.R.L.</span>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#60A5FA]" />
+            <span className="display truncate text-[12px] font-normal tracking-[0.08em] md:text-[13px]">HMZ S.R.L.</span>
           </button>
 
           <div
-            className={`hidden items-center gap-1 overflow-hidden transition-all duration-300 md:flex ${
+            className={`hidden items-center gap-1 overflow-hidden whitespace-nowrap transition-all duration-300 md:flex ${
               open ? "max-w-[640px] opacity-100" : "max-w-0 opacity-0"
             }`}
           >
@@ -83,7 +92,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className={`rounded-full px-3 py-1.5 text-[12px] ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] ${
                   active === section.id ? "bg-[#10294C] text-white" : "text-[#8FAAD0]"
                 }`}
               >
@@ -92,18 +101,18 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden shrink-0 md:block">
             <FlagSwitcher compact />
           </div>
 
-          <div className="md:hidden">
+          <div className="shrink-0 md:hidden">
             <FlagSwitcher compact />
           </div>
 
           <button
             type="button"
             onClick={onQuote}
-            className="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#071426]"
+            className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-[#071426] md:px-3.5"
           >
             {t.nav.cta}
           </button>

@@ -34,18 +34,20 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
 
   useGSAP(
     () => {
+      const section = sectionRef.current;
+      if (!section) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
       gsap.from(".quote-title-inner", {
         yPercent: 110,
         duration: 1.05,
         ease: "power4.out",
-        scrollTrigger: { trigger: "#preventivo", start: "top 78%" },
+        scrollTrigger: { trigger: section, start: "top 78%" },
       });
       gsap.fromTo(
         ".quote-rule",
         { scaleX: 0 },
-        { scaleX: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#preventivo", start: "top 74%" } },
+        { scaleX: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 74%" } },
       );
       gsap.fromTo(
         plateRef.current,
@@ -55,7 +57,7 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
           scale: 1,
           ease: "none",
           scrollTrigger: {
-            trigger: "#preventivo",
+            trigger: section,
             start: "top 80%",
             end: "top 28%",
             scrub: 0.7,
