@@ -115,7 +115,7 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
       <div className="site-shell">
         <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.kicker}</p>
         <div className="mask-line mt-4">
-          <h2 className="quote-title-inner display max-w-3xl text-4xl font-light md:text-6xl">{t.quote.title}</h2>
+          <h2 className="quote-title-inner display max-w-3xl text-4xl font-light leading-[1.16] md:text-6xl">{t.quote.title}</h2>
         </div>
         <div className="quote-rule mt-6 h-px origin-left bg-white/20" />
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#DCE8F8]">{t.quote.lead}</p>

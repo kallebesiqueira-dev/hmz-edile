@@ -48,7 +48,7 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
       <div className="site-shell py-24 md:py-32">
         <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.closing.kicker}</p>
         <div className="mask-line mt-4">
-          <h2 className="footer-statement-inner display max-w-3xl text-4xl font-light leading-tight text-white md:text-6xl">
+          <h2 className="footer-statement-inner display max-w-3xl text-4xl font-light leading-[1.16] text-white md:text-6xl">
             {t.closing.title}
           </h2>
         </div>

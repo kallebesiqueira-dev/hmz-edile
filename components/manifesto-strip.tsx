@@ -73,7 +73,7 @@ export function ManifestoStrip() {
         <div className="col-span-12 md:col-span-7">
           <p className="kicker">{t.manifesto.kicker}</p>
           <div className="mask-line mt-4">
-            <h2 className="manifesto-title-inner display max-w-3xl text-5xl font-light leading-[0.95] md:text-7xl">{t.manifesto.title}</h2>
+            <h2 className="manifesto-title-inner display max-w-3xl text-5xl font-light leading-[1.16] md:text-7xl">{t.manifesto.title}</h2>
           </div>
         </div>
         <p className="manifesto-lead col-span-12 mt-6 max-w-xl text-base leading-7 text-[#DCE8F8] md:col-span-5 md:mt-0">

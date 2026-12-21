@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const FRAME_COUNT = 121;
 const FRAME_PATH = (index: number) =>
   `/frames/construction/frame-${String(index).padStart(3, "0")}.webp`;
-const LERP = 0.16;
+const LERP = 0.22;
 const STAGE = "#071426";
 const LOAD_CONCURRENCY = 10;
 const DESKTOP_PIN = 2800;
@@ -107,6 +107,8 @@ export function ConstructionSequence() {
     let cssWidth = 0;
     let cssHeight = 0;
     let refreshTimer = 0;
+    let running = false;
+    let heroVisible = true;
 
     const syncCanvasSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -225,16 +227,31 @@ export function ConstructionSequence() {
       window.clearTimeout(refreshTimer);
       refreshTimer = window.setTimeout(() => {
         if (!disposed) ScrollTrigger.refresh();
-      }, 80);
+      }, 120);
+    };
+
+    const startLoop = () => {
+      if (disposed || running || !heroVisible || document.hidden) return;
+      running = true;
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      running = false;
+      window.cancelAnimationFrame(raf);
     };
 
     const onViewportChange = () => {
+      redrawNow();
+    };
+
+    const onWindowResize = () => {
       redrawNow();
       scheduleRefresh();
     };
 
     const tick = () => {
-      if (disposed) return;
+      if (disposed || !running) return;
       const target = reduced ? FRAME_COUNT - 1 : targetFrameRef.current;
       currentFrameRef.current += (target - currentFrameRef.current) * (reduced ? 1 : LERP);
       if (Math.abs(target - currentFrameRef.current) < 0.001) {
@@ -271,8 +288,18 @@ export function ConstructionSequence() {
       dirty = true;
 
       const remaining = Array.from({ length: FRAME_COUNT - 1 }, (_, index) => index + 1);
+      const yieldToMain = () =>
+        new Promise<void>((resolve) => {
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(() => resolve(), { timeout: 140 });
+          } else {
+            window.setTimeout(() => resolve(), 16);
+          }
+        });
+
       for (let start = 0; start < remaining.length; start += LOAD_CONCURRENCY) {
         if (disposed) return;
+        if (start > 0) await yieldToMain();
         const batch = remaining.slice(start, start + LOAD_CONCURRENCY);
         const decoded = await Promise.all(
           batch.map(async (index) => {
@@ -302,8 +329,24 @@ export function ConstructionSequence() {
     });
     observer.observe(canvas);
     observer.observe(section);
-    window.addEventListener("resize", onViewportChange);
-    window.visualViewport?.addEventListener("resize", onViewportChange);
+    window.addEventListener("resize", onWindowResize);
+    window.visualViewport?.addEventListener("resize", onWindowResize);
+
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        heroVisible = Boolean(entry?.isIntersecting);
+        if (heroVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.01 },
+    );
+    visibility.observe(section);
+
+    const onDocumentVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onDocumentVisibility);
 
     if (reduced) {
       targetFrameRef.current = FRAME_COUNT - 1;
@@ -311,15 +354,17 @@ export function ConstructionSequence() {
     }
 
     void loadAll();
-    raf = window.requestAnimationFrame(tick);
+    startLoop();
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(raf);
+      stopLoop();
       window.clearTimeout(refreshTimer);
       observer.disconnect();
-      window.removeEventListener("resize", onViewportChange);
-      window.visualViewport?.removeEventListener("resize", onViewportChange);
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", onDocumentVisibility);
+      window.removeEventListener("resize", onWindowResize);
+      window.visualViewport?.removeEventListener("resize", onWindowResize);
       frames.forEach((source, index) => {
         if (source instanceof ImageBitmap) source.close();
         frames[index] = null;
@@ -380,15 +425,15 @@ export function ConstructionSequence() {
         <div className="site-shell flex items-start justify-between gap-6">
           <div className="max-w-[min(100%,36rem)]">
             <p className="mono text-[10px] uppercase leading-4 text-[#8FAAD0] md:text-[11px]">{t.hero.kicker}</p>
-            <h1 className="display mt-3 text-[2.6rem] font-extralight tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:mt-4 md:text-7xl">
+            <h1 className="display mt-3 text-[2.6rem] font-extralight leading-[1.16] tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:mt-4 md:text-7xl">
               HMZ S.R.L.
             </h1>
-            <div className="relative mt-4 h-[3.6rem] max-w-xl overflow-hidden md:mt-5 md:h-[6.4rem]">
+            <div className="relative mt-4 h-[4.4rem] max-w-xl overflow-hidden pb-[0.18em] pt-[0.08em] md:mt-5 md:h-[7.4rem]">
               {t.sequence.phases.map((item, index) => (
                 <p
                   key={item.code}
                   data-phase={index}
-                  className="display absolute inset-x-0 top-0 text-[1.7rem] font-light text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
+                  className="display absolute inset-x-0 top-0 text-[1.7rem] font-light leading-[1.16] text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
                 >
                   {item.code} / {item.name}
                 </p>

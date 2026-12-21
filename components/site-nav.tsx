@@ -71,7 +71,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
           }
         }}
       >
-        <div className="flex w-full items-center justify-between gap-1.5 overflow-hidden rounded-full border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/88 px-1.5 py-1.5 backdrop-blur-xl md:inline-flex md:w-auto md:justify-start md:gap-2 md:px-2 md:py-2">
+        <div className="flex w-full items-center justify-between gap-1.5 overflow-visible rounded-full border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/94 px-1.5 py-1.5 md:inline-flex md:w-auto md:justify-start md:gap-2 md:px-2 md:py-2">
           <button
             type="button"
             className="flex min-w-0 items-center gap-2 rounded-full px-2.5 py-1.5 text-white md:px-3"
@@ -92,7 +92,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] ${
+                className={`shrink-0 rounded-full px-3 py-2 text-[12px] leading-5 ${
                   active === section.id ? "bg-[#10294C] text-white" : "text-[#8FAAD0]"
                 }`}
               >
@@ -119,7 +119,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
         </div>
 
         {open ? (
-          <div className="mt-2 rounded-3xl border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/95 p-3 backdrop-blur-xl md:hidden">
+          <div className="mt-2 rounded-3xl border border-[rgba(255,255,255,0.14)] bg-[#0B1E38]/96 p-3 md:hidden">
             <div className="flex flex-col gap-1">
               {SECTIONS.map((section) => (
                 <a

@@ -108,13 +108,13 @@ export function QuoteDrawer({ open, config, onClose }: Props) {
   }
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-[80] flex justify-end bg-[#071426]/55 backdrop-blur-sm">
+    <div ref={rootRef} className="fixed inset-0 z-[80] flex justify-end bg-[#071426]/78">
       <button type="button" className="h-full flex-1 cursor-default" aria-label={t.drawer.close} onClick={onClose} />
       <aside className="flex h-full w-full max-w-[460px] flex-col overflow-y-auto border-l border-white/14 bg-[#0B1E38] p-6 md:p-8">
         <div className="flex items-start justify-between gap-4" data-drawer-field>
           <div>
             <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.drawer.kicker}</p>
-            <h2 className="display mt-2 text-3xl font-light text-white">{t.drawer.title}</h2>
+            <h2 className="display mt-2 text-3xl font-light leading-[1.16] text-white">{t.drawer.title}</h2>
           </div>
           <button type="button" onClick={onClose} className="mono text-[11px] uppercase text-white">
             {t.drawer.close}
@@ -136,7 +136,7 @@ export function QuoteDrawer({ open, config, onClose }: Props) {
         {receipt ? (
           <div className="mt-8 rounded-3xl border border-white/14 bg-[#10294C] p-5 text-white">
             <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.drawer.receipt}</p>
-            <h3 className="display mt-3 text-2xl font-light">{t.drawer.successTitle}</h3>
+            <h3 className="display mt-3 text-2xl font-light leading-[1.16]">{t.drawer.successTitle}</h3>
             <p className="mt-3 text-sm leading-6 text-[#DCE8F8]">{t.drawer.successBody}</p>
             <p className="mono mt-5 text-sm">{receipt}</p>
             <p className="mt-3 text-sm text-[#DCE8F8]">

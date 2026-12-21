@@ -45,10 +45,10 @@ export function MethodChapters() {
         gsap.utils.toArray<HTMLElement>(".method-card").forEach((card) => {
           gsap.fromTo(
             card,
-            { clipPath: reduced ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)", y: reduced ? 0 : 28 },
+            { y: reduced ? 0 : 28, autoAlpha: reduced ? 1 : 0 },
             {
-              clipPath: "inset(0% 0 0 0)",
               y: 0,
+              autoAlpha: 1,
               duration: reduced ? 0 : 0.95,
               ease: "power4.out",
               scrollTrigger: { trigger: card, start: "top 88%" },
@@ -98,7 +98,7 @@ export function MethodChapters() {
         <div className="site-shell w-full py-28 min-[900px]:py-0">
           <p className="kicker">{t.method.kicker}</p>
           <div className="mask-line mt-4">
-            <h2 className="method-title-inner display max-w-3xl text-4xl font-light md:text-6xl">{t.method.title}</h2>
+            <h2 className="method-title-inner display max-w-3xl text-4xl font-light leading-[1.16] md:text-6xl">{t.method.title}</h2>
           </div>
           <div className="method-rule mt-6 h-px origin-left bg-white/20" />
 
@@ -131,7 +131,7 @@ export function MethodChapters() {
                   ))}
                 </div>
               </div>
-              <h3 className="display mt-6 text-5xl font-light text-white">{chapter.title}</h3>
+              <h3 className="display mt-6 text-5xl font-light leading-[1.16] text-white">{chapter.title}</h3>
               <p className="mt-5 max-w-2xl text-base leading-7 text-[#DCE8F8]">{chapter.body}</p>
               <dl className="mt-8 grid gap-4 sm:grid-cols-3">
                 {chapter.metrics.map((metric) => (
@@ -160,7 +160,7 @@ export function MethodChapters() {
                     ))}
                   </div>
                 </div>
-                <h3 className="display mt-6 text-3xl font-light text-white">{item.title}</h3>
+                <h3 className="display mt-6 text-3xl font-light leading-[1.16] text-white">{item.title}</h3>
                 <p className="mt-5 text-base leading-7 text-[#DCE8F8]">{item.body}</p>
                 <dl className="mt-8 grid gap-4 sm:grid-cols-3">
                   {item.metrics.map((metric) => (

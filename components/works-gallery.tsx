@@ -55,9 +55,9 @@ export function WorksGallery() {
       gsap.utils.toArray<HTMLElement>(".work-window").forEach((card, index) => {
         gsap.fromTo(
           card,
-          { clipPath: "inset(12% 8% 12% 8%)", autoAlpha: 0.35 },
+          { y: 36, autoAlpha: 0.35 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
+            y: 0,
             autoAlpha: 1,
             duration: 1.15,
             delay: index * 0.06,
@@ -83,8 +83,8 @@ export function WorksGallery() {
       if (reduced) return;
       gsap.fromTo(
         lightbox,
-        { clipPath: "inset(0 0 100% 0)", scale: 0.96 },
-        { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 0.7, ease: "power4.out" },
+        { y: 28, autoAlpha: 0, scale: 0.98 },
+        { y: 0, autoAlpha: 1, scale: 1, duration: 0.55, ease: "power4.out" },
       );
       gsap.from(".lightbox-copy > *", {
         y: 24,
@@ -109,7 +109,7 @@ export function WorksGallery() {
           <div className="col-span-12 md:col-span-7">
             <p className="kicker">{t.works.kicker}</p>
             <div className="mask-line mt-4">
-              <h2 className="works-title-inner display max-w-3xl text-4xl font-light md:text-6xl">{t.works.title}</h2>
+              <h2 className="works-title-inner display max-w-3xl text-4xl font-light leading-[1.16] md:text-6xl">{t.works.title}</h2>
             </div>
           </div>
           <p className="col-span-12 mt-5 max-w-xl text-base leading-7 text-[#DCE8F8] md:col-span-5 md:mt-0">{t.works.lead}</p>
@@ -135,7 +135,7 @@ export function WorksGallery() {
             <p className="mono text-[10px] uppercase text-[#8FAAD0]">
               01 · {lead.year} · {lead.typology}
             </p>
-            <h3 className="display mt-2 text-3xl text-white md:text-5xl">{lead.title}</h3>
+            <h3 className="display mt-2 text-3xl leading-[1.16] text-white md:text-5xl">{lead.title}</h3>
             <p className="mt-1 text-sm text-[#DCE8F8]">{lead.place}</p>
           </div>
         </button>
@@ -161,7 +161,7 @@ export function WorksGallery() {
                 <p className="mono text-[10px] uppercase text-[#8FAAD0]">
                   {String(index + 2).padStart(2, "0")} · {item.year} · {item.typology}
                 </p>
-                <h3 className="display mt-2 text-2xl text-white md:text-3xl">{item.title}</h3>
+                <h3 className="display mt-2 text-2xl leading-[1.16] text-white md:text-3xl">{item.title}</h3>
                 <p className="mt-1 text-sm text-[#DCE8F8]">{item.place}</p>
               </div>
             </button>
@@ -170,7 +170,7 @@ export function WorksGallery() {
       </div>
 
       {active && openIndex !== null ? (
-        <div className="fixed inset-0 z-[70] bg-[#061121]/72 p-3 backdrop-blur-sm md:p-8" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[70] bg-[#061121]/88 p-3 md:p-8" role="dialog" aria-modal="true">
           <div
             ref={lightboxRef}
             className="mx-auto flex h-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-white/14 bg-[#0B1E38] min-[900px]:flex-row"
@@ -188,7 +188,7 @@ export function WorksGallery() {
                     {t.works.close}
                   </button>
                 </div>
-                <h3 className="display mt-6 text-4xl text-white">{active.title}</h3>
+                <h3 className="display mt-6 text-4xl leading-[1.16] text-white">{active.title}</h3>
                 <p className="mt-2 text-sm text-[#8FAAD0]">
                   {active.place} · {active.year}
                 </p>
