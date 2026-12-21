@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,9 +9,14 @@ import { useLanguage } from "@/components/language-provider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const FRAME_COUNT = 144;
+const FRAME_COUNT = 121;
 const FRAME_PATH = (index: number) =>
   `/frames/construction/frame-${String(index).padStart(3, "0")}.webp`;
+const LERP = 0.16;
+const STAGE = "#071426";
+const LOAD_CONCURRENCY = 10;
+const DESKTOP_PIN = 2800;
+const MOBILE_PIN = 2200;
 
 type FrameSource = ImageBitmap | HTMLImageElement;
 
@@ -20,6 +25,47 @@ function phaseIndex(progress: number) {
   if (progress < 0.45) return 1;
   if (progress < 0.75) return 2;
   return 3;
+}
+
+function pinDistance() {
+  return window.innerWidth >= 768 ? DESKTOP_PIN : MOBILE_PIN;
+}
+
+function sourceSize(source: FrameSource) {
+  if (source instanceof HTMLImageElement) {
+    return {
+      sw: source.naturalWidth || source.width || 1280,
+      sh: source.naturalHeight || source.height || 720,
+    };
+  }
+  return { sw: source.width, sh: source.height };
+}
+
+async function decodeFrame(index: number): Promise<FrameSource> {
+  const url = FRAME_PATH(index + 1);
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Frame ${index + 1} failed`);
+    const blob = await response.blob();
+    if (typeof createImageBitmap === "function") {
+      return await createImageBitmap(blob);
+    }
+  } catch {
+    // Fall through to HTMLImageElement decoding.
+  }
+
+  const image = new Image();
+  image.decoding = "async";
+  image.src = url;
+  if (typeof image.decode === "function") {
+    await image.decode();
+  } else {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error(`Frame ${index + 1} failed`));
+    });
+  }
+  return image;
 }
 
 export function ConstructionSequence() {
@@ -33,7 +79,9 @@ export function ConstructionSequence() {
   const needleRef = useRef<HTMLDivElement>(null);
   const phaseBadgeRef = useRef<HTMLParagraphElement>(null);
   const phaseNoteRef = useRef<HTMLParagraphElement>(null);
-  const [ready, setReady] = useState(false);
+  const framesRef = useRef<Array<FrameSource | null>>(Array.from({ length: FRAME_COUNT }, () => null));
+  const targetFrameRef = useRef(0);
+  const currentFrameRef = useRef(0);
   const phasesRef = useRef(t.sequence.phases);
   const phaseIndexRef = useRef(0);
   phasesRef.current = t.sequence.phases;
@@ -41,161 +89,190 @@ export function ConstructionSequence() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const section = sectionRef.current;
-    if (!canvas || !section) return;
+    const hud = hudRef.current;
+    if (!canvas || !section || !hud) return;
 
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const images: HTMLImageElement[] = [];
-    const bitmaps: Array<ImageBitmap | null> = Array.from({ length: FRAME_COUNT }, () => null);
-    let loaded = 0;
+    const frames = framesRef.current;
     let raf = 0;
-    let current = reduced ? 1 : 0;
-    let target = reduced ? 1 : 0;
     let disposed = false;
+    let lastDrawn = -1;
     let lastPhase = -1;
+    let dirty = true;
+    let cssWidth = 0;
+    let cssHeight = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
+      cssWidth = canvas.clientWidth;
+      cssHeight = canvas.clientHeight;
+      canvas.width = Math.max(1, Math.round(cssWidth * dpr));
+      canvas.height = Math.max(1, Math.round(cssHeight * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      dirty = true;
     };
 
-    const drawSource = (source: FrameSource, alpha: number) => {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const sw = "width" in source ? source.width : 1280;
-      const sh = "height" in source ? source.height : 720;
-      const scale = Math.max(width / sw, height / sh);
+    const nearestSource = (index: number): FrameSource | null => {
+      if (frames[index]) return frames[index];
+      for (let offset = 1; offset < FRAME_COUNT; offset += 1) {
+        const before = index - offset;
+        const after = index + offset;
+        if (before >= 0 && frames[before]) return frames[before];
+        if (after < FRAME_COUNT && frames[after]) return frames[after];
+      }
+      return null;
+    };
+
+    const drawVignette = () => {
+      const top = ctx.createLinearGradient(0, 0, 0, cssHeight * 0.22);
+      top.addColorStop(0, "rgba(7, 20, 38, 0.55)");
+      top.addColorStop(1, "rgba(7, 20, 38, 0)");
+      ctx.fillStyle = top;
+      ctx.fillRect(0, 0, cssWidth, cssHeight * 0.22);
+
+      const bottom = ctx.createLinearGradient(0, cssHeight * 0.86, 0, cssHeight);
+      bottom.addColorStop(0, "rgba(7, 20, 38, 0)");
+      bottom.addColorStop(1, "rgba(7, 20, 38, 0.28)");
+      ctx.fillStyle = bottom;
+      ctx.fillRect(0, cssHeight * 0.86, cssWidth, cssHeight * 0.14);
+
+      const left = ctx.createLinearGradient(0, 0, cssWidth * 0.08, 0);
+      left.addColorStop(0, "rgba(7, 20, 38, 0.42)");
+      left.addColorStop(1, "rgba(7, 20, 38, 0)");
+      ctx.fillStyle = left;
+      ctx.fillRect(0, 0, cssWidth * 0.08, cssHeight);
+
+      const right = ctx.createLinearGradient(cssWidth, 0, cssWidth * 0.92, 0);
+      right.addColorStop(0, "rgba(7, 20, 38, 0.42)");
+      right.addColorStop(1, "rgba(7, 20, 38, 0)");
+      ctx.fillStyle = right;
+      ctx.fillRect(cssWidth * 0.92, 0, cssWidth * 0.08, cssHeight);
+    };
+
+    const paint = (frameIndex: number) => {
+      const source = nearestSource(frameIndex);
+      ctx.fillStyle = STAGE;
+      ctx.fillRect(0, 0, cssWidth, cssHeight);
+      if (!source) return;
+
+      const { sw, sh } = sourceSize(source);
+      const scale = Math.min(cssWidth / sw, cssHeight / sh);
       const dw = sw * scale;
       const dh = sh * scale;
-      const portrait = height / width > 1.15;
-      const focus = portrait ? 0.5 - 0.12 * Math.min(1, Math.max(0, (current - 0.38) / 0.28)) : 0.5;
-      const dx = (width - dw) * focus;
-      const dy = (height - dh) / 2;
-      ctx.globalAlpha = alpha;
+      const dx = (cssWidth - dw) / 2;
+      const dy = cssHeight - dh;
       ctx.drawImage(source, dx, dy, dw, dh);
-      ctx.globalAlpha = 1;
+      drawVignette();
     };
 
-    const sourceFor = (index: number): FrameSource | null => {
-      const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
-      return bitmaps[clamped] ?? (images[clamped]?.complete ? images[clamped] : null);
-    };
-
-    const paint = (value: number) => {
-      const exact = value * (FRAME_COUNT - 1);
-      const i = Math.floor(exact);
-      const frac = exact - i;
-      const a = sourceFor(i);
-      const b = sourceFor(Math.min(FRAME_COUNT - 1, i + 1));
-      ctx.fillStyle = "#061121";
-      ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
-      if (a) drawSource(a, 1);
-      if (b && frac > 0.001) drawSource(b, frac);
-    };
-
-    const updateHud = (value: number) => {
-      const elevation = `${(value * 24.5).toFixed(1)} m`;
-      const percent = Math.round(value * 100);
+    const updateHud = (progress: number) => {
+      const elevation = `${(progress * 24.5).toFixed(1)} m`;
+      const percent = Math.round(progress * 100);
       if (elevationRef.current) elevationRef.current.textContent = elevation;
       if (elevationMobileRef.current) elevationMobileRef.current.textContent = elevation;
       if (percentRef.current) percentRef.current.textContent = `${percent}%`;
       if (needleRef.current) needleRef.current.style.width = `${percent}%`;
-      const nextPhase = phaseIndex(value);
-      if (nextPhase !== lastPhase) {
-        lastPhase = nextPhase;
-        phaseIndexRef.current = nextPhase;
-        const item = phasesRef.current[nextPhase];
-        if (phaseBadgeRef.current) phaseBadgeRef.current.textContent = `${item.code} / ${item.name}`;
-        if (phaseNoteRef.current) phaseNoteRef.current.textContent = item.note;
-      }
+
+      const nextPhase = phaseIndex(progress);
+      if (nextPhase === lastPhase) return;
+      lastPhase = nextPhase;
+      phaseIndexRef.current = nextPhase;
+      const item = phasesRef.current[nextPhase];
+      if (phaseBadgeRef.current) phaseBadgeRef.current.textContent = `${item.code} / ${item.name}`;
+      if (phaseNoteRef.current) phaseNoteRef.current.textContent = item.note;
+
+      const nodes = hud.querySelectorAll<HTMLElement>("[data-phase]");
+      nodes.forEach((node, index) => {
+        const active = index === nextPhase;
+        gsap.to(node, {
+          autoAlpha: active ? 1 : 0,
+          yPercent: active ? 0 : index < nextPhase ? -110 : 110,
+          duration: reduced ? 0 : 0.42,
+          ease: "power3.out",
+          overwrite: true,
+        });
+      });
     };
 
     const tick = () => {
       if (disposed) return;
-      current += (target - current) * (reduced ? 1 : 0.14);
-      if (Math.abs(target - current) < 0.0004) current = target;
-      paint(current);
-      updateHud(current);
+      const target = reduced ? FRAME_COUNT - 1 : targetFrameRef.current;
+      currentFrameRef.current += (target - currentFrameRef.current) * (reduced ? 1 : LERP);
+      if (Math.abs(target - currentFrameRef.current) < 0.001) {
+        currentFrameRef.current = target;
+      }
+
+      const rounded = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(currentFrameRef.current)));
+      if (dirty || rounded !== lastDrawn) {
+        paint(rounded);
+        lastDrawn = rounded;
+        dirty = false;
+      }
+
+      const progress = FRAME_COUNT <= 1 ? 0 : currentFrameRef.current / (FRAME_COUNT - 1);
+      updateHud(progress);
       raf = window.requestAnimationFrame(tick);
     };
 
-    const onScroll = () => {
-      if (reduced) {
-        target = 1;
+    const loadAll = async () => {
+      frames[0] = await decodeFrame(0);
+      if (disposed) {
+        if (frames[0] instanceof ImageBitmap) frames[0].close();
+        frames[0] = null;
         return;
       }
-      const rect = section.getBoundingClientRect();
-      const total = section.offsetHeight - window.innerHeight;
-      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
-      target = total <= 0 ? 0 : scrolled / total;
-    };
+      dirty = true;
 
-    const decodeNearby = async (center: number) => {
-      if (typeof createImageBitmap !== "function") return;
-      const start = Math.max(0, center - 10);
-      const end = Math.min(FRAME_COUNT - 1, center + 10);
-      for (let i = start; i <= end; i += 1) {
-        if (bitmaps[i] || !images[i]?.complete) continue;
-        try {
-          bitmaps[i] = await createImageBitmap(images[i]);
-        } catch {
-          bitmaps[i] = null;
+      const remaining = Array.from({ length: FRAME_COUNT - 1 }, (_, index) => index + 1);
+      for (let start = 0; start < remaining.length; start += LOAD_CONCURRENCY) {
+        if (disposed) return;
+        const batch = remaining.slice(start, start + LOAD_CONCURRENCY);
+        const decoded = await Promise.all(
+          batch.map(async (index) => {
+            try {
+              return [index, await decodeFrame(index)] as const;
+            } catch {
+              return [index, null] as const;
+            }
+          }),
+        );
+        if (disposed) {
+          decoded.forEach(([, source]) => {
+            if (source instanceof ImageBitmap) source.close();
+          });
+          return;
         }
-      }
-      for (let i = 0; i < FRAME_COUNT; i += 1) {
-        if (Math.abs(i - center) > 18 && bitmaps[i]) {
-          bitmaps[i]?.close();
-          bitmaps[i] = null;
-        }
+        decoded.forEach(([index, source]) => {
+          frames[index] = source;
+        });
+        dirty = true;
       }
     };
 
     resize();
     window.addEventListener("resize", resize);
-    window.addEventListener("scroll", onScroll, { passive: true });
 
-    for (let i = 1; i <= FRAME_COUNT; i += 1) {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = FRAME_PATH(i);
-      img.onload = () => {
-        loaded += 1;
-        if (loaded === 1 || loaded === FRAME_COUNT) {
-          setReady(true);
-          paint(reduced ? 1 : 0);
-        }
-        if (i <= 8 && typeof createImageBitmap === "function") {
-          createImageBitmap(img)
-            .then((bitmap) => {
-              if (!disposed) bitmaps[i - 1] = bitmap;
-            })
-            .catch(() => undefined);
-        }
-      };
-      images[i - 1] = img;
+    if (reduced) {
+      targetFrameRef.current = FRAME_COUNT - 1;
+      currentFrameRef.current = FRAME_COUNT - 1;
     }
 
-    onScroll();
+    void loadAll();
     raf = window.requestAnimationFrame(tick);
-
-    const decodeTimer = window.setInterval(() => {
-      const center = Math.round(current * (FRAME_COUNT - 1));
-      void decodeNearby(center);
-    }, 400);
 
     return () => {
       disposed = true;
       window.cancelAnimationFrame(raf);
-      window.clearInterval(decodeTimer);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", onScroll);
-      bitmaps.forEach((bitmap) => bitmap?.close());
+      frames.forEach((source, index) => {
+        if (source instanceof ImageBitmap) source.close();
+        frames[index] = null;
+      });
     };
   }, []);
 
@@ -204,32 +281,25 @@ export function ConstructionSequence() {
       const section = sectionRef.current;
       const hud = hudRef.current;
       if (!section || !hud) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
-        gsap.set(hud.querySelectorAll("[data-phase]"), { autoAlpha: 0 });
-        gsap.set(hud.querySelector("[data-phase='3']"), { autoAlpha: 1 });
-        return;
-      }
-
       const phases = hud.querySelectorAll("[data-phase]");
       gsap.set(phases, { autoAlpha: 0, yPercent: 110 });
-      gsap.set(phases[0], { autoAlpha: 1, yPercent: 0 });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gsap.set(phases[reduced ? phases.length - 1 : 0], { autoAlpha: 1, yPercent: 0 });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.65,
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: () => `+=${pinDistance()}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          targetFrameRef.current = reduced ? FRAME_COUNT - 1 : self.progress * (FRAME_COUNT - 1);
         },
       });
-
-      tl.to(phases[0], { autoAlpha: 0, yPercent: -110, duration: 0.18 }, 0.18)
-        .fromTo(phases[1], { autoAlpha: 0, yPercent: 110 }, { autoAlpha: 1, yPercent: 0, duration: 0.12 }, 0.2)
-        .to(phases[1], { autoAlpha: 0, yPercent: -110, duration: 0.18 }, 0.43)
-        .fromTo(phases[2], { autoAlpha: 0, yPercent: 110 }, { autoAlpha: 1, yPercent: 0, duration: 0.12 }, 0.45)
-        .to(phases[2], { autoAlpha: 0, yPercent: -110, duration: 0.18 }, 0.73)
-        .fromTo(phases[3], { autoAlpha: 0, yPercent: 110 }, { autoAlpha: 1, yPercent: 0, duration: 0.12 }, 0.75);
+      ScrollTrigger.refresh();
     },
     { scope: sectionRef, dependencies: [locale] },
   );
@@ -243,79 +313,74 @@ export function ConstructionSequence() {
   const active = t.sequence.phases[0];
 
   return (
-    <section id="cantiere" ref={sectionRef} className="relative h-[560vh] bg-[#061121]">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,17,33,0.88)_0%,rgba(6,17,33,0.5)_42%,transparent_72%)] md:bg-[linear-gradient(90deg,rgba(6,17,33,0.82)_0%,rgba(6,17,33,0.42)_38%,transparent_68%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,17,33,0.72)_0%,rgba(6,17,33,0.28)_28%,transparent_48%,transparent_68%,rgba(6,17,33,0.78)_100%)] md:bg-[linear-gradient(180deg,rgba(6,17,33,0.42)_0%,transparent_24%,transparent_68%,rgba(6,17,33,0.7)_100%)]" />
+    <section id="cantiere" ref={sectionRef} className="relative h-[100svh] overflow-hidden bg-[#071426]">
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,20,38,0.72)_0%,rgba(7,20,38,0.28)_36%,transparent_62%)] md:bg-[linear-gradient(90deg,rgba(7,20,38,0.62)_0%,rgba(7,20,38,0.22)_32%,transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(7,20,38,0.55)_0%,transparent_100%)]" />
 
-        <div ref={hudRef} className="relative z-10 flex h-full flex-col justify-between px-5 pb-10 pt-28 md:px-10">
-          <div className="site-shell flex items-start justify-between gap-6">
-            <div>
-              <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.hero.kicker}</p>
-              <h1 className="display mt-4 text-5xl font-extralight tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:text-7xl">
-                HMZ S.R.L.
-              </h1>
-              <div className="relative mt-5 h-[4.6rem] max-w-xl overflow-hidden md:h-[6.4rem]">
-                {t.sequence.phases.map((item, index) => (
-                  <p
-                    key={item.code}
-                    data-phase={index}
-                    className="display absolute inset-x-0 top-0 text-3xl font-light text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
-                  >
-                    {item.code} / {item.name}
-                  </p>
+      <div ref={hudRef} className="relative z-10 flex h-full flex-col justify-between px-5 pb-8 pt-24 md:px-10 md:pb-10 md:pt-28">
+        <div className="site-shell flex items-start justify-between gap-6">
+          <div>
+            <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.hero.kicker}</p>
+            <h1 className="display mt-4 text-5xl font-extralight tracking-[0.04em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:text-7xl">
+              HMZ S.R.L.
+            </h1>
+            <div className="relative mt-5 h-[4.6rem] max-w-xl overflow-hidden md:h-[6.4rem]">
+              {t.sequence.phases.map((item, index) => (
+                <p
+                  key={item.code}
+                  data-phase={index}
+                  className="display absolute inset-x-0 top-0 text-3xl font-light text-white [text-shadow:0_2px_24px_rgba(7,20,38,0.9)] md:text-5xl"
+                >
+                  {item.code} / {item.name}
+                </p>
+              ))}
+            </div>
+            <p ref={phaseNoteRef} className="mt-3 max-w-md text-sm leading-6 text-[#DCE8F8] [text-shadow:0_1px_16px_rgba(7,20,38,0.9)]">
+              {active.note}
+            </p>
+          </div>
+          <div className="hidden flex-col items-end gap-4 md:flex">
+            <FlagSwitcher />
+            <div className="flex items-stretch gap-3">
+              <div className="flex flex-col justify-between py-1" aria-hidden="true">
+                {["24.5", "18.0", "12.0", "6.0", "0.0"].map((tick) => (
+                  <span key={tick} className="flex items-center gap-2">
+                    <span className="mono text-[9px] text-[#8FAAD0]">{tick}</span>
+                    <span className="block h-px w-3 bg-white/30" />
+                  </span>
                 ))}
               </div>
-              <p ref={phaseNoteRef} className="mt-3 max-w-md text-sm leading-6 text-[#DCE8F8] [text-shadow:0_1px_16px_rgba(7,20,38,0.9)]">
-                {active.note}
-              </p>
-            </div>
-            <div className="hidden flex-col items-end gap-4 md:flex">
-              <FlagSwitcher />
-              <div className="flex items-stretch gap-3">
-                <div className="flex flex-col justify-between py-1" aria-hidden="true">
-                  {["24.5", "18.0", "12.0", "6.0", "0.0"].map((tick) => (
-                    <span key={tick} className="flex items-center gap-2">
-                      <span className="mono text-[9px] text-[#8FAAD0]">{tick}</span>
-                      <span className="block h-px w-3 bg-white/30" />
-                    </span>
-                  ))}
-                </div>
-                <div className="text-right">
-                  <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.sequence.elevation}</p>
-                  <p ref={elevationRef} className="mono mt-1 text-3xl text-white">
-                    0.0 m
-                  </p>
-                </div>
+              <div className="text-right">
+                <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.sequence.elevation}</p>
+                <p ref={elevationRef} className="mono mt-1 text-3xl text-white">
+                  0.0 m
+                </p>
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="site-shell grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="max-w-md">
-              <p ref={phaseBadgeRef} className="mono text-[11px] text-[#60A5FA]">
-                {active.code} / {active.name}
-              </p>
-              <p className="mono mt-3 text-[11px] uppercase text-[#8FAAD0]">{t.hero.scroll} ↓</p>
+        <div className="site-shell grid gap-4 max-md:mb-[min(56.25vw,38svh)] md:grid-cols-[1fr_auto] md:items-end">
+          <div className="max-w-md">
+            <p ref={phaseBadgeRef} className="mono text-[11px] text-[#60A5FA]">
+              {active.code} / {active.name}
+            </p>
+            <p className="mono mt-3 text-[11px] uppercase text-[#8FAAD0]">{t.hero.scroll} ↓</p>
+          </div>
+          <div className="min-w-[220px]">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="mono text-[11px] uppercase text-[#8FAAD0]">{t.sequence.progress}</span>
+              <span ref={percentRef} className="mono text-[12px] text-white">
+                0%
+              </span>
             </div>
-            <div className="min-w-[220px]">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="mono text-[11px] uppercase text-[#8FAAD0]">{t.sequence.progress}</span>
-                <span ref={percentRef} className="mono text-[12px] text-white">
-                  0%
-                </span>
-              </div>
-              <div className="relative h-[3px] overflow-hidden rounded-full bg-white/10">
-                <div ref={needleRef} className="h-full bg-[#3B82F6]" style={{ width: "0%" }} />
-              </div>
-              <p ref={elevationMobileRef} className="mono mt-3 text-right text-sm text-white md:hidden">
-                0.0 m
-              </p>
-              {!ready ? (
-                <p className="mono mt-2 text-[10px] uppercase text-[#8FAAD0]">{t.hero.scroll}</p>
-              ) : null}
+            <div className="relative h-[3px] overflow-hidden rounded-full bg-white/10">
+              <div ref={needleRef} className="h-full bg-[#3B82F6]" style={{ width: "0%" }} />
             </div>
+            <p ref={elevationMobileRef} className="mono mt-3 text-right text-sm text-white md:hidden">
+              0.0 m
+            </p>
           </div>
         </div>
       </div>

@@ -1,8 +1,8 @@
 # HMZ S.R.L. — Impresa Edile & Ingegneria Civile
 
-Luxury European construction flagship for **HMZ S.R.L.** Deep architectural navy, white ink, a realistic 144-frame palace sequence, bespoke blue-hour photography, and a bilingual IT/EN quote configurator.
+Luxury European construction flagship for **HMZ S.R.L.** Deep architectural navy, white ink, a photorealistic 121-frame palace construction sequence, bespoke blue-hour photography, and a bilingual IT/EN quote configurator.
 
-Flagship di cantiere europeo per **HMZ S.R.L.** Blu notte architettonico, inchiostro bianco, sequenza realistica del palazzo in 144 fotogrammi, fotografia blue-hour e configuratore di preventivo bilingue IT/EN.
+Flagship di cantiere europeo per **HMZ S.R.L.** Blu notte architettonico, inchiostro bianco, sequenza fotorealistica del palazzo in 121 fotogrammi, fotografia blue-hour e configuratore di preventivo bilingue IT/EN.
 
 Repository: [`kallebesiqueira-dev/hmz-edile`](https://github.com/kallebesiqueira-dev/hmz-edile)
 
@@ -19,7 +19,7 @@ Il piano di design, i token, la griglia, il movimento e i componenti sono in [`D
 - Next.js 15 App Router, React 19, TypeScript
 - Tailwind CSS v4
 - GSAP 3 + ScrollTrigger
-- Three.js palace rendered offline into a WebP frame sequence
+- Photorealistic 121-frame WebP construction sequence (`1280×720`)
 
 ### Visual system
 
@@ -35,7 +35,7 @@ Typography:
 
 The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`.
 
-1. Full-viewport sticky construction hero. The palace rises from the survey grid to handover. Typography, phase title, elevation `0.0 m → 24.5 m` and progress sit on a clean stage.
+1. Full-viewport pinned construction hero. A real European palace rises from foundations to handover while a tower crane works over the site. Typography, phase title, elevation `0.0 m → 24.5 m` and progress sit on a clean stage.
 2. Manifesto and engineering metrics: 38+ years, 140+ works, Class A4, ISO 9001 · SOA.
 3. Opere selezionate: three blue-hour photographs in an asymmetric gallery, opening into a split GSAP lightbox.
 4. Metodo costruttivo: a scroll-pinned timeline of Ingegneria & BIM, Strutture & Involucro A4, and Chiavi in Mano.
@@ -44,13 +44,9 @@ The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, de
 
 ### Frame pipeline
 
-`scripts/construction-scene.html` builds a 6-storey Palazzo Contemporaneo: recessed ground colonnade, fair-faced white concrete slabs and fins, sapphire curtain wall with dark mullions, visible interiors and warm linear ceiling light, glass balconies, rooftop pavilion, travertine plaza reflections, and a lattice tower crane that rotates and withdraws before handover. The backdrop stays `#061121`.
+The live Hero uses 121 photorealistic WebP frames of a European palace under construction, `frame-001.webp` through `frame-121.webp`, stored in `public/frames/construction/`. Each plate is `1280×720` and keeps the full building, foreground stone plaza and working tower crane inside the frame.
 
-`scripts/generate-construction-frames.mjs` opens that scene in headless Chrome, renders frames `001–144` at `1280×720`, and writes WebP files to `public/frames/construction/`.
-
-```bash
-npm run generate:frames
-```
+`scripts/construction-scene.html` and `scripts/generate-construction-frames.mjs` remain in the repo as the earlier procedural renderer. The shipped sequence is the photorealistic set.
 
 Gallery photographs:
 
@@ -60,7 +56,9 @@ Gallery photographs:
 
 ### Motion
 
-`components/construction-sequence.tsx` keeps a CSS-sticky canvas stage. Frames are preloaded, decoded to `ImageBitmap` when available, and drawn with a `requestAnimationFrame` inertia loop plus sub-frame alpha crossfade. GSAP ScrollTrigger scrubs masked phase headlines, the elevation counter and the progress needle.
+`components/construction-sequence.tsx` pins a full-viewport canvas stage. Frame `001` is fetched and decoded first for instant first paint, then the remaining 120 frames load in parallel batches of 10 through `fetch` + `createImageBitmap`, falling back to `HTMLImageElement` + `img.decode()`. All decoded frames stay in a ref array for the life of the Hero.
+
+A dedicated `requestAnimationFrame` loop lerps `currentFrame += (targetFrame - currentFrame) * 0.16`. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, pin distance `+=2800` on desktop) only writes `targetFrameRef`. The canvas redraws when the rounded frame index changes or the viewport resizes, at a `devicePixelRatio` capped at 2. Drawing is aspect-ratio safe and bottom-anchored so the palace, plaza and crane stay fully visible, blended into `#071426`. Phase copy and HUD values update in the DOM; React state does not change on every scroll tick.
 
 Other sections use masked title lifts, horizontal rule sweeps, clip-path photographic reveals, gallery parallax, a pinned method timeline, a split lightbox, animated Preventivo figures, and a staggered drawer entrance. `prefers-reduced-motion` shows the completed palace and skips the choreography.
 
@@ -94,7 +92,7 @@ This is a standard Next.js app. Import [`kallebesiqueira-dev/hmz-edile`](https:/
 - Next.js 15 App Router, React 19, TypeScript
 - Tailwind CSS v4
 - GSAP 3 + ScrollTrigger
-- Palazzo Three.js renderizzato offline in una sequenza di fotogrammi WebP
+- Sequenza fotorealistica di 121 fotogrammi WebP (`1280×720`)
 
 ### Sistema visivo
 
@@ -110,7 +108,7 @@ Tipografia:
 
 Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`.
 
-1. Hero sticky a tutto schermo. Il palazzo cresce dalla griglia di cantiere alla consegna. Titolo di fase, quota `0.0 m → 24.5 m` e avanzamento restano su uno stage pulito.
+1. Hero pinnato a tutto schermo. Un palazzo europeo reale cresce dalle fondazioni alla consegna mentre una gru a torre lavora sul cantiere. Titolo di fase, quota `0.0 m → 24.5 m` e avanzamento restano su uno stage pulito.
 2. Manifesto e misure: 38+ anni, 140+ opere, Classe A4, ISO 9001 · SOA.
 3. Opere selezionate: tre fotografie blue-hour in una galleria asimmetrica, con lightbox GSAP a due colonne.
 4. Metodo costruttivo: timeline pinnata di Ingegneria & BIM, Strutture & Involucro A4 e Chiavi in Mano.
@@ -119,13 +117,9 @@ Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, i
 
 ### Pipeline dei fotogrammi
 
-`scripts/construction-scene.html` costruisce un Palazzo Contemporaneo di sei piani: colonnato arretrato al piano terra, solai e lame in calcestruzzo bianco faccia a vista, facciata continua zaffiro con montanti scuri, interni visibili e luce lineare calda, balconi in vetro, padiglione di copertura, riflessi della piazza in travertino e gru a traliccio che ruota e si ritira prima della consegna. Lo sfondo resta `#061121`.
+L’Hero usa 121 fotogrammi WebP fotorealistici di un palazzo europeo in costruzione, da `frame-001.webp` a `frame-121.webp`, in `public/frames/construction/`. Ogni lastra è `1280×720` e tiene nell’inquadratura l’intero edificio, la piazza in pietra e la gru a torre al lavoro.
 
-`scripts/generate-construction-frames.mjs` apre la scena in Chrome headless, renderizza i fotogrammi `001–144` a `1280×720` e scrive i WebP in `public/frames/construction/`.
-
-```bash
-npm run generate:frames
-```
+`scripts/construction-scene.html` e `scripts/generate-construction-frames.mjs` restano nel repository come precedente renderer procedurale. La sequenza pubblicata è quella fotorealistica.
 
 Fotografie di galleria:
 
@@ -135,7 +129,9 @@ Fotografie di galleria:
 
 ### Movimento
 
-`components/construction-sequence.tsx` mantiene uno stage canvas sticky. I fotogrammi vengono precaricati, decodificati in `ImageBitmap` quando possibile e disegnati con un loop `requestAnimationFrame` a inerzia e crossfade alpha. GSAP ScrollTrigger sincronizza i titoli di fase mascherati, il contatore di quota e l’ago di avanzamento.
+`components/construction-sequence.tsx` pinna uno stage canvas a tutto schermo. Il fotogramma `001` viene scaricato e decodificato per primo, poi i restanti 120 fotogrammi si caricano in batch paralleli da 10 con `fetch` + `createImageBitmap`, con fallback `HTMLImageElement` + `img.decode()`. Tutti i fotogrammi restano in un array ref per tutta la vita dell’Hero.
+
+Un loop `requestAnimationFrame` interpola `currentFrame += (targetFrame - currentFrame) * 0.16`. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, distanza di pin `+=2800` su desktop) aggiorna solo `targetFrameRef`. Il canvas ridisegna quando cambia l’indice arrotondato o la viewport, con `devicePixelRatio` limitato a 2. Il disegno rispetta il rapporto 16:9 e ancora l’immagine in basso, così palazzo, piazza e gru restano interamente visibili e si fondono in `#071426`. Testi di fase e HUD si aggiornano nel DOM, senza `setState` React a ogni tick di scroll.
 
 Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni fotografiche `clip-path`, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne, cifre animate del Preventivo e ingresso staggered del drawer. Con `prefers-reduced-motion` viene mostrato il palazzo completato e la coreografia viene saltata.
 
