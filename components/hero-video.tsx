@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
 
 const SEAM_SECONDS = 0.35;
@@ -102,7 +103,7 @@ export function HeroVideo() {
     <section id="cantiere" className="relative h-[calc(100svh-1rem)] min-h-[calc(100svh-1rem)] w-full overflow-hidden bg-[#071426] sm:h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-1.5rem)] md:h-[calc(100svh-2rem)] md:min-h-[calc(100svh-2rem)] lg:h-[calc(100svh-2.5rem)] lg:min-h-[calc(100svh-2.5rem)]">
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[73%_center] sm:object-[68%_center] md:object-center"
         src="/video/hero-work.mp4"
         poster="/images/hero-poster.jpg"
         autoPlay
@@ -111,6 +112,13 @@ export function HeroVideo() {
         playsInline
         preload="metadata"
         aria-hidden="true"
+      />
+      <Image
+        src="/images/hero-poster.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="hidden object-cover object-[73%_center] sm:object-[68%_center] md:object-center motion-reduce:block"
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(7,20,38,0.38)_0%,transparent_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent_0%,rgba(7,20,38,0.72)_100%)] sm:h-44" />
