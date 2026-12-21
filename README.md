@@ -19,7 +19,7 @@ Il piano di design, i token, la griglia, il movimento e i componenti sono in [`D
 - Next.js 15 App Router, React 19, TypeScript
 - Tailwind CSS v4
 - GSAP 3 + ScrollTrigger
-- Photorealistic 121-frame WebP construction sequence (`1280×720`)
+- Looping Hero video of real interior renovation work
 
 ### Visual system
 
@@ -33,9 +33,9 @@ Typography:
 
 ### Architecture
 
-The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`. Real contact details live in `lib/contact.ts`. Switching language updates the copy in place and refreshes ScrollTrigger; pinned Hero and Method timelines are not torn down.
+The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`. Real contact details live in `lib/contact.ts`. Switching language updates the copy in place and refreshes ScrollTrigger; the pinned Method timeline is not torn down.
 
-1. Full-viewport pinned construction hero. The canvas sequence is a visual of site work, not a claimed completed project. The stage names **HMZ Edile — Abdelaziz Mohamed**, Milan & Province, and the real experience line.
+1. Full-viewport looping Hero video of real interior renovation work, with a navy scrim. The stage names **HMZ Edile — Abdelaziz Mohamed**, Milan & Province, and the real experience line, plus Quote and WhatsApp actions.
 2. Intro with the verified facts: in Italy since 2015, 3 years in business, Milan & Province, five services.
 3. Services: five cards, one for each real service, opening into a split lightbox.
 4. Method: a scroll-pinned timeline of site visit, clear quote, careful execution, and clean handover.
@@ -48,27 +48,23 @@ The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, de
 - Email: `edilehmz@gmail.com`
 - Area: Milan & Province
 
-### Frame pipeline
+### Hero video and service photography
 
-The live Hero uses 121 photorealistic WebP frames of a European palace under construction, `frame-001.webp` through `frame-121.webp`, stored in `public/frames/construction/`. Each plate is `1280×720` and keeps the full building, foreground stone plaza and working tower crane inside the frame.
+The live Hero uses `public/video/hero-work.mp4`, an 8-second looping shot of real interior renovation work, with `public/images/hero-poster.jpg` as the poster. The video autoplays muted, loops, and plays inline. A short opacity dip near the loop seam keeps the restart from jumping. `prefers-reduced-motion` pauses the video and leaves the poster visible.
 
-`scripts/construction-scene.html` and `scripts/generate-construction-frames.mjs` remain in the repo as the earlier procedural renderer. The shipped sequence is the photorealistic set.
+Service photographs:
 
-Service photographs and frames:
-
-- `public/images/palazzo-nord.jpg`
-- `public/images/polo-direzionale.jpg`
-- `public/images/residenza-alpina.jpg`
-- `public/frames/construction/frame-078.webp`
-- `public/frames/construction/frame-036.webp`
+- `public/images/service-bagni-appartamenti.jpg`
+- `public/images/service-cartongesso.jpg`
+- `public/images/service-cappotto-termico.jpg`
+- `public/images/service-rasatura-pittura.jpg`
+- `public/images/service-riparazioni.jpg`
 
 ### Motion
 
-`components/construction-sequence.tsx` pins a full-viewport canvas stage. Frame `001` is fetched and decoded first for instant first paint, then the remaining 120 frames load in parallel batches of 10 through `fetch` + `createImageBitmap`, falling back to `HTMLImageElement` + `img.decode()`. All decoded frames stay in a ref array for the life of the Hero.
+`components/hero-video.tsx` fills a `100svh` stage with the looping renovation video and a navy gradient scrim so the white type stays readable. There is no canvas preloader, no frame lerp loop, and no Hero pin spacer. `/video` and `/images` are served with long-lived immutable cache headers.
 
-A dedicated `requestAnimationFrame` loop lerps `currentFrame += (targetFrame - currentFrame) * 0.22`. The loop pauses when the Hero leaves the viewport or the tab is hidden. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, pin distance `+=2800` on desktop) only writes `targetFrameRef`. A `ResizeObserver` plus window and visual-viewport listeners keep the canvas backing store matched to the Hero CSS size after reload or live resize, at a `devicePixelRatio` capped at 2. Drawing is full-bleed `cover`: landscape frames sit edge-to-edge with a bottom-weighted vertical anchor so the palace, crane and stone plaza stay visible; portrait frames cover the Hero and bias toward the palace. On mobile the phase and scroll HUD stays pinned to the bottom of the viewport. Phase copy and HUD values update in the DOM; React state does not change on every scroll tick. Remaining frames decode in small batches that yield to the main thread. `/frames` and `/images` are served with long-lived immutable cache headers.
-
-Display titles use a `1.16` line-height and padded reveal masks so descenders and Italian accents stay fully visible. Other sections use masked title lifts, horizontal rule sweeps, transform/opacity reveals, gallery parallax, a pinned method timeline, a split lightbox, and a staggered drawer entrance. `prefers-reduced-motion` shows the completed palace and skips the choreography.
+Display titles use a `1.16` line-height and padded reveal masks so descenders and Italian accents stay fully visible. Other sections use masked title lifts, horizontal rule sweeps, transform/opacity reveals, gallery parallax, a pinned method timeline, a split lightbox, and a staggered drawer entrance. `prefers-reduced-motion` pauses the Hero video and skips the remaining choreography.
 
 ### Quote request
 
@@ -100,7 +96,7 @@ This is a standard Next.js app. Import [`kallebesiqueira-dev/hmz-edile`](https:/
 - Next.js 15 App Router, React 19, TypeScript
 - Tailwind CSS v4
 - GSAP 3 + ScrollTrigger
-- Sequenza fotorealistica di 121 fotogrammi WebP (`1280×720`)
+- Video Hero in loop di un vero lavoro di ristrutturazione interna
 
 ### Sistema visivo
 
@@ -114,9 +110,9 @@ Tipografia:
 
 ### Architettura
 
-Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`. I recapiti reali sono in `lib/contact.ts`. Il cambio lingua aggiorna i testi sul posto e ricalcola ScrollTrigger; i pin di Hero e Metodo non vengono smontati.
+Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`. I recapiti reali sono in `lib/contact.ts`. Il cambio lingua aggiorna i testi sul posto e ricalcola ScrollTrigger; il pin del Metodo non viene smontato.
 
-1. Hero pinnato a tutto schermo. La sequenza canvas è una visuale di cantiere, non un’opera dichiarata come realizzata. Lo stage riporta **HMZ Edile — Abdelaziz Mohamed**, Milano e provincia e l’esperienza reale.
+1. Hero a tutto schermo con video in loop di un vero lavoro di ristrutturazione interna e velo blu notte. Lo stage riporta **HMZ Edile — Abdelaziz Mohamed**, Milano e provincia, l’esperienza reale e i pulsanti Preventivo e WhatsApp.
 2. Introduzione con i fatti verificati: in Italia dal 2015, impresa da 3 anni, Milano e provincia, cinque servizi.
 3. Servizi: cinque schede, una per ogni servizio reale, con lightbox a due colonne.
 4. Metodo: timeline pinnata di sopralluogo, preventivo chiaro, esecuzione curata e consegna pulita.
@@ -129,27 +125,23 @@ Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, i
 - Email: `edilehmz@gmail.com`
 - Area: Milano e provincia
 
-### Pipeline dei fotogrammi
+### Video Hero e fotografie dei servizi
 
-L’Hero usa 121 fotogrammi WebP fotorealistici di un palazzo europeo in costruzione, da `frame-001.webp` a `frame-121.webp`, in `public/frames/construction/`. Ogni lastra è `1280×720` e tiene nell’inquadratura l’intero edificio, la piazza in pietra e la gru a torre al lavoro.
+L’Hero usa `public/video/hero-work.mp4`, una ripresa di 8 secondi in loop di un vero lavoro di ristrutturazione interna, con `public/images/hero-poster.jpg` come poster. Il video parte in automatico, senza audio, in loop e inline. Un breve calo di opacità vicino al punto di loop evita lo stacco. Con `prefers-reduced-motion` il video si ferma e resta visibile il poster.
 
-`scripts/construction-scene.html` e `scripts/generate-construction-frames.mjs` restano nel repository come precedente renderer procedurale. La sequenza pubblicata è quella fotorealistica.
+Fotografie dei servizi:
 
-Fotografie e fotogrammi dei servizi:
-
-- `public/images/palazzo-nord.jpg`
-- `public/images/polo-direzionale.jpg`
-- `public/images/residenza-alpina.jpg`
-- `public/frames/construction/frame-078.webp`
-- `public/frames/construction/frame-036.webp`
+- `public/images/service-bagni-appartamenti.jpg`
+- `public/images/service-cartongesso.jpg`
+- `public/images/service-cappotto-termico.jpg`
+- `public/images/service-rasatura-pittura.jpg`
+- `public/images/service-riparazioni.jpg`
 
 ### Movimento
 
-`components/construction-sequence.tsx` pinna uno stage canvas a tutto schermo. Il fotogramma `001` viene scaricato e decodificato per primo, poi i restanti 120 fotogrammi si caricano in batch paralleli da 10 con `fetch` + `createImageBitmap`, con fallback `HTMLImageElement` + `img.decode()`. Tutti i fotogrammi restano in un array ref per tutta la vita dell’Hero.
+`components/hero-video.tsx` riempie uno stage `100svh` con il video di ristrutturazione in loop e un velo blu notte, così i testi bianchi restano leggibili. Non ci sono preloader canvas, loop di fotogrammi né pin spacer dell’Hero. `/video` e `/images` usano cache immutable a lunga durata.
 
-Un loop `requestAnimationFrame` interpola `currentFrame += (targetFrame - currentFrame) * 0.22`. Il loop si ferma quando l’Hero esce dalla viewport o la scheda è nascosta. GSAP ScrollTrigger (`scrub: true`, `anticipatePin: 1`, distanza di pin `+=2800` su desktop) aggiorna solo `targetFrameRef`. Un `ResizeObserver` e i listener di resize tengono il backing store del canvas allineato alla misura CSS dell’Hero dopo reload o ridimensionamento, con `devicePixelRatio` limitato a 2. Il disegno è `cover` a tutto schermo: in landscape l’immagine riempie l’Hero con ancoraggio verso il basso, così palazzo, gru e piazza restano visibili; in portrait copre l’Hero e punta sul palazzo. Su mobile fase e testo di scorrimento restano ancorati in fondo. I fotogrammi restanti si decodificano in piccoli batch che cedono il main thread. `/frames` e `/images` usano cache immutable a lunga durata.
-
-I titoli display usano interlinea `1.16` e maschere con padding, così discendenti e accenti italiani restano interamente visibili. Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni in transform/opacity, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne e ingresso staggered del drawer. Con `prefers-reduced-motion` viene mostrato il palazzo completato e la coreografia viene saltata.
+I titoli display usano interlinea `1.16` e maschere con padding, così discendenti e accenti italiani restano interamente visibili. Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni in transform/opacity, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne e ingresso staggered del drawer. Con `prefers-reduced-motion` il video Hero si ferma e la coreografia restante viene saltata.
 
 ### Preventivo
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ConstructionSequence } from "@/components/construction-sequence";
+import { HeroVideo } from "@/components/hero-video";
 import { ManifestoStrip } from "@/components/manifesto-strip";
 import { MethodChapters } from "@/components/method-chapters";
 import { QuoteConfigurator } from "@/components/quote-configurator";
@@ -40,7 +40,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-[#061121] text-[#DCE8F8]">
       <SiteNav onQuote={() => setQuoteOpen(true)} />
-      <ConstructionSequence />
+      <HeroVideo onQuote={() => setQuoteOpen(true)} />
       <ManifestoStrip />
       <WorksGallery />
       <MethodChapters />

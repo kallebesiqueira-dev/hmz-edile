@@ -23,22 +23,12 @@ export const copy = {
       close: "Chiudi navigazione",
     },
     hero: {
-      kicker: "HMZ Edile — Abdelaziz Mohamed · Milano e provincia",
-      title: "Lavori di casa, fatti con cura.",
-      lead: "Ristrutturazioni, cartongesso, cappotto, finiture e riparazioni a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
-      scroll: "Scorri la sequenza",
-    },
-    sequence: {
-      kicker: "Sequenza di cantiere",
-      title: "Dal grezzo alla finitura.",
-      elevation: "Quota",
-      progress: "Avanzamento",
-      phases: [
-        { code: "01", name: "Preparazione", note: "Si parte dal rilievo e dalla preparazione del cantiere." },
-        { code: "02", name: "Struttura", note: "Si interviene su pareti, supporti e parti da ricostruire." },
-        { code: "03", name: "Involucro", note: "Si chiudono superfici, isolamenti e protezioni." },
-        { code: "04", name: "Finitura", note: "Si completa il lavoro e si lascia l’ambiente pulito." },
-      ],
+      kicker: "Milano e provincia",
+      title: "HMZ Edile — Abdelaziz Mohamed",
+      area: "Milano e provincia",
+      experience: "In Italia dal 2015, impresa da 3 anni",
+      quoteCta: "Preventivo",
+      whatsappCta: "WhatsApp",
     },
     manifesto: {
       kicker: "Impresa",
@@ -65,7 +55,7 @@ export const copy = {
           title: "Ristrutturazioni bagni e appartamenti",
           place: "Milano e provincia",
           typology: "Ristrutturazione",
-          image: "/images/palazzo-nord.jpg",
+          image: "/images/service-bagni-appartamenti.jpg",
           summary:
             "Rifacimento di bagni e appartamenti: demolizioni leggere, impianti da predisporre con i tecnici di competenza, rivestimenti, sanitari e finiture. Il perimetro del lavoro si definisce sul posto.",
           specs: ["Bagni", "Appartamenti", "Sopralluogo a Milano e provincia"],
@@ -75,7 +65,7 @@ export const copy = {
           title: "Cartongesso: pareti, controsoffitti, velette",
           place: "Milano e provincia",
           typology: "Cartongesso",
-          image: "/images/polo-direzionale.jpg",
+          image: "/images/service-cartongesso.jpg",
           summary:
             "Pareti in cartongesso, controsoffitti e velette per luce. Serve a ridistribuire gli ambienti, chiudere impianti e preparare una superficie pronta per la finitura.",
           specs: ["Pareti", "Controsoffitti", "Velette"],
@@ -85,7 +75,7 @@ export const copy = {
           title: "Cappotto termico",
           place: "Milano e provincia",
           typology: "Cappotto",
-          image: "/images/residenza-alpina.jpg",
+          image: "/images/service-cappotto-termico.jpg",
           summary:
             "Posa di cappotto termico su pareti esterne, con preparazione del supporto, pannelli, rasatura e finitura. La soluzione adatta si valuta sull’edificio, in sopralluogo.",
           specs: ["Pareti esterne", "Isolamento", "Finitura del cappotto"],
@@ -95,7 +85,7 @@ export const copy = {
           title: "Rasatura, gesso finto, pittura",
           place: "Milano e provincia",
           typology: "Finiture",
-          image: "/frames/construction/frame-078.webp",
+          image: "/images/service-rasatura-pittura.jpg",
           summary:
             "Rasatura delle superfici, gesso finto e pittura. Il lavoro porta pareti e soffitti a una finitura uniforme, dopo la preparazione del fondo.",
           specs: ["Rasatura", "Gesso finto", "Pittura"],
@@ -105,7 +95,7 @@ export const copy = {
           title: "Riparazioni: umidità, infiltrazioni, crepe",
           place: "Milano e provincia",
           typology: "Riparazioni",
-          image: "/frames/construction/frame-036.webp",
+          image: "/images/service-riparazioni.jpg",
           summary:
             "Interventi su umidità, infiltrazioni e crepe. Prima si guarda la causa visibile sul posto, poi si propone la riparazione adatta alla parete o al punto danneggiato.",
           specs: ["Umidità", "Infiltrazioni", "Crepe"],
@@ -232,22 +222,12 @@ export const copy = {
       close: "Close navigation",
     },
     hero: {
-      kicker: "HMZ Edile — Abdelaziz Mohamed · Milan & Province",
-      title: "Home works, done with care.",
-      lead: "Renovations, drywall, insulation, finishes and repairs in Milan and province. In Italy since 2015 · 3 years in business.",
-      scroll: "Scroll the sequence",
-    },
-    sequence: {
-      kicker: "Site sequence",
-      title: "From bare structure to finish.",
-      elevation: "Elevation",
-      progress: "Progress",
-      phases: [
-        { code: "01", name: "Preparation", note: "Work starts with the survey and site preparation." },
-        { code: "02", name: "Structure", note: "Walls, supports and parts that need rebuilding are addressed." },
-        { code: "03", name: "Envelope", note: "Surfaces, insulation and protection are closed." },
-        { code: "04", name: "Finish", note: "The work is completed and the space is left clean." },
-      ],
+      kicker: "Milan & Province",
+      title: "HMZ Edile — Abdelaziz Mohamed",
+      area: "Milan & Province",
+      experience: "In Italy since 2015 · 3 years in business",
+      quoteCta: "Quote",
+      whatsappCta: "WhatsApp",
     },
     manifesto: {
       kicker: "Studio",
@@ -274,7 +254,7 @@ export const copy = {
           title: "Bathroom & Apartment Renovations",
           place: "Milan & Province",
           typology: "Renovation",
-          image: "/images/palazzo-nord.jpg",
+          image: "/images/service-bagni-appartamenti.jpg",
           summary:
             "Bathroom and apartment renovations: light demolition, preparation for services by the relevant trades, finishes, fixtures and coatings. The scope is defined on site.",
           specs: ["Bathrooms", "Apartments", "Site visit in Milan & Province"],
@@ -284,7 +264,7 @@ export const copy = {
           title: "Drywall: Partitions, Suspended Ceilings & Lighting Coves",
           place: "Milan & Province",
           typology: "Drywall",
-          image: "/images/polo-direzionale.jpg",
+          image: "/images/service-cartongesso.jpg",
           summary:
             "Drywall partitions, suspended ceilings and lighting coves. Used to reshape rooms, conceal services and prepare a surface ready for finishing.",
           specs: ["Partitions", "Suspended ceilings", "Lighting coves"],
@@ -294,7 +274,7 @@ export const copy = {
           title: "External Thermal Insulation",
           place: "Milan & Province",
           typology: "Insulation",
-          image: "/images/residenza-alpina.jpg",
+          image: "/images/service-cappotto-termico.jpg",
           summary:
             "External thermal insulation on outside walls, including substrate preparation, boards, skim coat and finish. The suitable system is assessed on the building during the site visit.",
           specs: ["External walls", "Insulation", "Insulation finish"],
@@ -304,7 +284,7 @@ export const copy = {
           title: "Skim Coating, Decorative Plaster & Painting",
           place: "Milan & Province",
           typology: "Finishes",
-          image: "/frames/construction/frame-078.webp",
+          image: "/images/service-rasatura-pittura.jpg",
           summary:
             "Skim coating, decorative plaster and painting. Walls and ceilings are brought to an even finish after the background has been prepared.",
           specs: ["Skim coating", "Decorative plaster", "Painting"],
@@ -314,7 +294,7 @@ export const copy = {
           title: "Repairs: Dampness, Leaks & Cracks",
           place: "Milan & Province",
           typology: "Repairs",
-          image: "/frames/construction/frame-036.webp",
+          image: "/images/service-riparazioni.jpg",
           summary:
             "Repairs for dampness, leaks and cracks. The visible cause is checked on site first, then the suitable repair is proposed for the damaged wall or area.",
           specs: ["Dampness", "Leaks", "Cracks"],

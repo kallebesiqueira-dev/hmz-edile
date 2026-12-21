@@ -8,7 +8,7 @@ Sistema per HMZ Edile — Abdelaziz Mohamed. Campo blu notte, inchiostro bianco 
 
 The page is a single vertical sequence, not a brochure grid copied from another studio.
 
-1. **Cantiere** — full-viewport construction stage. The visual sequence stays on a clean stage with the real business name.
+1. **Hero** — full-viewport looping renovation video with a navy scrim and the real business name.
 2. **Impresa** — editorial statement and the verified facts: 2015, 3 years, Milan, five services.
 3. **Servizi** — five service plates opening into a split lightbox.
 4. **Metodo** — four practical chapters on a scroll timeline.
@@ -63,14 +63,14 @@ GSAP and ScrollTrigger drive the page. Curves:
 
 - `power4.out` for masked title lifts and clip-path reveals
 - `expo.out` for rules, drawers, and plate settles
-- `none` with scrub for the construction sequence, parallax, and timeline progress
+- `none` with scrub for gallery parallax and timeline progress
 
-`prefers-reduced-motion` shows the completed palace, skips scrubbed choreography, and leaves content visible.
+`prefers-reduced-motion` pauses the Hero video on the poster, skips scrubbed choreography, and leaves content visible.
 
 ## Components
 
 - **Navigation pill** — brand, section links, SVG flags, quote action.
-- **Hero HUD** — phase title, elevation `0.0 m → 24.5 m`, progress needle, scroll cue. No crosshair rules.
+- **Hero video** — looping renovation footage, navy scrim, real name, area, experience, Quote and WhatsApp.
 - **Fact strip** — four verified facts.
 - **Service plate** — photograph, service name, area, lightbox trigger.
 - **Method chapter** — code, badges, statement, three measures.
@@ -80,4 +80,4 @@ GSAP and ScrollTrigger drive the page. Curves:
 
 ## Architecture
 
-`app/page.tsx` mounts `LanguageProvider` and `HomePage`. Copy lives in `lib/i18n.ts`. Quote math lives in `lib/quote.ts`. The construction canvas is `components/construction-sequence.tsx`, fed by `public/frames/construction/`. Gallery photographs live in `public/images/`.
+`app/page.tsx` mounts `LanguageProvider` and `HomePage`. Copy lives in `lib/i18n.ts`. Contact details live in `lib/contact.ts`. The Hero video is `components/hero-video.tsx`, fed by `public/video/hero-work.mp4`. Service photographs live in `public/images/`.
