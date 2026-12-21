@@ -1,0 +1,388 @@
+export type Locale = "it" | "en";
+
+export const LOCALES: Locale[] = ["it", "en"];
+
+export function isLocale(value: string | null | undefined): value is Locale {
+  return value === "it" || value === "en";
+}
+
+export const copy = {
+  it: {
+    metaTitle: "HMZ S.R.L. · Impresa Edile & Ingegneria Civile",
+    metaDescription:
+      "HMZ S.R.L. — edilizia civile, ristrutturazioni e ingegneria strutturale. Preventivo indicativo e sequenza costruttiva dal cantiere alla consegna.",
+    brandLine: "Edilizia Civile · Ristrutturazioni · Ingegneria Strutturale",
+    nav: {
+      sequence: "Cantiere",
+      manifesto: "Manifesto",
+      works: "Opere",
+      method: "Metodo",
+      quote: "Preventivo",
+      cta: "Preventivo",
+      open: "Apri navigazione",
+      close: "Chiudi navigazione",
+    },
+    hero: {
+      kicker: "HMZ S.R.L. — Impresa Edile & Ingegneria Civile",
+      title: "Dal segno di cantiere alla consegna.",
+      lead: "Una sequenza costruttiva europea: fondazioni, struttura, involucro e finiture. Scorri per vedere l’edificio nascere da zero.",
+      scroll: "Scorri per costruire",
+    },
+    sequence: {
+      kicker: "Sequenza costruttiva",
+      title: "Sei piani, un solo cantiere.",
+      elevation: "Quota",
+      progress: "Avanzamento",
+      phases: [
+        { code: "01", name: "Fondazioni", note: "Scavo, getto della platea e capisaldi di cantiere." },
+        { code: "02", name: "Struttura", note: "Gru a torre, nucleo ascensore, pilastri e armature." },
+        { code: "03", name: "Involucro", note: "Solai, montanti, pannelli prefabbricati e facciata continua." },
+        { code: "04", name: "Consegna", note: "Terrazza di copertura, piazza e ritiro della gru." },
+      ],
+    },
+    manifesto: {
+      kicker: "Manifesto",
+      title: "La misura prima del gesto.",
+      lead: "HMZ S.R.L. costruisce palazzi contemporanei con la disciplina di un cantiere europeo: struttura, luce e involucro nascono dallo stesso disegno.",
+      metrics: [
+        { value: 38, suffix: "+", label: "Anni" },
+        { value: 140, suffix: "+", label: "Opere" },
+        { value: 0, suffix: "", label: "Classe A4", display: "A4" },
+        { value: 0, suffix: "", label: "ISO 9001 · SOA", display: "ISO · SOA" },
+      ],
+    },
+    works: {
+      kicker: "Opere selezionate",
+      title: "Tre finestre sull’Europa costruita.",
+      lead: "Residenze, direzionale e riqualificazione: ogni opera è un telaio di luce, calcestruzzo bianco e vetro blu.",
+      open: "Apri scheda",
+      close: "Chiudi",
+      prev: "Opera precedente",
+      next: "Opera successiva",
+      items: [
+        {
+          id: "alpina",
+          title: "Residenza Alpina Bianca",
+          place: "Courmayeur · Valle d’Aosta",
+          year: "2024",
+          typology: "Residenziale",
+          image: "/images/residenza-alpina.jpg",
+          summary:
+            "Volumi bianchi a gradoni, logge profonde e serramenti a taglio termico. Un edificio di montagna pensato per la luce radente e per l’inerzia del calcestruzzo.",
+          specs: ["1.840 m²", "Classe A4", "Legno-cemento ibrido"],
+        },
+        {
+          id: "direzionale",
+          title: "Polo Direzionale Azzurro",
+          place: "Milano · Porta Nuova",
+          year: "2025",
+          typology: "Direzionale",
+          image: "/images/polo-direzionale.jpg",
+          summary:
+            "Facciata continua blu cobalto, nuclei in calcestruzzo e piastra pubblica al piano terra. Un involucro tecnico per uffici ad alta efficienza.",
+          specs: ["9.600 m²", "Facciata continua", "BIM LOD 400"],
+        },
+        {
+          id: "palazzo",
+          title: "Riqualificazione Palazzo Nord",
+          place: "Torino · Quadrilatero",
+          year: "2023",
+          typology: "Riqualificazione",
+          image: "/images/palazzo-nord.jpg",
+          summary:
+            "Consolidamento strutturale, cappotto interno compatibile e inserto vetrato contemporaneo sul cortile. Il palazzo resta, la prestazione cambia.",
+          specs: ["3.250 m²", "SOA OG2", "Vincolo paesaggistico"],
+        },
+      ],
+    },
+    method: {
+      kicker: "Metodo costruttivo",
+      title: "Tre capitoli, una sola responsabilità.",
+      chapters: [
+        {
+          code: "01",
+          title: "Ingegneria & BIM",
+          body: "Il modello federato coordina strutture, impianti e involucro prima del primo getto. Ogni interferenza si risolve in ufficio, non in cantiere.",
+          metrics: [
+            { label: "Modello", value: "LOD 350–400" },
+            { label: "Tolleranza", value: "±5 mm" },
+            { label: "Norma", value: "ISO 9001" },
+          ],
+          badges: ["ISO 9001", "SOA OG1", "BIM"],
+        },
+        {
+          code: "02",
+          title: "Strutture & Involucro A4",
+          body: "Cappotto, serramenti a triplo vetro e impianti a pompa di calore portano l’edificio in Classe A4, con verifica termoigrometrica e blower door.",
+          metrics: [
+            { label: "Classe", value: "A4" },
+            { label: "Trasmittanza", value: "0,14 W/m²K" },
+            { label: "Tenuta", value: "n50 ≤ 0,6" },
+          ],
+          badges: ["Classe A4", "CAM", "nZEB"],
+        },
+        {
+          code: "03",
+          title: "Chiavi in Mano",
+          body: "Un unico interlocutore dalla pratica edilizia alla consegna. Direzione lavori, sicurezza e collaudo restano in capo a HMZ S.R.L.",
+          metrics: [
+            { label: "Contratto", value: "Chiavi in mano" },
+            { label: "Garanzia", value: "10 anni" },
+            { label: "Consegna", value: "Collaudo" },
+          ],
+          badges: ["SOA", "ISO 9001", "DL"],
+        },
+      ],
+    },
+    quote: {
+      kicker: "Preventivo indicativo",
+      title: "Configura l’intervento. Leggi la stima.",
+      lead: "Una forchetta economica europea, non un’offerta. Serve a orientare superficie, finitura e moduli prima del sopralluogo.",
+      typeLabel: "Tipo di intervento",
+      types: [
+        { id: "nuova", label: "Nuova Costruzione" },
+        { id: "risto", label: "Ristrutturazione Integrale" },
+        { id: "energia", label: "Riqualificazione Energetica" },
+        { id: "commerciale", label: "Edilizia Commerciale" },
+      ],
+      areaLabel: "Superficie",
+      finishLabel: "Livello di finitura",
+      finishes: [
+        { id: "tecnico", label: "Tecnico" },
+        { id: "arch", label: "Architettonico" },
+        { id: "premium", label: "Chiavi in Mano Premium" },
+      ],
+      modulesLabel: "Moduli aggiuntivi",
+      modules: [
+        { id: "bim", label: "Progettazione BIM" },
+        { id: "a4", label: "Cappotto & Classe A4" },
+        { id: "pv", label: "Fotovoltaico & Pompa di Calore" },
+        { id: "pratiche", label: "Pratiche & Direzione Lavori" },
+      ],
+      plateRef: "REF · HMZ-2026 / IT",
+      estimate: "Stima indicativa",
+      duration: "Durata stimata",
+      energy: "Classe energetica",
+      months: "mesi",
+      request: "Richiedi Preventivo Ufficiale",
+      disclaimer: "Stima di orientamento. L’offerta ufficiale segue rilievo, pratiche e capitolato.",
+    },
+    drawer: {
+      kicker: "Richiesta ufficiale",
+      title: "Richiedi Preventivo",
+      lead: "Il riepilogo della configurazione è già compilato. Completa i recapiti e le note tecniche.",
+      summary: "Riepilogo progetto",
+      firstName: "Nome",
+      lastName: "Cognome",
+      email: "Email",
+      phone: "Telefono",
+      city: "Comune / Località",
+      notes: "Note tecniche",
+      submit: "Invia richiesta",
+      close: "Chiudi",
+      successTitle: "Richiesta registrata",
+      successBody: "Abbiamo ricevuto la configurazione. Un tecnico HMZ ricontatterà il recapito indicato.",
+      receipt: "Ricevuta di richiesta",
+      required: "Campo obbligatorio",
+      invalidEmail: "Inserisci un indirizzo email valido",
+    },
+    closing: {
+      statement:
+        "Ogni opera nasce da una misura precisa: il terreno, la struttura, la luce. HMZ S.R.L. costruisce con la disciplina di un cantiere europeo.",
+    },
+    footer: {
+      copy: "© 2026 HMZ S.R.L. · by CTRL®",
+      place: "Milano · Torino · Bolzano",
+    },
+  },
+  en: {
+    metaTitle: "HMZ S.R.L. · Civil Construction & Structural Engineering",
+    metaDescription:
+      "HMZ S.R.L. — civil construction, renovation and structural engineering. Indicative quote and a construction sequence from site datum to handover.",
+    brandLine: "Civil Construction · Renovation · Structural Engineering",
+    nav: {
+      sequence: "Site",
+      manifesto: "Manifesto",
+      works: "Works",
+      method: "Method",
+      quote: "Quote",
+      cta: "Quote",
+      open: "Open navigation",
+      close: "Close navigation",
+    },
+    hero: {
+      kicker: "HMZ S.R.L. — Civil Construction & Structural Engineering",
+      title: "From the site datum to handover.",
+      lead: "A European construction sequence: foundations, structure, envelope and finishes. Scroll to watch the building rise from zero.",
+      scroll: "Scroll to build",
+    },
+    sequence: {
+      kicker: "Construction sequence",
+      title: "Six storeys, one site.",
+      elevation: "Elevation",
+      progress: "Progress",
+      phases: [
+        { code: "01", name: "Foundations", note: "Excavation, foundation slab pour and site datum markers." },
+        { code: "02", name: "Structure", note: "Tower crane, lift core, columns and reinforcement." },
+        { code: "03", name: "Envelope", note: "Slabs, mullions, precast panels and curtain wall." },
+        { code: "04", name: "Handover", note: "Roof terrace, plaza and crane withdrawal." },
+      ],
+    },
+    manifesto: {
+      kicker: "Manifesto",
+      title: "Measure before gesture.",
+      lead: "HMZ S.R.L. builds contemporary palazzi with the discipline of a European site: structure, light and envelope come from the same drawing.",
+      metrics: [
+        { value: 38, suffix: "+", label: "Years" },
+        { value: 140, suffix: "+", label: "Works" },
+        { value: 0, suffix: "", label: "Class A4", display: "A4" },
+        { value: 0, suffix: "", label: "ISO 9001 · SOA", display: "ISO · SOA" },
+      ],
+    },
+    works: {
+      kicker: "Selected works",
+      title: "Three windows on built Europe.",
+      lead: "Residences, offices and renovation: each work is a frame of light, white concrete and blue glass.",
+      open: "Open sheet",
+      close: "Close",
+      prev: "Previous work",
+      next: "Next work",
+      items: [
+        {
+          id: "alpina",
+          title: "Residenza Alpina Bianca",
+          place: "Courmayeur · Aosta Valley",
+          year: "2024",
+          typology: "Residential",
+          image: "/images/residenza-alpina.jpg",
+          summary:
+            "Stepped white volumes, deep loggias and thermal-break frames. A mountain building drawn for raking light and the inertia of concrete.",
+          specs: ["1,840 m²", "Class A4", "Hybrid timber-concrete"],
+        },
+        {
+          id: "direzionale",
+          title: "Polo Direzionale Azzurro",
+          place: "Milan · Porta Nuova",
+          year: "2025",
+          typology: "Office",
+          image: "/images/polo-direzionale.jpg",
+          summary:
+            "Cobalt curtain wall, concrete cores and a public ground-floor plate. A technical envelope for high-efficiency workplaces.",
+          specs: ["9,600 m²", "Curtain wall", "BIM LOD 400"],
+        },
+        {
+          id: "palazzo",
+          title: "Riqualificazione Palazzo Nord",
+          place: "Turin · Quadrilatero",
+          year: "2023",
+          typology: "Renovation",
+          image: "/images/palazzo-nord.jpg",
+          summary:
+            "Structural consolidation, compatible internal insulation and a contemporary glazed insertion on the courtyard. The palazzo remains; the performance changes.",
+          specs: ["3,250 m²", "SOA OG2", "Heritage constraint"],
+        },
+      ],
+    },
+    method: {
+      kicker: "Construction method",
+      title: "Three chapters, one responsibility.",
+      chapters: [
+        {
+          code: "01",
+          title: "Engineering & BIM",
+          body: "The federated model coordinates structure, services and envelope before the first pour. Clashes are resolved in the office, not on site.",
+          metrics: [
+            { label: "Model", value: "LOD 350–400" },
+            { label: "Tolerance", value: "±5 mm" },
+            { label: "Standard", value: "ISO 9001" },
+          ],
+          badges: ["ISO 9001", "SOA OG1", "BIM"],
+        },
+        {
+          code: "02",
+          title: "Structure & A4 Envelope",
+          body: "External insulation, triple glazing and heat-pump systems bring the building to Class A4, with hygrothermal checks and blower-door testing.",
+          metrics: [
+            { label: "Class", value: "A4" },
+            { label: "U-value", value: "0.14 W/m²K" },
+            { label: "Airtightness", value: "n50 ≤ 0.6" },
+          ],
+          badges: ["Class A4", "CAM", "nZEB"],
+        },
+        {
+          code: "03",
+          title: "Turnkey Delivery",
+          body: "One counterpart from planning consent to handover. Site supervision, safety and commissioning remain with HMZ S.R.L.",
+          metrics: [
+            { label: "Contract", value: "Turnkey" },
+            { label: "Warranty", value: "10 years" },
+            { label: "Handover", value: "Commissioning" },
+          ],
+          badges: ["SOA", "ISO 9001", "Supervision"],
+        },
+      ],
+    },
+    quote: {
+      kicker: "Indicative quote",
+      title: "Configure the works. Read the estimate.",
+      lead: "A European cost range, not an offer. It orients area, finish and modules before the site survey.",
+      typeLabel: "Type of works",
+      types: [
+        { id: "nuova", label: "New Build" },
+        { id: "risto", label: "Full Renovation" },
+        { id: "energia", label: "Energy Retrofit" },
+        { id: "commerciale", label: "Commercial Construction" },
+      ],
+      areaLabel: "Floor area",
+      finishLabel: "Finish level",
+      finishes: [
+        { id: "tecnico", label: "Technical" },
+        { id: "arch", label: "Architectural" },
+        { id: "premium", label: "Turnkey Premium" },
+      ],
+      modulesLabel: "Additional modules",
+      modules: [
+        { id: "bim", label: "BIM Design" },
+        { id: "a4", label: "Insulation & Class A4" },
+        { id: "pv", label: "Photovoltaics & Heat Pump" },
+        { id: "pratiche", label: "Permits & Site Supervision" },
+      ],
+      plateRef: "REF · HMZ-2026 / EN",
+      estimate: "Indicative estimate",
+      duration: "Estimated duration",
+      energy: "Energy class",
+      months: "months",
+      request: "Request Official Quote",
+      disclaimer: "Orientation estimate. The official offer follows survey, permits and specification.",
+    },
+    drawer: {
+      kicker: "Official request",
+      title: "Request a Quote",
+      lead: "The configuration summary is already filled. Complete your details and technical notes.",
+      summary: "Project summary",
+      firstName: "First name",
+      lastName: "Last name",
+      email: "Email",
+      phone: "Phone",
+      city: "Town / Locality",
+      notes: "Technical notes",
+      submit: "Send request",
+      close: "Close",
+      successTitle: "Request recorded",
+      successBody: "We have received the configuration. An HMZ engineer will reply to the contact provided.",
+      receipt: "Request receipt",
+      required: "Required field",
+      invalidEmail: "Enter a valid email address",
+    },
+    closing: {
+      statement:
+        "Every work begins with a precise measure: the ground, the structure, the light. HMZ S.R.L. builds with the discipline of a European site.",
+    },
+    footer: {
+      copy: "© 2026 HMZ S.R.L. · by CTRL®",
+      place: "Milan · Turin · Bolzano",
+    },
+  },
+} as const;
+
+export type Copy = (typeof copy)[Locale];

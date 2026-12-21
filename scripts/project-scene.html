@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HMZ project renderer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #071426;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from "three";
+
+      const params = new URLSearchParams(location.search);
+      const variant = params.get("variant") ?? "office";
+      const WIDTH = window.innerWidth;
+      const HEIGHT = window.innerHeight;
+
+      const canvas = document.createElement("canvas");
+      document.body.appendChild(canvas);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(WIDTH, HEIGHT, false);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#071426");
+      scene.fog = new THREE.Fog("#0d2444", 48, 110);
+
+      const camera = new THREE.PerspectiveCamera(32, WIDTH / HEIGHT, 0.1, 220);
+
+      scene.add(new THREE.HemisphereLight("#9eb6d8", "#071426", 0.62));
+      const sun = new THREE.DirectionalLight("#f4f7ff", 2.25);
+      sun.position.set(-20, 30, 16);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.camera.left = -36;
+      sun.shadow.camera.right = 36;
+      sun.shadow.camera.top = 36;
+      sun.shadow.camera.bottom = -36;
+      scene.add(sun);
+      const fill = new THREE.DirectionalLight("#60a5fa", 0.48);
+      fill.position.set(18, 12, -12);
+      scene.add(fill);
+
+      const white = new THREE.MeshStandardMaterial({ color: "#f5f8fc", roughness: 0.68, metalness: 0.04 });
+      const whiteDeep = new THREE.MeshStandardMaterial({ color: "#e6eef6", roughness: 0.76, metalness: 0.03 });
+      const navy = new THREE.MeshStandardMaterial({ color: "#0a192f", roughness: 0.4, metalness: 0.16 });
+      const steel = new THREE.MeshStandardMaterial({ color: "#c5ced8", roughness: 0.28, metalness: 0.84 });
+      const glass = new THREE.MeshPhysicalMaterial({
+        color: "#4f8ec4",
+        roughness: 0.05,
+        metalness: 0.22,
+        transmission: 0.16,
+        transparent: true,
+        opacity: 0.82,
+      });
+      const glassDeep = new THREE.MeshPhysicalMaterial({
+        color: "#1d56a5",
+        roughness: 0.07,
+        metalness: 0.26,
+        transparent: true,
+        opacity: 0.62,
+      });
+      const groundMat = new THREE.MeshStandardMaterial({ color: "#0a1a30", roughness: 0.82, metalness: 0.1 });
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      function addBox(w, h, d, x, y, z, mat) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+        return mesh;
+      }
+
+      function addWindowGrid(originX, originY, originZ, cols, rows, gapX, gapY, w, h) {
+        for (let r = 0; r < rows; r += 1) {
+          for (let c = 0; c < cols; c += 1) {
+            addBox(w, h, 0.08, originX + c * gapX, originY + r * gapY, originZ, glassDeep);
+          }
+        }
+      }
+
+      if (variant === "alpine") {
+        addBox(28, 0.35, 18, 0, 0.18, 0, whiteDeep);
+        addBox(18, 4.4, 11, -2.2, 2.55, 0, white);
+        addBox(11, 3.8, 8.4, 6.1, 6.4, -0.3, white);
+        addBox(8.2, 3.1, 7.2, -6.2, 6.1, 0.5, white);
+        addBox(16.8, 2.5, 0.1, -2.2, 2.6, 5.55, glass);
+        addBox(9.6, 2.2, 0.1, 6.1, 6.45, 3.95, glass);
+        addBox(7.2, 1.8, 0.1, -6.2, 6.15, 4.15, glass);
+        addBox(17.2, 0.16, 1.7, -2.2, 4.7, 6.2, white);
+        addBox(10.2, 0.14, 1.5, 6.1, 8.25, 4.5, white);
+        addBox(8.4, 0.12, 1.3, -6.2, 7.7, 4.6, white);
+        addWindowGrid(-8.4, 2.3, 5.56, 3, 1, 2.3, 0, 1.3, 1.7);
+        addBox(3.4, 0.85, 0.12, -10.4, 0.65, 9.4, navy);
+        camera.position.set(28, 13, 30);
+        camera.lookAt(0, 4.4, 0);
+      } else if (variant === "palazzo") {
+        addBox(30, 0.32, 20, 0, 0.16, 0, whiteDeep);
+        addBox(22, 9.2, 12, 0, 4.8, 0, white);
+        addBox(22.6, 0.38, 12.6, 0, 9.55, 0, whiteDeep);
+        addBox(22.8, 0.22, 0.4, 0, 9.85, 6.2, white);
+        addBox(7.4, 7.4, 0.16, 0, 4.3, 6.08, glass);
+        addWindowGrid(-8.6, 2.5, 6.06, 2, 2, 2.6, 3.1, 1.45, 2.15);
+        addWindowGrid(4.0, 2.5, 6.06, 2, 2, 2.6, 3.1, 1.45, 2.15);
+        addBox(3.2, 3.4, 0.12, 0, 1.9, 6.12, navy);
+        addBox(4.6, 0.85, 0.12, -10.2, 0.65, 10.2, navy);
+        camera.position.set(26, 10.5, 28);
+        camera.lookAt(0, 4.6, 0);
+      } else {
+        addBox(30, 0.32, 20, 0, 0.16, 0, whiteDeep);
+        addBox(13.2, 24, 9.6, 0, 12.2, 0, white);
+        for (let f = 0; f < 9; f += 1) {
+          addBox(12.4, 1.65, 0.08, 0, 2.3 + f * 2.45, 4.86, glass);
+          addBox(12.6, 0.14, 1.25, 0, 3.25 + f * 2.45, 5.35, white);
+          addBox(0.08, 1.65, 8.8, 6.66, 2.3 + f * 2.45, 0, glass);
+        }
+        addBox(13.6, 0.38, 10, 0, 24.4, 0, whiteDeep);
+        addBox(5.4, 1.5, 3.8, 0, 25.3, 0, glassDeep);
+        addBox(4.4, 0.85, 0.12, -10.4, 0.65, 10.4, navy);
+        camera.position.set(48, 18, 50);
+        camera.lookAt(-1, 11, 0);
+      }
+
+      renderer.render(scene, camera);
+      window.__HMZ_READY = true;
+    </script>
+  </body>
+</html>
