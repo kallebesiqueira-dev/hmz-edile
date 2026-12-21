@@ -8,7 +8,7 @@ Sistema per HMZ s.r.l.s — Abdelaziz Mohamed. Campo blu notte, inchiostro bianc
 
 The page is a single vertical sequence, not a brochure grid copied from another studio.
 
-1. **Hero** — looping renovation video inside the framed shell, with only the small right-side signature.
+1. **Hero** — looping renovation video inside the framed shell, with only the centered bottom signature.
 2. **Impresa** — editorial statement and the verified facts: 2015, 3 years, Milan, five services.
 3. **Servizi** — five service plates opening into a split lightbox.
 4. **Metodo** — four practical chapters on a scroll timeline.
@@ -70,7 +70,7 @@ GSAP and ScrollTrigger drive the page. Curves:
 ## Components
 
 - **Navigation pill** — brand, section links, SVG flags, quote action.
-- **Hero video** — looping renovation footage and the small right-side signature only.
+- **Hero video** — looping renovation footage and the centered bottom signature only.
 - **Assistant** — compact bottom-right widget with verified answers and WhatsApp handoff.
 - **Fact strip** — four verified facts.
 - **Service plate** — photograph, service name, area, lightbox trigger.

@@ -35,7 +35,7 @@ Typography:
 
 The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`. Real contact details live in `lib/contact.ts`. Switching language updates the copy in place and refreshes ScrollTrigger; the pinned Method timeline is not torn down.
 
-1. Full-bleed looping Hero video of real interior renovation work. The only Hero text is the small right-side signature **HMZ s.r.l.s — Abdelaziz Mohamed**. There are no Hero CTAs.
+1. Full-bleed looping Hero video of real interior renovation work. The only Hero text is the centered bottom signature **HMZ s.r.l.s — Abdelaziz Mohamed**. There are no Hero CTAs.
 2. Intro with the verified facts: in Italy since 2015, 3 years in business, Milan & Province, five services.
 3. Services: five cards, one for each real service, opening into a split lightbox.
 4. Method: a scroll-pinned timeline of site visit, clear quote, careful execution, and clean handover.
@@ -113,7 +113,7 @@ Tipografia:
 
 Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`. I recapiti reali sono in `lib/contact.ts`. Il cambio lingua aggiorna i testi sul posto e ricalcola ScrollTrigger; il pin del Metodo non viene smontato.
 
-1. Hero a tutto campo con video in loop di un vero lavoro di ristrutturazione interna. L’unico testo dell’Hero è la piccola firma a destra **HMZ s.r.l.s — Abdelaziz Mohamed**. Non ci sono CTA nell’Hero.
+1. Hero a tutto campo con video in loop di un vero lavoro di ristrutturazione interna. L’unico testo dell’Hero è la firma centrata in basso **HMZ s.r.l.s — Abdelaziz Mohamed**. Non ci sono CTA nell’Hero.
 2. Introduzione con i fatti verificati: in Italia dal 2015, impresa da 3 anni, Milano e provincia, cinque servizi.
 3. Servizi: cinque schede, una per ogni servizio reale, con lightbox a due colonne.
 4. Metodo: timeline pinnata di sopralluogo, preventivo chiaro, esecuzione curata e consegna pulita.

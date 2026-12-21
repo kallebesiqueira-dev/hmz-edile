@@ -113,10 +113,10 @@ export function HeroVideo() {
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(7,20,38,0.38)_0%,transparent_100%)]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[min(100%,28rem)] bg-[linear-gradient(270deg,rgba(7,20,38,0.42)_0%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent_0%,rgba(7,20,38,0.72)_100%)] sm:h-44" />
       <div ref={veilRef} className="pointer-events-none absolute inset-0 bg-[#071426] opacity-0" />
 
-      <p className="absolute right-4 bottom-28 z-10 max-w-[min(100%-2rem,18rem)] text-right text-xs leading-5 tracking-[0.04em] text-white [text-shadow:0_1px_16px_rgba(7,20,38,0.85)] sm:right-8 sm:bottom-32 sm:text-sm sm:leading-6">
+      <p className="absolute inset-x-4 bottom-20 z-10 text-center text-base leading-[1.2] tracking-[0.03em] text-white [text-shadow:0_2px_18px_rgba(7,20,38,0.92)] sm:inset-x-8 sm:bottom-10 sm:text-xl md:text-2xl">
         {t.hero.signature}
       </p>
     </section>
