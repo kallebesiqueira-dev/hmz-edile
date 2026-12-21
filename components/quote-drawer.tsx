@@ -83,7 +83,7 @@ export function QuoteDrawer({ open, config, onClose }: Props) {
     const lines =
       locale === "it"
         ? [
-            "Buongiorno, vorrei un sopralluogo e un preventivo.",
+            "Buongiorno, sono HMZ s.r.l.s — Abdelaziz Mohamed. Vorrei un sopralluogo e un preventivo.",
             `Servizi: ${selected.map((item) => item.title).join(", ") || "da definire"}`,
             form.firstName || form.lastName ? `Nome: ${`${form.firstName} ${form.lastName}`.trim()}` : "",
             form.phone ? `Telefono: ${form.phone}` : "",
@@ -92,7 +92,7 @@ export function QuoteDrawer({ open, config, onClose }: Props) {
             form.notes ? `Note: ${form.notes}` : "",
           ]
         : [
-            "Hello, I would like a site visit and a quote.",
+            "Hello, this is HMZ s.r.l.s — Abdelaziz Mohamed. I would like a site visit and a quote.",
             `Services: ${selected.map((item) => item.title).join(", ") || "to be defined"}`,
             form.firstName || form.lastName ? `Name: ${`${form.firstName} ${form.lastName}`.trim()}` : "",
             form.phone ? `Phone: ${form.phone}` : "",

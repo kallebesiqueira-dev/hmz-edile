@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FlagSwitcher } from "@/components/flag-switcher";
 import { useLanguage } from "@/components/language-provider";
+import { BUSINESS } from "@/lib/contact";
 
 const SECTIONS = [
   { id: "servizi", key: "works" as const },
@@ -54,10 +55,10 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-4">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-4 sm:px-3 sm:pt-5 md:px-4 md:pt-6 lg:px-5 lg:pt-7">
       <div
         ref={rootRef}
-        className="pointer-events-auto w-[min(100%,420px)] md:w-auto md:max-w-[min(100%,760px)]"
+        className="pointer-events-auto w-[min(100%,420px)] max-w-[1440px] md:w-auto md:max-w-[min(100%,760px)]"
         onMouseEnter={() => {
           if (window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) {
             setOpen(true);
@@ -78,7 +79,7 @@ export function SiteNav({ onQuote }: { onQuote: () => void }) {
             onClick={() => setOpen((value) => !value)}
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#60A5FA]" />
-            <span className="display truncate text-[12px] font-normal tracking-[0.08em] md:text-[13px]">HMZ Edile</span>
+            <span className="display truncate text-[12px] font-normal tracking-[0.04em] md:text-[13px]">{BUSINESS.brand}</span>
           </button>
 
           <div

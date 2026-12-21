@@ -2,16 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/components/language-provider";
-import { whatsappHref } from "@/lib/contact";
 
 const SEAM_SECONDS = 0.35;
 
-type Props = {
-  onQuote: () => void;
-};
-
-export function HeroVideo({ onQuote }: Props) {
-  const { locale, t } = useLanguage();
+export function HeroVideo() {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
 
@@ -103,13 +98,8 @@ export function HeroVideo({ onQuote }: Props) {
     };
   }, []);
 
-  const whatsappMessage =
-    locale === "it"
-      ? "Buongiorno, vorrei un sopralluogo e un preventivo."
-      : "Hello, I would like a site visit and a quote.";
-
   return (
-    <section id="cantiere" className="relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-[#071426]">
+    <section id="cantiere" className="relative h-[calc(100svh-1rem)] min-h-[calc(100svh-1rem)] w-full overflow-hidden bg-[#071426] sm:h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-1.5rem)] md:h-[calc(100svh-2rem)] md:min-h-[calc(100svh-2rem)] lg:h-[calc(100svh-2.5rem)] lg:min-h-[calc(100svh-2.5rem)]">
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
@@ -122,40 +112,13 @@ export function HeroVideo({ onQuote }: Props) {
         preload="metadata"
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,20,38,0.78)_0%,rgba(7,20,38,0.42)_42%,rgba(7,20,38,0.18)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(7,20,38,0.62)_0%,transparent_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(180deg,transparent_0%,rgba(7,20,38,0.55)_48%,rgba(7,20,38,0.88)_100%)] md:h-[46%]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(7,20,38,0.38)_0%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[min(100%,28rem)] bg-[linear-gradient(270deg,rgba(7,20,38,0.42)_0%,transparent_100%)]" />
       <div ref={veilRef} className="pointer-events-none absolute inset-0 bg-[#071426] opacity-0" />
 
-      <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-[max(1.35rem,env(safe-area-inset-bottom))] pt-24 md:justify-end md:px-10 md:pb-16">
-        <div className="site-shell max-w-3xl">
-          <p className="mono text-[10px] uppercase leading-5 tracking-[0.14em] text-[#DCE8F8] md:text-[11px]">
-            {t.hero.kicker}
-          </p>
-          <h1 className="display mt-3 text-[2.15rem] font-extralight leading-[1.16] tracking-[0.02em] text-white [text-shadow:0_2px_28px_rgba(7,20,38,0.9)] md:mt-4 md:text-6xl">
-            {t.hero.title}
-          </h1>
-          <p className="mt-4 text-base leading-7 text-white md:text-lg">{t.hero.area}</p>
-          <p className="mt-1 text-sm leading-6 text-[#DCE8F8] md:text-base">{t.hero.experience}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={onQuote}
-              className="rounded-full bg-white px-6 py-3 text-sm font-medium text-[#071426]"
-            >
-              {t.hero.quoteCta}
-            </button>
-            <a
-              href={whatsappHref(whatsappMessage)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-white/30 bg-[#071426]/35 px-6 py-3 text-center text-sm text-white"
-            >
-              {t.hero.whatsappCta}
-            </a>
-          </div>
-        </div>
-      </div>
+      <p className="absolute right-4 bottom-28 z-10 max-w-[min(100%-2rem,18rem)] text-right text-xs leading-5 tracking-[0.04em] text-white [text-shadow:0_1px_16px_rgba(7,20,38,0.85)] sm:right-8 sm:bottom-32 sm:text-sm sm:leading-6">
+        {t.hero.signature}
+      </p>
     </section>
   );
 }

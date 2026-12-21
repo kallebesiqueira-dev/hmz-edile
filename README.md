@@ -1,8 +1,8 @@
-# HMZ Edile — Abdelaziz Mohamed
+# HMZ s.r.l.s — Abdelaziz Mohamed
 
-Bilingual site for **HMZ Edile — Abdelaziz Mohamed**. Residential works in Milan and province: bathroom and apartment renovations, drywall, external thermal insulation, skim coating / decorative plaster / painting, and repairs for dampness, leaks and cracks. In Italy since 2015 · 3 years in business.
+Bilingual site for **HMZ s.r.l.s — Abdelaziz Mohamed**. Residential works in Milan and province: bathroom and apartment renovations, drywall, external thermal insulation, skim coating / decorative plaster / painting, and repairs for dampness, leaks and cracks. In Italy since 2015 · 3 years in business.
 
-Sito bilingue di **HMZ Edile — Abdelaziz Mohamed**. Lavori residenziali a Milano e provincia: ristrutturazioni di bagni e appartamenti, cartongesso, cappotto termico, rasatura / gesso finto / pittura, e riparazioni per umidità, infiltrazioni e crepe. In Italia dal 2015, impresa da 3 anni.
+Sito bilingue di **HMZ s.r.l.s — Abdelaziz Mohamed**. Lavori residenziali a Milano e provincia: ristrutturazioni di bagni e appartamenti, cartongesso, cappotto termico, rasatura / gesso finto / pittura, e riparazioni per umidità, infiltrazioni e crepe. In Italia dal 2015, impresa da 3 anni.
 
 Repository: [`kallebesiqueira-dev/hmz-edile`](https://github.com/kallebesiqueira-dev/hmz-edile)
 
@@ -23,7 +23,7 @@ Il piano di design, i token, la griglia, il movimento e i componenti sono in [`D
 
 ### Visual system
 
-The page sits on architectural navy `#061121`, with secondary fields `#071426`, panels `#0B1E38` and `#10294C`, white headlines, body `#DCE8F8`, labels `#8FAAD0`, and cobalt signals `#3B82F6` / `#60A5FA`.
+The page sits in a rounded framed shell on a deep surround `#030913`. Inside the shell the field is `#071426`, with panels `#0B1E38` and `#10294C`, white headlines, body `#DCE8F8`, labels `#8FAAD0`, and cobalt signals `#3B82F6` / `#60A5FA`.
 
 Typography:
 
@@ -35,12 +35,13 @@ Typography:
 
 The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, defaults to Italian, and persists the choice in `localStorage`. Copy lives in `lib/i18n.ts`. Real contact details live in `lib/contact.ts`. Switching language updates the copy in place and refreshes ScrollTrigger; the pinned Method timeline is not torn down.
 
-1. Full-viewport looping Hero video of real interior renovation work, with a navy scrim. The stage names **HMZ Edile — Abdelaziz Mohamed**, Milan & Province, and the real experience line, plus Quote and WhatsApp actions.
+1. Full-bleed looping Hero video of real interior renovation work. The only Hero text is the small right-side signature **HMZ s.r.l.s — Abdelaziz Mohamed**. There are no Hero CTAs.
 2. Intro with the verified facts: in Italy since 2015, 3 years in business, Milan & Province, five services.
 3. Services: five cards, one for each real service, opening into a split lightbox.
 4. Method: a scroll-pinned timeline of site visit, clear quote, careful execution, and clean handover.
 5. Quote request: select the real services, then contact by WhatsApp, phone or email. No invented prices.
-6. Closing band, then a three-column footer with brand, navigation and real contacts. The copyright `© 2026 HMZ Edile — Abdelaziz Mohamed` sits at the very bottom.
+6. Closing band, then a three-column footer with brand, navigation and real contacts. The copyright `© 2026 HMZ s.r.l.s — Abdelaziz Mohamed` sits at the very bottom.
+7. A compact assistant on the bottom-right answers the verified facts in Italian and English, then hands off to WhatsApp.
 
 ### Contact
 
@@ -62,7 +63,7 @@ Service photographs:
 
 ### Motion
 
-`components/hero-video.tsx` fills a `100svh` stage with the looping renovation video and a navy gradient scrim so the white type stays readable. There is no canvas preloader, no frame lerp loop, and no Hero pin spacer. `/video` and `/images` are served with long-lived immutable cache headers.
+`components/hero-video.tsx` fills the framed Hero with the looping renovation video. The page sits in a rounded shell (`max-w-[1440px]`) with outer padding. A small assistant widget answers common questions from the verified facts and opens WhatsApp. There is no canvas preloader, no frame lerp loop, and no Hero pin spacer. `/video` and `/images` are served with long-lived immutable cache headers.
 
 Display titles use a `1.16` line-height and padded reveal masks so descenders and Italian accents stay fully visible. Other sections use masked title lifts, horizontal rule sweeps, transform/opacity reveals, gallery parallax, a pinned method timeline, a split lightbox, and a staggered drawer entrance. `prefers-reduced-motion` pauses the Hero video and skips the remaining choreography.
 
@@ -100,7 +101,7 @@ This is a standard Next.js app. Import [`kallebesiqueira-dev/hmz-edile`](https:/
 
 ### Sistema visivo
 
-La pagina poggia sul blu notte `#061121`, con campi secondari `#071426`, pannelli `#0B1E38` e `#10294C`, titoli bianchi, testo `#DCE8F8`, etichette `#8FAAD0` e segnali cobalto `#3B82F6` / `#60A5FA`.
+La pagina sta in un guscio arrotondato su un fondo `#030913`. Dentro il guscio il campo è `#071426`, con pannelli `#0B1E38` e `#10294C`, titoli bianchi, testo `#DCE8F8`, etichette `#8FAAD0` e segnali cobalto `#3B82F6` / `#60A5FA`.
 
 Tipografia:
 
@@ -112,12 +113,13 @@ Tipografia:
 
 Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, imposta l’italiano come lingua predefinita e salva la scelta in `localStorage`. I testi sono in `lib/i18n.ts`. I recapiti reali sono in `lib/contact.ts`. Il cambio lingua aggiorna i testi sul posto e ricalcola ScrollTrigger; il pin del Metodo non viene smontato.
 
-1. Hero a tutto schermo con video in loop di un vero lavoro di ristrutturazione interna e velo blu notte. Lo stage riporta **HMZ Edile — Abdelaziz Mohamed**, Milano e provincia, l’esperienza reale e i pulsanti Preventivo e WhatsApp.
+1. Hero a tutto campo con video in loop di un vero lavoro di ristrutturazione interna. L’unico testo dell’Hero è la piccola firma a destra **HMZ s.r.l.s — Abdelaziz Mohamed**. Non ci sono CTA nell’Hero.
 2. Introduzione con i fatti verificati: in Italia dal 2015, impresa da 3 anni, Milano e provincia, cinque servizi.
 3. Servizi: cinque schede, una per ogni servizio reale, con lightbox a due colonne.
 4. Metodo: timeline pinnata di sopralluogo, preventivo chiaro, esecuzione curata e consegna pulita.
 5. Richiesta di preventivo: si scelgono i servizi reali, poi si contatta via WhatsApp, telefono o email. Nessun prezzo inventato.
-6. Fascia di chiusura, poi footer a tre colonne con marchio, navigazione e recapiti reali. Il copyright `© 2026 HMZ Edile — Abdelaziz Mohamed` sta in fondo.
+6. Fascia di chiusura, poi footer a tre colonne con marchio, navigazione e recapiti reali. Il copyright `© 2026 HMZ s.r.l.s — Abdelaziz Mohamed` sta in fondo.
+7. Un assistente compatto in basso a destra risponde con i fatti verificati in italiano e inglese, poi passa a WhatsApp.
 
 ### Contatti
 
@@ -139,7 +141,7 @@ Fotografie dei servizi:
 
 ### Movimento
 
-`components/hero-video.tsx` riempie uno stage `100svh` con il video di ristrutturazione in loop e un velo blu notte, così i testi bianchi restano leggibili. Non ci sono preloader canvas, loop di fotogrammi né pin spacer dell’Hero. `/video` e `/images` usano cache immutable a lunga durata.
+`components/hero-video.tsx` riempie l’Hero incorniciato con il video di ristrutturazione in loop. La pagina sta in un guscio arrotondato (`max-w-[1440px]`) con padding esterno. Un piccolo assistente risponde alle domande comuni con i fatti verificati e apre WhatsApp. Non ci sono preloader canvas, loop di fotogrammi né pin spacer dell’Hero. `/video` e `/images` usano cache immutable a lunga durata.
 
 I titoli display usano interlinea `1.16` e maschere con padding, così discendenti e accenti italiani restano interamente visibili. Le altre sezioni usano titoli mascherati, regole orizzontali che si disegnano, rivelazioni in transform/opacity, parallasse in galleria, timeline pinnata del metodo, lightbox a due colonne e ingresso staggered del drawer. Con `prefers-reduced-motion` il video Hero si ferma e la coreografia restante viene saltata.
 

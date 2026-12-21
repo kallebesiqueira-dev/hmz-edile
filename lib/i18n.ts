@@ -8,9 +8,9 @@ export function isLocale(value: string | null | undefined): value is Locale {
 
 export const copy = {
   it: {
-    metaTitle: "HMZ Edile — Abdelaziz Mohamed · Milano e provincia",
+    metaTitle: "HMZ s.r.l.s — Abdelaziz Mohamed · Milano e provincia",
     metaDescription:
-      "HMZ Edile — Abdelaziz Mohamed. Ristrutturazioni, cartongesso, cappotto termico, finiture e riparazioni a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
+      "HMZ s.r.l.s — Abdelaziz Mohamed. Ristrutturazioni, cartongesso, cappotto termico, finiture e riparazioni a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
     brandLine: "Milano e provincia · In Italia dal 2015, impresa da 3 anni",
     nav: {
       sequence: "Cantiere",
@@ -23,17 +23,40 @@ export const copy = {
       close: "Chiudi navigazione",
     },
     hero: {
-      kicker: "Milano e provincia",
-      title: "HMZ Edile — Abdelaziz Mohamed",
-      area: "Milano e provincia",
-      experience: "In Italia dal 2015, impresa da 3 anni",
-      quoteCta: "Preventivo",
-      whatsappCta: "WhatsApp",
+      signature: "HMZ s.r.l.s — Abdelaziz Mohamed",
+    },
+    assistant: {
+      kicker: "Assistente",
+      title: "HMZ s.r.l.s",
+      button: "Chiedi",
+      open: "Apri assistente",
+      close: "Chiudi",
+      placeholder: "Scrivi una domanda",
+      send: "Invia",
+      whatsapp: "Continua su WhatsApp",
+      chips: {
+        services: "Servizi",
+        area: "Zona",
+        experience: "Esperienza",
+        quote: "Preventivo",
+        contact: "Contatti",
+      },
+      answers: {
+        services:
+          "I servizi sono: Ristrutturazioni bagni e appartamenti; Cartongesso: pareti, controsoffitti, velette; Cappotto termico; Rasatura, gesso finto, pittura; Riparazioni: umidità, infiltrazioni, crepe.",
+        area: "HMZ s.r.l.s — Abdelaziz Mohamed lavora a Milano e provincia.",
+        experience: "Abdelaziz Mohamed è in Italia dal 2015. L’impresa esiste da 3 anni.",
+        quote:
+          "Il preventivo si fa dopo un sopralluogo. Non ci sono prezzi online. Puoi chiedere il sopralluogo su WhatsApp, per telefono o via email.",
+        contact: "Telefono e WhatsApp: +39 366 166 3347. Email: edilehmz@gmail.com.",
+        fallback:
+          "Posso dirti i servizi, la zona, l’esperienza e come chiedere un sopralluogo. Per il lavoro specifico, continua su WhatsApp.",
+      },
     },
     manifesto: {
       kicker: "Impresa",
       title: "Un interlocutore a Milano e provincia.",
-      lead: "HMZ Edile — Abdelaziz Mohamed esegue lavori residenziali a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
+      lead: "HMZ s.r.l.s — Abdelaziz Mohamed esegue lavori residenziali a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
       metrics: [
         { id: "italy", display: "2015", label: "In Italia dal" },
         { id: "business", display: "3 anni", label: "Impresa da" },
@@ -157,7 +180,7 @@ export const copy = {
       title: "Scegli i servizi. Chiedi il sopralluogo.",
       lead: "Seleziona uno o più lavori. Il preventivo si fa dopo il sopralluogo a Milano e provincia: qui non ci sono prezzi inventati.",
       typeLabel: "Servizi richiesti",
-      plateRef: "HMZ EDILE · MILANO E PROVINCIA",
+      plateRef: "HMZ s.r.l.s · MILANO E PROVINCIA",
       summary: "Richiesta",
       empty: "Seleziona almeno un servizio",
       request: "Richiedi sopralluogo e preventivo",
@@ -187,13 +210,13 @@ export const copy = {
     closing: {
       kicker: "Contatto",
       title: "Parliamo del lavoro da fare.",
-      lead: "Per un sopralluogo a Milano e provincia scrivi su WhatsApp, chiama o manda una email. HMZ Edile — Abdelaziz Mohamed.",
+      lead: "Per un sopralluogo a Milano e provincia scrivi su WhatsApp, chiama o manda una email. HMZ s.r.l.s — Abdelaziz Mohamed.",
       cta: "Richiedi sopralluogo e preventivo",
       configurator: "Scegli i servizi",
     },
     footer: {
       positioning:
-        "HMZ Edile — Abdelaziz Mohamed. Lavori residenziali a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
+        "HMZ s.r.l.s — Abdelaziz Mohamed. Lavori residenziali a Milano e provincia. In Italia dal 2015, impresa da 3 anni.",
       credentials: "In Italia dal 2015 · Impresa da 3 anni",
       navTitle: "Navigazione",
       contactTitle: "Contatti",
@@ -202,14 +225,14 @@ export const copy = {
       phone: "+39 366 166 3347",
       phoneHref: "+393661663347",
       whatsapp: "WhatsApp",
-      copy: "© 2026 HMZ Edile — Abdelaziz Mohamed",
+      copy: "© 2026 HMZ s.r.l.s — Abdelaziz Mohamed",
       backToTop: "Torna su",
     },
   },
   en: {
-    metaTitle: "HMZ Edile — Abdelaziz Mohamed · Milan & Province",
+    metaTitle: "HMZ s.r.l.s — Abdelaziz Mohamed · Milan & Province",
     metaDescription:
-      "HMZ Edile — Abdelaziz Mohamed. Renovations, drywall, external insulation, finishes and repairs in Milan and province. In Italy since 2015 · 3 years in business.",
+      "HMZ s.r.l.s — Abdelaziz Mohamed. Renovations, drywall, external insulation, finishes and repairs in Milan and province. In Italy since 2015 · 3 years in business.",
     brandLine: "Milan & Province · In Italy since 2015 · 3 years in business",
     nav: {
       sequence: "Site",
@@ -222,17 +245,40 @@ export const copy = {
       close: "Close navigation",
     },
     hero: {
-      kicker: "Milan & Province",
-      title: "HMZ Edile — Abdelaziz Mohamed",
-      area: "Milan & Province",
-      experience: "In Italy since 2015 · 3 years in business",
-      quoteCta: "Quote",
-      whatsappCta: "WhatsApp",
+      signature: "HMZ s.r.l.s — Abdelaziz Mohamed",
+    },
+    assistant: {
+      kicker: "Assistant",
+      title: "HMZ s.r.l.s",
+      button: "Ask",
+      open: "Open assistant",
+      close: "Close",
+      placeholder: "Write a question",
+      send: "Send",
+      whatsapp: "Continue on WhatsApp",
+      chips: {
+        services: "Services",
+        area: "Area",
+        experience: "Experience",
+        quote: "Quote",
+        contact: "Contacts",
+      },
+      answers: {
+        services:
+          "The services are: Bathroom & Apartment Renovations; Drywall: Partitions, Suspended Ceilings & Lighting Coves; External Thermal Insulation; Skim Coating, Decorative Plaster & Painting; Repairs: Dampness, Leaks & Cracks.",
+        area: "HMZ s.r.l.s — Abdelaziz Mohamed works in Milan and province.",
+        experience: "Abdelaziz Mohamed has been in Italy since 2015. The business has been running for 3 years.",
+        quote:
+          "The quote follows a site visit. No prices are shown online. You can request the visit on WhatsApp, by phone or by email.",
+        contact: "Phone and WhatsApp: +39 366 166 3347. Email: edilehmz@gmail.com.",
+        fallback:
+          "I can tell you the services, the area, the experience and how to request a site visit. For the specific job, continue on WhatsApp.",
+      },
     },
     manifesto: {
       kicker: "Studio",
       title: "One contact for Milan and province.",
-      lead: "HMZ Edile — Abdelaziz Mohamed carries out residential works in Milan and province. In Italy since 2015 · 3 years in business.",
+      lead: "HMZ s.r.l.s — Abdelaziz Mohamed carries out residential works in Milan and province. In Italy since 2015 · 3 years in business.",
       metrics: [
         { id: "italy", display: "2015", label: "In Italy since" },
         { id: "business", display: "3 years", label: "In business" },
@@ -356,7 +402,7 @@ export const copy = {
       title: "Choose the services. Request a site visit.",
       lead: "Select one or more works. The quote follows a site visit in Milan and province: this page shows no invented prices.",
       typeLabel: "Requested services",
-      plateRef: "HMZ EDILE · MILAN & PROVINCE",
+      plateRef: "HMZ s.r.l.s · MILAN & PROVINCE",
       summary: "Request",
       empty: "Select at least one service",
       request: "Request a site visit and quote",
@@ -386,13 +432,13 @@ export const copy = {
     closing: {
       kicker: "Contact",
       title: "Let’s talk about the work.",
-      lead: "For a site visit in Milan and province, write on WhatsApp, call, or send an email. HMZ Edile — Abdelaziz Mohamed.",
+      lead: "For a site visit in Milan and province, write on WhatsApp, call, or send an email. HMZ s.r.l.s — Abdelaziz Mohamed.",
       cta: "Request a site visit and quote",
       configurator: "Choose the services",
     },
     footer: {
       positioning:
-        "HMZ Edile — Abdelaziz Mohamed. Residential works in Milan and province. In Italy since 2015 · 3 years in business.",
+        "HMZ s.r.l.s — Abdelaziz Mohamed. Residential works in Milan and province. In Italy since 2015 · 3 years in business.",
       credentials: "In Italy since 2015 · 3 years in business",
       navTitle: "Navigation",
       contactTitle: "Contacts",
@@ -401,7 +447,7 @@ export const copy = {
       phone: "+39 366 166 3347",
       phoneHref: "+393661663347",
       whatsapp: "WhatsApp",
-      copy: "© 2026 HMZ Edile — Abdelaziz Mohamed",
+      copy: "© 2026 HMZ s.r.l.s — Abdelaziz Mohamed",
       backToTop: "Back to top",
     },
   },

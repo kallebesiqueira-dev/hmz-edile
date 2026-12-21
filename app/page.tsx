@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/components/language-provider";
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#061121]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#030913]" />}>
       <LanguageProvider>
         <HomePage />
       </LanguageProvider>

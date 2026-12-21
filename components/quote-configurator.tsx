@@ -62,8 +62,8 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
     selected.length > 0 ? selected.map((item) => item.title).join(" · ") : t.quote.empty;
   const message =
     locale === "it"
-      ? `Buongiorno, vorrei un sopralluogo e un preventivo per: ${selected.map((item) => item.title).join(", ") || "un intervento"}.`
-      : `Hello, I would like a site visit and a quote for: ${selected.map((item) => item.title).join(", ") || "a job"}.`;
+      ? `Buongiorno, sono HMZ s.r.l.s — Abdelaziz Mohamed. Vorrei un sopralluogo e un preventivo per: ${selected.map((item) => item.title).join(", ") || "un intervento"}.`
+      : `Hello, this is HMZ s.r.l.s — Abdelaziz Mohamed. I would like a site visit and a quote for: ${selected.map((item) => item.title).join(", ") || "a job"}.`;
 
   const toggleService = (id: ServiceId) => {
     const exists = config.services.includes(id);
@@ -111,7 +111,7 @@ export function QuoteConfigurator({ config, onChange, onRequest }: Props) {
           </div>
 
           <div ref={plateRef} className="rounded-[32px] border border-white/14 bg-[#10294C] p-6 text-white md:p-8">
-            <p className="mono text-[11px] uppercase tracking-[0.16em] text-[#8FAAD0]">{t.quote.plateRef}</p>
+            <p className="mono text-[11px] tracking-[0.12em] text-[#8FAAD0]">{t.quote.plateRef}</p>
             <div className="mt-8">
               <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.quote.summary}</p>
               <p className="mt-3 text-base leading-7 text-white">{summary}</p>

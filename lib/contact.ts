@@ -1,6 +1,6 @@
 export const BUSINESS = {
-  brand: "HMZ Edile",
-  legalName: "HMZ Edile — Abdelaziz Mohamed",
+  brand: "HMZ s.r.l.s",
+  legalName: "HMZ s.r.l.s — Abdelaziz Mohamed",
   phoneDisplay: "+39 366 166 3347",
   phoneTel: "+393661663347",
   whatsapp: "https://wa.me/393661663347",

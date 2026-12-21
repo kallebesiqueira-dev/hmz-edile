@@ -20,9 +20,9 @@ const plex = IBM_Plex_Mono({
   variable: "--font-plex",
 });
 
-const title = "HMZ Edile — Abdelaziz Mohamed · Milano e provincia";
+const title = "HMZ s.r.l.s — Abdelaziz Mohamed · Milano e provincia";
 const description =
-  "HMZ Edile — Abdelaziz Mohamed. Ristrutturazioni, cartongesso, cappotto termico, finiture e riparazioni a Milano e provincia. In Italia dal 2015, impresa da 3 anni.";
+  "HMZ s.r.l.s — Abdelaziz Mohamed. Ristrutturazioni, cartongesso, cappotto termico, finiture e riparazioni a Milano e provincia. In Italia dal 2015, impresa da 3 anni.";
 
 export const metadata: Metadata = {
   title,

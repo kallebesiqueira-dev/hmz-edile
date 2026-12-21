@@ -25,7 +25,7 @@ html,
 body {
   max-width: 100%;
   overflow-x: clip;
-  background: var(--navy-void);
+  background: #030913;
   color: var(--white);
 }
 

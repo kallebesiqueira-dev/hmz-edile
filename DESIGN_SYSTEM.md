@@ -1,14 +1,14 @@
-# HMZ Edile — Design System
+# HMZ s.r.l.s — Design System
 
-Residential works site for HMZ Edile — Abdelaziz Mohamed. The system is a deep navy field, white architectural ink, and cobalt signals. It is documented here and implemented as CSS tokens in `app/tokens.css`.
+Residential works site for HMZ s.r.l.s — Abdelaziz Mohamed. The system is a deep navy field, white architectural ink, and cobalt signals. It is documented here and implemented as CSS tokens in `app/tokens.css`.
 
-Sistema per HMZ Edile — Abdelaziz Mohamed. Campo blu notte, inchiostro bianco e segnali cobalto. I token vivono in `app/tokens.css`.
+Sistema per HMZ s.r.l.s — Abdelaziz Mohamed. Campo blu notte, inchiostro bianco e segnali cobalto. I token vivono in `app/tokens.css`.
 
 ## Design plan
 
 The page is a single vertical sequence, not a brochure grid copied from another studio.
 
-1. **Hero** — full-viewport looping renovation video with a navy scrim and the real business name.
+1. **Hero** — looping renovation video inside the framed shell, with only the small right-side signature.
 2. **Impresa** — editorial statement and the verified facts: 2015, 3 years, Milan, five services.
 3. **Servizi** — five service plates opening into a split lightbox.
 4. **Metodo** — four practical chapters on a scroll timeline.
@@ -70,7 +70,8 @@ GSAP and ScrollTrigger drive the page. Curves:
 ## Components
 
 - **Navigation pill** — brand, section links, SVG flags, quote action.
-- **Hero video** — looping renovation footage, navy scrim, real name, area, experience, Quote and WhatsApp.
+- **Hero video** — looping renovation footage and the small right-side signature only.
+- **Assistant** — compact bottom-right widget with verified answers and WhatsApp handoff.
 - **Fact strip** — four verified facts.
 - **Service plate** — photograph, service name, area, lightbox trigger.
 - **Method chapter** — code, badges, statement, three measures.

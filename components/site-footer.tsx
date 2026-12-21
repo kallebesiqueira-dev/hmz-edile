@@ -45,8 +45,8 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
 
   const whatsappMessage =
     locale === "it"
-      ? "Buongiorno, vorrei un sopralluogo e un preventivo."
-      : "Hello, I would like a site visit and a quote.";
+      ? "Buongiorno, sono HMZ s.r.l.s — Abdelaziz Mohamed. Vorrei un sopralluogo e un preventivo."
+      : "Hello, this is HMZ s.r.l.s — Abdelaziz Mohamed. I would like a site visit and a quote.";
 
   return (
     <footer ref={rootRef} className="bg-[#071426] text-[#DCE8F8]">
@@ -128,7 +128,7 @@ export function SiteFooter({ onQuote }: { onQuote: () => void }) {
 
       <div className="border-t border-white/14">
         <div className="site-shell flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#8FAAD0]">{t.footer.copy}</p>
+          <p className="mono text-[11px] tracking-[0.08em] text-[#8FAAD0]">{t.footer.copy}</p>
           <button
             type="button"
             onClick={scrollToTop}
