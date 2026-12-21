@@ -13,7 +13,7 @@ The page is a single vertical sequence, not a brochure grid copied from another 
 3. **Opere** — one wide photographic plate, then two supporting plates, opening into a split lightbox.
 4. **Metodo** — three construction chapters on a scroll timeline.
 5. **Preventivo** — two-column configurator and a request drawer.
-6. **Chiusura** — one sentence and a minimal footer.
+6. **Chiusura** — architectural closing statement and quote CTA, then a structured footer. The copyright bar is the last line of the page.
 
 ## Color architecture
 
@@ -76,6 +76,7 @@ GSAP and ScrollTrigger drive the page. Curves:
 - **Method chapter** — code, badges, statement, three measures.
 - **Quote controls** — intervention, area, finish, modules.
 - **Drawer** — prefilled summary and local receipt. No server submission.
+- **Footer** — closing CTA, brand / navigation / contacts grid, legal bar with back to top.
 
 ## Architecture
 

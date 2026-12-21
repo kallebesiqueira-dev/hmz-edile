@@ -40,7 +40,7 @@ The site is a single App Router page. `LanguageProvider` reads `?lang=it|en`, de
 3. Opere selezionate: three blue-hour photographs in an asymmetric gallery, opening into a split GSAP lightbox.
 4. Metodo costruttivo: a scroll-pinned timeline of Ingegneria & BIM, Strutture & Involucro A4, and Chiavi in Mano.
 5. Preventivo indicativo configurator and official-request drawer.
-6. Closing statement and footer `© 2026 HMZ S.R.L. · by CTRL®`.
+6. Closing band with a quote CTA, then a three-column footer for brand, navigation and Milan office contacts. The legal bar `© 2026 HMZ S.R.L.` sits at the very bottom, with Back to top on the right.
 
 ### Frame pipeline
 
@@ -113,7 +113,7 @@ Il sito è una sola pagina App Router. `LanguageProvider` legge `?lang=it|en`, i
 3. Opere selezionate: tre fotografie blue-hour in una galleria asimmetrica, con lightbox GSAP a due colonne.
 4. Metodo costruttivo: timeline pinnata di Ingegneria & BIM, Strutture & Involucro A4 e Chiavi in Mano.
 5. Configuratore Preventivo indicativo e drawer di richiesta ufficiale.
-6. Chiusura e footer `© 2026 HMZ S.R.L. · by CTRL®`.
+6. Fascia di chiusura con CTA di preventivo, poi footer a tre colonne per marchio, navigazione e sede di Milano. La barra legale `© 2026 HMZ S.R.L.` sta in fondo, con Torna su a destra.
 
 ### Pipeline dei fotogrammi
 

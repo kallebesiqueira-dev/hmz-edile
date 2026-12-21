@@ -187,12 +187,26 @@ export const copy = {
       invalidEmail: "Inserisci un indirizzo email valido",
     },
     closing: {
-      statement:
-        "Ogni opera nasce da una misura precisa: il terreno, la struttura, la luce. HMZ S.R.L. costruisce con la disciplina di un cantiere europeo.",
+      kicker: "Chiusura",
+      title: "Dalla stima al cantiere.",
+      lead: "Il configuratore fissa la forchetta. Il passo successivo è un sopralluogo tecnico e un preventivo ufficiale HMZ S.R.L., con un solo interlocutore fino alla consegna.",
+      cta: "Richiedi Preventivo Ufficiale",
+      configurator: "Apri il configuratore",
     },
     footer: {
-      copy: "© 2026 HMZ S.R.L. · by CTRL®",
-      place: "Milano · Torino · Bolzano",
+      positioning:
+        "Impresa edile e ingegneria civile. Struttura, involucro e consegna restano sotto un’unica responsabilità.",
+      credentials: "ISO 9001 · SOA OG1 · Edilizia Generale",
+      navTitle: "Navigazione",
+      contactTitle: "Sede & Contatti",
+      addressLines: ["Via della Moscova 18", "20121 Milano", "Italia"],
+      email: "tecnico@hmzsrl.it",
+      phone: "+39 02 8736 4410",
+      phoneHref: "+390287364410",
+      hours: "Lunedì–Venerdì, 09:00–18:00",
+      copy: "© 2026 HMZ S.R.L.",
+      legal: "Tutti i diritti riservati",
+      backToTop: "Torna su",
     },
   },
   en: {
@@ -375,12 +389,26 @@ export const copy = {
       invalidEmail: "Enter a valid email address",
     },
     closing: {
-      statement:
-        "Every work begins with a precise measure: the ground, the structure, the light. HMZ S.R.L. builds with the discipline of a European site.",
+      kicker: "Closing",
+      title: "From the estimate to the site.",
+      lead: "The configurator sets the range. The next step is a technical survey and an official HMZ S.R.L. quote, with one counterpart through to handover.",
+      cta: "Request Official Quote",
+      configurator: "Open the configurator",
     },
     footer: {
-      copy: "© 2026 HMZ S.R.L. · by CTRL®",
-      place: "Milan · Turin · Bolzano",
+      positioning:
+        "Civil contractor and structural engineer. Structure, envelope and handover remain under one responsibility.",
+      credentials: "ISO 9001 · SOA OG1 · General Construction",
+      navTitle: "Navigation",
+      contactTitle: "Office & Contacts",
+      addressLines: ["Via della Moscova 18", "20121 Milan", "Italy"],
+      email: "tecnico@hmzsrl.it",
+      phone: "+39 02 8736 4410",
+      phoneHref: "+390287364410",
+      hours: "Monday–Friday, 09:00–18:00",
+      copy: "© 2026 HMZ S.R.L.",
+      legal: "All rights reserved",
+      backToTop: "Back to top",
     },
   },
 } as const;

@@ -23,7 +23,7 @@ export function HomePage() {
       <WorksGallery />
       <MethodChapters />
       <QuoteConfigurator config={config} onChange={setConfig} onRequest={() => setQuoteOpen(true)} />
-      <SiteFooter />
+      <SiteFooter onQuote={() => setQuoteOpen(true)} />
       <QuoteDrawer open={quoteOpen} config={config} onClose={() => setQuoteOpen(false)} />
     </div>
   );

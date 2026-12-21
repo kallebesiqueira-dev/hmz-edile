@@ -8,7 +8,14 @@ import { useLanguage } from "@/components/language-provider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export function SiteFooter() {
+const NAV_LINKS = [
+  { href: "#cantiere", key: "sequence" as const },
+  { href: "#opere", key: "works" as const },
+  { href: "#metodo", key: "method" as const },
+  { href: "#preventivo", key: "quote" as const },
+];
+
+export function SiteFooter({ onQuote }: { onQuote: () => void }) {
   const { t } = useLanguage();
   const rootRef = useRef<HTMLElement>(null);
 
@@ -31,17 +38,101 @@ export function SiteFooter() {
     { scope: rootRef },
   );
 
+  const scrollToTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
-    <footer ref={rootRef} className="blueprint-glow bg-[#061121] py-28">
-      <div className="site-shell text-center">
-        <div className="mask-line">
-          <p className="footer-statement-inner display mx-auto max-w-3xl text-3xl font-light leading-tight text-white md:text-5xl">
-            {t.closing.statement}
-          </p>
+    <footer ref={rootRef} className="bg-[#071426] text-[#DCE8F8]">
+      <div className="site-shell py-24 md:py-32">
+        <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.closing.kicker}</p>
+        <div className="mask-line mt-4">
+          <h2 className="footer-statement-inner display max-w-3xl text-4xl font-light leading-tight text-white md:text-6xl">
+            {t.closing.title}
+          </h2>
         </div>
-        <div className="footer-rule mx-auto mt-10 h-px w-40 origin-center bg-white/20" />
-        <p className="mono mt-8 text-[11px] uppercase text-[#8FAAD0]">{t.footer.place}</p>
-        <p className="mono mt-3 text-[12px] text-[#DCE8F8]">{t.footer.copy}</p>
+        <div className="footer-rule mt-6 h-px origin-left bg-white/20" />
+        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl text-base leading-7 text-[#DCE8F8]">{t.closing.lead}</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={onQuote}
+              className="rounded-full bg-white px-6 py-3 text-sm font-medium text-[#071426]"
+            >
+              {t.closing.cta}
+            </button>
+            <a
+              href="#preventivo"
+              className="rounded-full border border-white/20 px-6 py-3 text-center text-sm text-white"
+            >
+              {t.closing.configurator}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/14">
+        <div className="site-shell grid gap-12 py-16 md:grid-cols-3 md:gap-10 md:py-20">
+          <div>
+            <p className="display text-2xl font-light tracking-[0.06em] text-white">HMZ S.R.L.</p>
+            <p className="mt-4 max-w-xs text-sm leading-6 text-[#DCE8F8]">{t.footer.positioning}</p>
+            <p className="mono mt-5 text-[11px] uppercase tracking-[0.14em] text-[#8FAAD0]">{t.footer.credentials}</p>
+          </div>
+
+          <div>
+            <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.footer.navTitle}</p>
+            <nav className="mt-5 flex flex-col gap-3" aria-label={t.footer.navTitle}>
+              {NAV_LINKS.map((link) => (
+                <a key={link.href} href={link.href} className="text-sm text-[#DCE8F8] transition hover:text-white">
+                  {t.nav[link.key]}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <p className="mono text-[11px] uppercase text-[#8FAAD0]">{t.footer.contactTitle}</p>
+            <address className="mt-5 not-italic">
+              <p className="text-sm leading-6 text-[#DCE8F8]">
+                {t.footer.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+              <p className="mt-4 text-sm leading-6">
+                <a href={`mailto:${t.footer.email}`} className="text-[#DCE8F8] transition hover:text-white">
+                  {t.footer.email}
+                </a>
+              </p>
+              <p className="mt-1 text-sm leading-6">
+                <a href={`tel:${t.footer.phoneHref}`} className="text-[#DCE8F8] transition hover:text-white">
+                  {t.footer.phone}
+                </a>
+              </p>
+              <p className="mt-4 text-sm leading-6 text-[#8FAAD0]">{t.footer.hours}</p>
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/14">
+        <div className="site-shell flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#8FAAD0]">
+            {t.footer.copy}
+            <span className="mx-2 text-white/25">·</span>
+            {t.footer.legal}
+          </p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="mono self-start text-[11px] uppercase tracking-[0.12em] text-[#DCE8F8] transition hover:text-white sm:self-auto"
+          >
+            {t.footer.backToTop}
+          </button>
+        </div>
       </div>
     </footer>
   );
