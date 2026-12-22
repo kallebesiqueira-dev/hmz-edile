@@ -52,12 +52,31 @@ export function CompanySection() {
       <p className="chi-siamo-kicker">Chi siamo</p>
       <LogoMedallion />
       <p className="chi-siamo-story chi-siamo-line">
-        {STORY.split(" ").map((word, index, words) => (
-          <span key={`${word}-${index}`} data-chi-word className="chi-siamo-word">
-            {word}
-            {index < words.length - 1 ? "\u00A0" : ""}
-          </span>
-        ))}
+        {STORY.split(" ").map((word, index, words) => {
+          if (word === "finiture" && words[index - 1] === "alle") return null;
+          if (word === "alle" && words[index + 1] === "finiture") {
+            return (
+              <span key="alle-finiture" className="chi-siamo-keep">
+                <span data-chi-word className="chi-siamo-word">
+                  alle{"\u00A0"}
+                </span>
+                <span data-chi-word className="chi-siamo-word">
+                  finiture
+                  {index + 2 < words.length ? "\u00A0" : ""}
+                </span>
+              </span>
+            );
+          }
+          return (
+            <span key={`${word}-${index}`}>
+              <span data-chi-word className="chi-siamo-word">
+                {word}
+                {index < words.length - 1 ? "\u00A0" : ""}
+              </span>
+              {word === "nell’edilizia" || word === "provincia," ? <br className="chi-siamo-break" /> : null}
+            </span>
+          );
+        })}
       </p>
     </section>
   );

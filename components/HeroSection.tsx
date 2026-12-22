@@ -121,7 +121,7 @@ export function HeroSection({ onWorks }: Props) {
         <p className="kicker mb-5">
           <MaskLine>Ristrutturazioni / Interni / Finiture</MaskLine>
         </p>
-        <h1 className="display text-[clamp(2.5rem,4.8vw,4.35rem)]">
+        <h1 className="hero-title display text-[clamp(2.5rem,4.8vw,4.35rem)]">
           <MaskLine>Case. Bagni.</MaskLine>
           <MaskLine>Interni.</MaskLine>
           <MaskLine>
