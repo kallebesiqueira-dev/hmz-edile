@@ -30,6 +30,7 @@ type Props = {
 
 export function Header({ onQuote }: Props) {
   const [scrolled, setScrolled] = useState(false);
+  const [awayFromTop, setAwayFromTop] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [desktop, setDesktop] = useState(false);
@@ -59,6 +60,7 @@ export function Header({ onQuote }: Props) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
+      setAwayFromTop(window.scrollY >= 80);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -108,7 +110,7 @@ export function Header({ onQuote }: Props) {
     };
   }, [desktop, open]);
 
-  const collapsed = desktop && !hovered && !open;
+  const collapsed = desktop && awayFromTop && !hovered && !open;
 
   const onEnter = () => {
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
