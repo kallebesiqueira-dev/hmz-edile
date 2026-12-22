@@ -1,138 +1,66 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Bathtub01Icon,
+  BrickWallIcon,
+  Home01Icon,
+  PaintBrush01Icon,
+} from "@hugeicons/core-free-icons";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import CardSwap, { type CardSwapHandle, type CardSwapItem } from "@/components/CardSwap";
 import { MaskLine } from "@/components/MaskLine";
 import { MotionCard } from "@/components/MotionCard";
 import { SERVICES } from "@/data/services";
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+
+const SERVICE_MEDIA = [
+  {
+    image: "/images/hmz/hmz-project-interior-03.webp",
+    icon: Home01Icon,
+  },
+  {
+    image: "/images/hmz/hmz-bagno-01.webp",
+    icon: Bathtub01Icon,
+  },
+  {
+    image: "/images/hmz/hmz-cartongesso-01.webp",
+    icon: BrickWallIcon,
+  },
+  {
+    image: "/images/hmz/hmz-finiture-01.webp",
+    icon: PaintBrush01Icon,
+  },
+] as const;
 
 export function ServicesSection() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const cardSwapRef = useRef<CardSwapHandle>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = SERVICES[activeIndex] ?? SERVICES[0];
 
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      if (!root) return;
-      const items = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-service-item]"));
-
-      const settle = (item: HTMLElement) => {
-        const accent = item.querySelector("[data-service-accent]");
-        gsap.set(item, { autoAlpha: 1, y: 0 });
-        if (accent) gsap.set(accent, { scaleX: 1 });
-        item.classList.add("is-active");
-      };
-
-      const revealAll = () => {
-        items.forEach((item) => {
-          const accent = item.querySelector("[data-service-accent]");
-          gsap.getTweensOf(item).forEach((tween) => {
-            tween.scrollTrigger?.kill();
-            tween.kill();
-          });
-          if (accent) {
-            gsap.getTweensOf(accent).forEach((tween) => {
-              tween.scrollTrigger?.kill();
-              tween.kill();
-            });
-          }
-          settle(item);
-        });
-      };
-
-      if (prefersReducedMotion()) {
-        revealAll();
-        return;
-      }
-
-      items.forEach((item) => {
-        const accent = item.querySelector("[data-service-accent]");
-        gsap.set(item, { autoAlpha: 0.16, y: 34 });
-        if (accent) gsap.set(accent, { scaleX: 0 });
-
-        const tween = gsap.to(item, {
-          autoAlpha: 1,
-          y: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 92%",
-            end: "bottom 72%",
-            scrub: 0.55,
-            onUpdate: (self) => {
-              item.classList.toggle("is-active", self.progress > 0.45);
-              if (self.progress >= 0.98) {
-                settle(item);
-                tween.scrollTrigger?.kill();
-                tween.kill();
-              }
-            },
-            onLeave: () => {
-              settle(item);
-              tween.scrollTrigger?.kill();
-              tween.kill();
-            },
-          },
-        });
-
-        if (accent) {
-          const accentTween = gsap.to(accent, {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 90%",
-              end: "bottom 74%",
-              scrub: 0.55,
-              onUpdate: (self) => {
-                if (self.progress >= 0.98) {
-                  gsap.set(accent, { scaleX: 1 });
-                  accentTween.scrollTrigger?.kill();
-                  accentTween.kill();
-                }
-              },
-              onLeave: () => {
-                gsap.set(accent, { scaleX: 1 });
-                accentTween.scrollTrigger?.kill();
-                accentTween.kill();
-              },
-            },
-          });
-        }
-      });
-
-      const lockPassed = () => {
-        items.forEach((item) => {
-          if (item.getBoundingClientRect().top < window.innerHeight * 0.62) {
-            const accent = item.querySelector("[data-service-accent]");
-            gsap.getTweensOf(item).forEach((tween) => {
-              tween.scrollTrigger?.kill();
-              tween.kill();
-            });
-            if (accent) {
-              gsap.getTweensOf(accent).forEach((tween) => {
-                tween.scrollTrigger?.kill();
-                tween.kill();
-              });
-            }
-            settle(item);
-          }
-        });
-      };
-      window.addEventListener("scroll", lockPassed, { passive: true });
-      lockPassed();
-
-      const safety = window.setTimeout(lockPassed, 4200);
-      return () => {
-        window.clearTimeout(safety);
-        window.removeEventListener("scroll", lockPassed);
-      };
-    },
-    { scope: rootRef },
+  const serviceItems = useMemo<CardSwapItem[]>(
+    () =>
+      SERVICES.map((service, index) => {
+        const media = SERVICE_MEDIA[index] ?? SERVICE_MEDIA[0];
+        return {
+          title: `${service.number} · ${service.title}`,
+          image: media.image,
+          alt: service.title,
+          icon: <HugeiconsIcon icon={media.icon} size={14} strokeWidth={1.8} />,
+        };
+      }),
+    [],
   );
 
+  const jumpTo = (index: number) => {
+    if (index === activeIndex) return;
+    const slot = document.querySelector(`#servizi [data-swap-index="${index}"]`);
+    if (slot instanceof HTMLElement) slot.click();
+  };
+
   return (
-    <MotionCard id="servizi" className="px-6 py-10 md:px-12 md:py-14">
-      <div ref={rootRef} className="services-editorial">
+    <MotionCard id="servizi" hover={false} className="scroll-mt-28 px-6 pb-10 pt-14 md:px-12 md:pb-14 md:pt-20">
+      <div className="services-editorial">
         <div className="services-heading">
           <p className="kicker mb-5">Servizi</p>
           <h2 className="display text-[clamp(2.2rem,4.4vw,3.6rem)]">
@@ -143,15 +71,64 @@ export function ServicesSection() {
           </h2>
         </div>
 
-        <div className="services-stack">
-          {SERVICES.map((service) => (
-            <article key={service.id} data-service-item className="service-item">
-              <span className="service-number">{service.number}</span>
-              <span data-service-accent className="service-accent" />
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-summary">{service.summary}</p>
-            </article>
-          ))}
+        <div className="services-swap">
+          <div className="services-swap-stage">
+            <CardSwap
+              ref={cardSwapRef}
+              items={serviceItems}
+              delay={4000}
+              cardDistance={80}
+              verticalDistance={80}
+              depth={100}
+              speed={1.9}
+              bounce={0.75}
+              hoverSpread={0}
+              dim={1}
+              autoplay={false}
+              theme="light"
+              onChange={setActiveIndex}
+            />
+          </div>
+
+          <div className="services-readout">
+            <p className="services-readout-number">{active.number}</p>
+            <span className="services-readout-accent" aria-hidden="true" />
+            <h3 className="services-readout-title">{active.title}</h3>
+            <p className="services-readout-summary">{active.summary}</p>
+
+            <div className="services-readout-controls">
+              <button
+                type="button"
+                className="services-step"
+                aria-label="Servizio precedente"
+                onClick={() => cardSwapRef.current?.prev()}
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <div className="services-index" role="tablist" aria-label="Servizi">
+                {SERVICES.map((service, index) => (
+                  <button
+                    key={service.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeIndex}
+                    className={`services-index-btn ${index === activeIndex ? "is-active" : ""}`}
+                    onClick={() => jumpTo(index)}
+                  >
+                    {service.number}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="services-step"
+                aria-label="Servizio successivo"
+                onClick={() => cardSwapRef.current?.next()}
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </MotionCard>
