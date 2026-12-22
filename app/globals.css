@@ -11,7 +11,8 @@
   --shadow-card-hover: 0 28px 64px rgba(23, 23, 23, 0.12), 0 4px 12px rgba(23, 23, 23, 0.05);
   --radius-card: 36px;
   --shell: min(1420px, calc(100% - 56px));
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-display: var(--font-satoshi), "Satoshi", sans-serif;
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -20,7 +21,8 @@
   --color-ivory: var(--ivory);
   --color-ink: var(--ink);
   --color-yellow: var(--yellow);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-satoshi);
 }
 
 * {
@@ -45,16 +47,16 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.92;
   color: var(--ink);
 }
 
 .display {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.92;
   color: var(--ink);
@@ -84,6 +86,7 @@ a {
 }
 
 .kicker {
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -214,27 +217,20 @@ a {
 
 .hero-media {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  left: 40%;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  left: 36%;
   overflow: hidden;
-  border-radius: 28px;
-}
-
-.hero-diagonal {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--ivory);
-  clip-path: polygon(0 0, 24% 0, 0 100%);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .hero-overlay {
   position: absolute;
-  right: 2.1rem;
-  bottom: 2rem;
+  right: 1.35rem;
+  bottom: 1.2rem;
   z-index: 5;
   text-align: right;
   color: #fff;
@@ -427,13 +423,9 @@ a {
     border-radius: 22px;
   }
 
-  .hero-diagonal {
-    display: none;
-  }
-
   .hero-overlay {
-    right: 1.6rem;
-    bottom: 1.6rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
     left: auto;
   }
 
