@@ -1159,6 +1159,18 @@ a {
   color: rgba(23, 23, 23, 0.32);
 }
 
+.footer-credit {
+  color: rgba(23, 23, 23, 0.58);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 0.22s var(--ease-silk);
+}
+
+.footer-credit:hover,
+.footer-credit:focus-visible {
+  color: #171717;
+}
+
 .quote-drawer-root {
   position: fixed;
   inset: 0;

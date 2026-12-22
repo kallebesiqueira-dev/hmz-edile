@@ -158,6 +158,19 @@ export function Footer() {
               </span>
               <span className="footer-piva">P.IVA {BUSINESS.vat}</span>
             </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="footer-piva-sep" aria-hidden="true">
+                ·
+              </span>
+              <a
+                className="footer-credit"
+                href="https://ctrlagency.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                by: CTRL Agency
+              </a>
+            </span>
           </p>
           <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 md:block">{backToTop}</div>
         </div>
