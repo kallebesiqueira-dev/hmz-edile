@@ -6,36 +6,23 @@ import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import { QuoteSelect } from "@/components/QuoteSelect";
 import { BUSINESS, whatsappHref } from "@/lib/contact";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   open: boolean;
   onClose: () => void;
 };
 
-const INTERVENTIONS = ["Ristrutturazioni", "Bagni", "Cartongesso", "Finiture"] as const;
-const ZONES = [
-  "Milano città",
-  "Provincia di Milano",
-  "Monza e Brianza",
-  "Bergamo",
-  "Como",
-  "Varese",
-  "Pavia",
-  "Altra zona",
-] as const;
-
-type Intervention = (typeof INTERVENTIONS)[number];
-type Zone = (typeof ZONES)[number];
-
 export function ContactModal({ open, onClose }: Props) {
+  const { copy } = useLocale();
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [place, setPlace] = useState("");
-  const [service, setService] = useState<Intervention>("Ristrutturazioni");
-  const [zone, setZone] = useState<Zone>("Provincia di Milano");
+  const [service, setService] = useState("renovations");
+  const [zone, setZone] = useState("milan-province");
   const [openSelect, setOpenSelect] = useState<"service" | "zone" | null>(null);
   const [sent, setSent] = useState(false);
 
@@ -69,16 +56,20 @@ export function ContactModal({ open, onClose }: Props) {
     }
   }, [open]);
 
+  const serviceLabel = copy.quote.interventions.find((item) => item.id === service)?.label ?? service;
+  const zoneLabel = copy.quote.zones.find((item) => item.id === zone)?.label ?? zone;
   const placeLabel = place.trim();
-  const zoneLine = placeLabel ? `Zona: ${zone}, ${placeLabel}.` : `Zona: ${zone}.`;
+  const zoneLine = placeLabel
+    ? `${copy.quote.message.zone} ${zoneLabel}, ${placeLabel}.`
+    : `${copy.quote.message.zone} ${zoneLabel}.`;
 
   const message = [
-    `Buongiorno, sono ${name || "un cliente"}.`,
-    `Vorrei un sopralluogo e un preventivo per: ${service}.`,
+    `${copy.quote.message.hello} ${name || copy.quote.message.client}.`,
+    `${copy.quote.message.visit} ${serviceLabel}.`,
     zoneLine,
-    phone ? `Telefono: ${phone}.` : "",
-    email ? `Email: ${email}.` : "",
-    notes ? `Lavoro: ${notes}` : "",
+    phone ? `${copy.quote.message.phone} ${phone}.` : "",
+    email ? `${copy.quote.message.email} ${email}.` : "",
+    notes ? `${copy.quote.message.work} ${notes}` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -93,13 +84,8 @@ export function ContactModal({ open, onClose }: Props) {
 
   return createPortal(
     <div className="quote-drawer-root" role="presentation">
-      <button type="button" className="quote-drawer-backdrop" aria-label="Chiudi" onClick={onClose} />
-      <aside
-        className="quote-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="quote-drawer-title"
-      >
+      <button type="button" className="quote-drawer-backdrop" aria-label={copy.quote.close} onClick={onClose} />
+      <aside className="quote-drawer" role="dialog" aria-modal="true" aria-labelledby="quote-drawer-title">
         <div className="quote-drawer-top">
           <div className="quote-drawer-brand">
             <Image
@@ -111,35 +97,33 @@ export function ContactModal({ open, onClose }: Props) {
               sizes="64px"
               quality={100}
             />
-            <span>Preventivo</span>
+            <span>{copy.quote.brand}</span>
           </div>
-          <button type="button" className="quote-drawer-close" onClick={onClose} aria-label="Chiudi">
+          <button type="button" className="quote-drawer-close" onClick={onClose} aria-label={copy.quote.close}>
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="quote-drawer-body">
           <h2 id="quote-drawer-title" className="quote-drawer-title">
-            Richiedi un preventivo.
+            {copy.quote.title}
           </h2>
-          <p className="quote-drawer-sub">
-            Indica intervento e zona: ti rispondiamo per organizzare il sopralluogo.
-          </p>
+          <p className="quote-drawer-sub">{copy.quote.sub}</p>
 
           {sent ? (
             <div className="quote-drawer-confirm">
-              <p>Richiesta pronta.</p>
-              <span>Si apre WhatsApp con i dati del lavoro. Se preferisci, chiama o scrivi direttamente.</span>
+              <p>{copy.quote.sentTitle}</p>
+              <span>{copy.quote.sentCopy}</span>
             </div>
           ) : (
             <form id="quote-form" className="quote-form" onSubmit={onSubmit}>
               <div className="quote-form-row">
                 <label className="quote-field">
-                  <span className="quote-field-label">Nome e cognome</span>
+                  <span className="quote-field-label">{copy.quote.name}</span>
                   <input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
                 </label>
                 <label className="quote-field">
-                  <span className="quote-field-label">Telefono</span>
+                  <span className="quote-field-label">{copy.quote.phone}</span>
                   <input
                     required
                     value={phone}
@@ -150,7 +134,7 @@ export function ContactModal({ open, onClose }: Props) {
                 </label>
               </div>
               <label className="quote-field">
-                <span className="quote-field-label">Email</span>
+                <span className="quote-field-label">{copy.quote.email}</span>
                 <input
                   type="email"
                   value={email}
@@ -160,34 +144,34 @@ export function ContactModal({ open, onClose }: Props) {
               </label>
               <div className="quote-form-row">
                 <QuoteSelect
-                  label="Tipo di intervento"
+                  label={copy.quote.intervention}
                   value={service}
-                  options={INTERVENTIONS}
+                  options={copy.quote.interventions}
                   open={openSelect === "service"}
                   onOpenChange={(next) => setOpenSelect(next ? "service" : null)}
                   onChange={setService}
                 />
                 <QuoteSelect
-                  label="Zona"
+                  label={copy.quote.zone}
                   value={zone}
-                  options={ZONES}
+                  options={copy.quote.zones}
                   open={openSelect === "zone"}
                   onOpenChange={(next) => setOpenSelect(next ? "zone" : null)}
                   onChange={setZone}
                 />
               </div>
               <label className="quote-field">
-                <span className="quote-field-label">Comune o quartiere</span>
+                <span className="quote-field-label">{copy.quote.place}</span>
                 <input
-                  required={zone === "Altra zona"}
+                  required={zone === copy.quote.otherZone}
                   value={place}
                   onChange={(event) => setPlace(event.target.value)}
                   autoComplete="address-level2"
-                  placeholder="Es. Città Studi, Sesto San Giovanni…"
+                  placeholder={copy.quote.placePlaceholder}
                 />
               </label>
               <label className="quote-field">
-                <span className="quote-field-label">Raccontaci il lavoro</span>
+                <span className="quote-field-label">{copy.quote.notes}</span>
                 <textarea rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} />
               </label>
             </form>
@@ -197,7 +181,7 @@ export function ContactModal({ open, onClose }: Props) {
         {!sent ? (
           <div className="quote-drawer-action">
             <button type="submit" form="quote-form" className="quote-submit">
-              Invia richiesta
+              {copy.quote.submit}
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>

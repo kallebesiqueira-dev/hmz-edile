@@ -4,13 +4,18 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 
-type Props<T extends string> = {
+type Option = {
+  id: string;
   label: string;
-  value: T;
-  options: readonly T[];
+};
+
+type Props = {
+  label: string;
+  value: string;
+  options: readonly Option[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onChange: (value: T) => void;
+  onChange: (value: string) => void;
 };
 
 type MenuBox = {
@@ -21,11 +26,12 @@ type MenuBox = {
   placement: "down" | "up";
 };
 
-export function QuoteSelect<T extends string>({ label, value, options, open, onOpenChange, onChange }: Props<T>) {
+export function QuoteSelect({ label, value, options, open, onOpenChange, onChange }: Props) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const [menuBox, setMenuBox] = useState<MenuBox | null>(null);
+  const selected = options.find((option) => option.id === value)?.label ?? value;
 
   useEffect(() => {
     if (!open) {
@@ -98,7 +104,7 @@ export function QuoteSelect<T extends string>({ label, value, options, open, onO
         aria-labelledby={`${listId}-label`}
         onClick={() => onOpenChange(!open)}
       >
-        <span>{value}</span>
+        <span>{selected}</span>
         <ChevronDown className="quote-select-chevron" aria-hidden="true" />
       </button>
       {open && menuBox
@@ -117,21 +123,21 @@ export function QuoteSelect<T extends string>({ label, value, options, open, onO
               }}
             >
               {options.map((option) => {
-                const active = option === value;
+                const active = option.id === value;
                 return (
                   <button
-                    key={option}
+                    key={option.id}
                     type="button"
                     role="option"
                     aria-selected={active}
                     className={`quote-select-option ${active ? "is-active" : ""}`}
                     onClick={() => {
-                      onChange(option);
+                      onChange(option.id);
                       onOpenChange(false);
                       triggerRef.current?.focus();
                     }}
                   >
-                    {option}
+                    {option.label}
                   </button>
                 );
               })}

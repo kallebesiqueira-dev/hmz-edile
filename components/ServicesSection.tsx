@@ -12,7 +12,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import CardSwap, { type CardSwapHandle, type CardSwapItem } from "@/components/CardSwap";
 import { MaskLine } from "@/components/MaskLine";
 import { MotionCard } from "@/components/MotionCard";
-import { SERVICES } from "@/data/services";
+import { useLocale } from "@/lib/i18n";
 
 const SERVICE_MEDIA = [
   {
@@ -34,13 +34,15 @@ const SERVICE_MEDIA = [
 ] as const;
 
 export function ServicesSection() {
+  const { copy, locale } = useLocale();
   const cardSwapRef = useRef<CardSwapHandle>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = SERVICES[activeIndex] ?? SERVICES[0];
+  const services = copy.services.items;
+  const active = services[activeIndex] ?? services[0];
 
   const serviceItems = useMemo<CardSwapItem[]>(
     () =>
-      SERVICES.map((service, index) => {
+      services.map((service, index) => {
         const media = SERVICE_MEDIA[index] ?? SERVICE_MEDIA[0];
         return {
           title: `${service.number} · ${service.title}`,
@@ -49,7 +51,7 @@ export function ServicesSection() {
           icon: <HugeiconsIcon icon={media.icon} size={14} strokeWidth={1.8} />,
         };
       }),
-    [],
+    [services],
   );
 
   const jumpTo = (index: number) => {
@@ -62,11 +64,12 @@ export function ServicesSection() {
     <MotionCard id="servizi" hover={false} className="scroll-mt-28 px-6 pb-10 pt-14 md:px-12 md:pb-14 md:pt-20">
       <div className="services-editorial">
         <div className="services-heading">
-          <p className="kicker mb-5">Servizi</p>
+          <p className="kicker mb-5">{copy.services.kicker}</p>
           <h2 className="display text-[clamp(2.2rem,4.4vw,3.6rem)]">
-            <MaskLine>Dove possiamo</MaskLine>
+            <MaskLine>{copy.services.line1}</MaskLine>
             <MaskLine>
-              intervenire<span className="yellow-dot">.</span>
+              {copy.services.line2}
+              <span className="yellow-dot">.</span>
             </MaskLine>
           </h2>
         </div>
@@ -74,6 +77,7 @@ export function ServicesSection() {
         <div className="services-swap">
           <div className="services-swap-stage">
             <CardSwap
+              key={locale}
               ref={cardSwapRef}
               items={serviceItems}
               delay={4000}
@@ -100,13 +104,13 @@ export function ServicesSection() {
               <button
                 type="button"
                 className="services-step"
-                aria-label="Servizio precedente"
+                aria-label={copy.services.previous}
                 onClick={() => cardSwapRef.current?.prev()}
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
-              <div className="services-index" role="tablist" aria-label="Servizi">
-                {SERVICES.map((service, index) => (
+              <div className="services-index" role="tablist" aria-label={copy.services.kicker}>
+                {services.map((service, index) => (
                   <button
                     key={service.id}
                     type="button"
@@ -122,7 +126,7 @@ export function ServicesSection() {
               <button
                 type="button"
                 className="services-step"
-                aria-label="Servizio successivo"
+                aria-label={copy.services.next}
                 onClick={() => cardSwapRef.current?.next()}
               >
                 <ArrowRight className="h-4 w-4" />

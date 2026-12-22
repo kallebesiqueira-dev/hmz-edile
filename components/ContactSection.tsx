@@ -3,12 +3,14 @@
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   onQuote: () => void;
 };
 
 export function ContactSection({ onQuote }: Props) {
+  const { copy } = useLocale();
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -56,20 +58,21 @@ export function ContactSection({ onQuote }: Props) {
     >
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_auto_1fr_auto]">
         <h2 data-cta-title className="display text-[clamp(2.4rem,4.6vw,3.8rem)]">
-          Hai un lavoro
+          {copy.cta.line1}
           <br />
-          da fare<span className="text-white">?</span>
+          {copy.cta.line2}
+          <span className="text-white">?</span>
         </h2>
         <div data-cta-line className="hidden h-[4.5rem] w-px origin-center bg-[rgba(23,23,23,0.28)] lg:block" />
         <p data-cta-copy className="max-w-[34ch] text-[0.98rem] leading-relaxed text-ink/80">
-          Raccontaci il tuo progetto.
+          {copy.cta.copy[0]}
           <br />
-          Ti ricontattiamo per una proposta
+          {copy.cta.copy[1]}
           <br />
-          chiara e senza impegno.
+          {copy.cta.copy[2]}
         </p>
         <button data-cta-btn type="button" onClick={onQuote} className="pill-btn justify-self-start lg:justify-self-end">
-          Richiedi un preventivo
+          {copy.nav.quote}
           <ArrowUpRight />
         </button>
       </div>

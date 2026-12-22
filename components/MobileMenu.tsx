@@ -2,17 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Mail, MapPin, Phone, X } from "lucide-react";
-import { BrandLockup } from "@/components/BrandLockup";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { BUSINESS } from "@/lib/contact";
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-
-const LINKS = [
-  { href: "#chi-siamo", number: "01", label: "Chi siamo" },
-  { href: "#servizi", number: "02", label: "Servizi" },
-  { href: "#lavori", number: "03", label: "Lavori" },
-  { href: "#metodo", number: "04", label: "Metodo" },
-] as const;
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   open: boolean;
@@ -21,15 +15,28 @@ type Props = {
 };
 
 export function MobileMenu({ open, onClose, onQuote }: Props) {
+  const { copy } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
+  const [present, setPresent] = useState(open);
+
+  const links = [
+    { href: "#chi-siamo", number: "01", label: copy.nav.about },
+    { href: "#servizi", number: "02", label: copy.nav.services },
+    { href: "#lavori", number: "03", label: copy.nav.work },
+    { href: "#metodo", number: "04", label: copy.nav.process },
+  ] as const;
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (open) setPresent(true);
+  }, [open]);
+
+  useEffect(() => {
+    if (!present) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
@@ -40,64 +47,75 @@ export function MobileMenu({ open, onClose, onQuote }: Props) {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose, open]);
+  }, [onClose, present]);
 
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      if (!open || !root) return;
-      if (prefersReducedMotion()) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!present || !root) return;
+
+    const items = root.querySelectorAll("[data-menu-item]");
+    const reduce = prefersReducedMotion();
+
+    if (open) {
+      if (reduce) {
         gsap.set(root, { autoAlpha: 1 });
-        gsap.set(root.querySelectorAll("[data-menu-item]"), { autoAlpha: 1, y: 0 });
+        gsap.set(items, { autoAlpha: 1, y: 0 });
         return;
       }
-      gsap.fromTo(root, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28, ease: "power2.out" });
+      gsap.fromTo(root, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.38, ease: "power2.out" });
       gsap.fromTo(
-        root.querySelectorAll("[data-menu-item]"),
-        { y: 18, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.4, ease: "power3.out", delay: 0.06 },
+        items,
+        { y: 22, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.055, duration: 0.52, ease: "power3.out", delay: 0.08 },
       );
-    },
-    { dependencies: [open], scope: rootRef },
-  );
+      return;
+    }
 
-  if (!open || !mounted) return null;
+    if (reduce) {
+      setPresent(false);
+      return;
+    }
+
+    const timeline = gsap.timeline({
+      onComplete: () => setPresent(false),
+    });
+    timeline
+      .to(items, { y: 12, autoAlpha: 0, stagger: 0.03, duration: 0.22, ease: "power2.in" }, 0)
+      .to(root, { autoAlpha: 0, duration: 0.28, ease: "power2.inOut" }, 0.08);
+
+    return () => {
+      timeline.kill();
+    };
+  }, [open, present]);
+
+  if (!present || !mounted) return null;
 
   return createPortal(
     <div
       ref={rootRef}
       id="mobile-nav"
-      className="fixed inset-0 z-[70] flex flex-col bg-[var(--ivory)] px-6 pb-8 pt-5 md:hidden"
+      className="mobile-menu fixed inset-0 z-[70] flex flex-col px-6 pb-8 pt-[5.4rem] md:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={copy.nav.menu}
     >
-      <div className="flex items-center justify-between">
-        <BrandLockup />
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] bg-white"
-          aria-label="Chiudi navigazione"
-        >
-          <X className="h-5 w-5" />
-        </button>
+      <div className="flex items-center justify-end" data-menu-item>
+        <LanguageSwitch />
       </div>
 
-      <nav className="mt-12 flex flex-1 flex-col gap-2" aria-label="Mobile">
-        {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              data-menu-item
-              className="flex items-baseline gap-4 py-2"
-              onClick={onClose}
-            >
-              <span className="w-8 text-[0.78rem] font-semibold tracking-[0.12em] text-ink/40">{link.number}</span>
-              <span className="menu-link">{link.label}</span>
-            </a>
-          ),
-        )}
+      <nav className="mt-10 flex flex-1 flex-col gap-2" aria-label={copy.nav.mobile}>
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            data-menu-item
+            className="flex items-baseline gap-4 py-2"
+            onClick={onClose}
+          >
+            <span className="w-8 text-[0.78rem] font-semibold tracking-[0.12em] text-ink/40">{link.number}</span>
+            <span className="menu-link">{link.label}</span>
+          </a>
+        ))}
         <button
           type="button"
           data-menu-item
@@ -107,7 +125,7 @@ export function MobileMenu({ open, onClose, onQuote }: Props) {
             onQuote();
           }}
         >
-          Richiedi un preventivo
+          {copy.nav.quote}
           <ArrowUpRight />
         </button>
       </nav>
@@ -123,7 +141,7 @@ export function MobileMenu({ open, onClose, onQuote }: Props) {
         </a>
         <p className="flex items-center gap-2 py-1.5">
           <MapPin className="h-4 w-4" />
-          {BUSINESS.area}
+          {copy.footer.area}
         </p>
       </div>
     </div>,

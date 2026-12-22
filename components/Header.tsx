@@ -1,17 +1,12 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLockup } from "@/components/BrandLockup";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { MobileMenu } from "@/components/MobileMenu";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-
-const LINKS = [
-  { href: "#chi-siamo", label: "Chi siamo" },
-  { href: "#servizi", label: "Servizi" },
-  { href: "#lavori", label: "Lavori" },
-  { href: "#metodo", label: "Metodo" },
-] as const;
+import { useLocale } from "@/lib/i18n";
 
 function NavLabel({ label }: { label: string }) {
   return (
@@ -29,6 +24,7 @@ type Props = {
 };
 
 export function Header({ onQuote }: Props) {
+  const { copy } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [awayFromTop, setAwayFromTop] = useState(false);
   const [open, setOpen] = useState(false);
@@ -37,6 +33,13 @@ export function Header({ onQuote }: Props) {
   const [activeHref, setActiveHref] = useState("");
   const [tucked, setTucked] = useState(false);
   const leaveTimer = useRef<number | null>(null);
+
+  const links = [
+    { href: "#chi-siamo", label: copy.nav.about },
+    { href: "#servizi", label: copy.nav.services },
+    { href: "#lavori", label: copy.nav.work },
+    { href: "#metodo", label: copy.nav.process },
+  ] as const;
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -127,7 +130,7 @@ export function Header({ onQuote }: Props) {
   return (
     <header
       data-header
-      className={`sticky top-0 z-50 bg-transparent ${scrolled ? "is-scrolled" : ""}`}
+      className={`sticky top-0 bg-transparent ${open ? "z-[80]" : "z-50"} ${scrolled ? "is-scrolled" : ""}`}
     >
       <div
         className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""} ${
@@ -143,8 +146,8 @@ export function Header({ onQuote }: Props) {
         }}
       >
         <BrandLockup />
-        <nav className="nav-links hidden items-center gap-1 md:flex" aria-label="Principale">
-          {LINKS.map((link) => {
+        <nav className="nav-links hidden items-center gap-1 md:flex" aria-label={copy.nav.main}>
+          {links.map((link) => {
             const active = activeHref === link.href;
             const className = `nav-link ${active ? "is-active" : ""}`;
             return (
@@ -159,31 +162,34 @@ export function Header({ onQuote }: Props) {
               </a>
             );
           })}
+          <LanguageSwitch />
         </nav>
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <button type="button" onClick={onQuote} className="pill-btn whitespace-nowrap">
-              Richiedi un preventivo
+              {copy.nav.quote}
               <ArrowUpRight />
             </button>
           </div>
           <button
             type="button"
-            className="nav-menu-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden"
+            className={`nav-menu-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden ${
+              open ? "is-open" : ""
+            }`}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label="Apri navigazione"
-            onClick={() => setOpen(true)}
+            aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
+            onClick={() => setOpen((current) => !current)}
           >
-            <Menu className="h-5 w-5" />
+            <span className="nav-menu-lines" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </div>
-      <MobileMenu
-        open={open}
-        onClose={() => setOpen(false)}
-        onQuote={onQuote}
-      />
+      <MobileMenu open={open} onClose={() => setOpen(false)} onQuote={onQuote} />
     </header>
   );
 }

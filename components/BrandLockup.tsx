@@ -1,13 +1,18 @@
+"use client";
+
 import Image from "next/image";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   compact?: boolean;
 };
 
 export function BrandLockup({ compact = false }: Props) {
+  const { copy } = useLocale();
+
   if (compact) {
     return (
-      <a href="#top" className="inline-flex items-center" aria-label="HMZ Edilizia e Finiture, torna all'inizio">
+      <a href="#top" className="inline-flex items-center" aria-label={copy.brandHome}>
         <Image
           src="/images/hmz/hmz-logo-edilizia-finiture.png"
           alt="HMZ Edilizia e Finiture"
@@ -22,7 +27,7 @@ export function BrandLockup({ compact = false }: Props) {
   }
 
   return (
-    <a href="#top" className="inline-flex items-center" aria-label="HMZ Edilizia e Finiture, torna all'inizio">
+    <a href="#top" className="inline-flex items-center" aria-label={copy.brandHome}>
       <Image
         src="/images/hmz/hmz-logo-mark.png"
         alt="HMZ"

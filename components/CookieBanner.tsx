@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { readCookieConsent, writeCookieConsent, type CookieConsent } from "@/lib/cookieConsent";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   preferencesOpen: boolean;
@@ -15,6 +16,7 @@ const DEFAULT_DRAFT: CookieConsent = {
 };
 
 export function CookieBanner({ preferencesOpen, onPreferencesOpenChange }: Props) {
+  const { copy } = useLocale();
   const [ready, setReady] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false);
   const [draft, setDraft] = useState<CookieConsent>(DEFAULT_DRAFT);
@@ -52,23 +54,19 @@ export function CookieBanner({ preferencesOpen, onPreferencesOpenChange }: Props
         <div className="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-copy">
           <div className="cookie-banner-copy">
             <p id="cookie-banner-title" className="cookie-banner-title">
-              Utilizziamo i cookie
+              {copy.cookies.title}
             </p>
-            <p id="cookie-banner-copy">
-              Usiamo cookie tecnici necessari, sempre attivi per il funzionamento del sito. Con il tuo consenso possiamo
-              usare anche cookie di statistica anonima e di preferenza. Puoi accettare tutti, continuare solo con i
-              necessari oppure personalizzare la scelta.
-            </p>
+            <p id="cookie-banner-copy">{copy.cookies.body}</p>
           </div>
           <div className="cookie-banner-actions">
             <button type="button" className="cookie-btn cookie-btn-primary" onClick={() => save({ necessary: true, statistics: true, preferences: true })}>
-              Accetta tutti
+              {copy.cookies.acceptAll}
             </button>
             <button type="button" className="cookie-btn cookie-btn-secondary" onClick={() => save({ necessary: true, statistics: false, preferences: false })}>
-              Solo necessari
+              {copy.cookies.necessaryOnly}
             </button>
             <button type="button" className="cookie-btn cookie-btn-text" onClick={() => onPreferencesOpenChange(true)}>
-              Personalizza
+              {copy.cookies.customize}
             </button>
           </div>
         </div>
@@ -76,25 +74,23 @@ export function CookieBanner({ preferencesOpen, onPreferencesOpenChange }: Props
 
       {preferencesOpen ? (
         <div className="cookie-prefs-root" role="presentation">
-          <button type="button" className="cookie-prefs-backdrop" aria-label="Chiudi preferenze cookie" onClick={() => onPreferencesOpenChange(false)} />
+          <button type="button" className="cookie-prefs-backdrop" aria-label={copy.cookies.closePrefs} onClick={() => onPreferencesOpenChange(false)} />
           <div className="cookie-prefs" role="dialog" aria-modal="true" aria-labelledby="cookie-prefs-title">
             <p className="cookie-banner-title" id="cookie-prefs-title">
-              Preferenze cookie
+              {copy.cookies.prefsTitle}
             </p>
-            <p className="cookie-prefs-lead">
-              Scegli quali cookie facoltativi attivare. I cookie tecnici necessari restano sempre attivi.
-            </p>
+            <p className="cookie-prefs-lead">{copy.cookies.prefsLead}</p>
             <label className="cookie-toggle is-locked">
               <span>
-                <strong>Cookie tecnici necessari</strong>
-                <em>Sempre attivi. Servono al funzionamento delle pagine.</em>
+                <strong>{copy.cookies.necessaryTitle}</strong>
+                <em>{copy.cookies.necessaryCopy}</em>
               </span>
               <input type="checkbox" checked readOnly disabled />
             </label>
             <label className="cookie-toggle">
               <span>
-                <strong>Statistiche anonime</strong>
-                <em>Misurano in forma aggregata l’uso del sito, senza profilazione.</em>
+                <strong>{copy.cookies.statsTitle}</strong>
+                <em>{copy.cookies.statsCopy}</em>
               </span>
               <input
                 type="checkbox"
@@ -104,8 +100,8 @@ export function CookieBanner({ preferencesOpen, onPreferencesOpenChange }: Props
             </label>
             <label className="cookie-toggle">
               <span>
-                <strong>Preferenze</strong>
-                <em>Ricordano le scelte di visualizzazione espresse durante la visita.</em>
+                <strong>{copy.cookies.prefsCookieTitle}</strong>
+                <em>{copy.cookies.prefsCookieCopy}</em>
               </span>
               <input
                 type="checkbox"
@@ -114,7 +110,7 @@ export function CookieBanner({ preferencesOpen, onPreferencesOpenChange }: Props
               />
             </label>
             <button type="button" className="cookie-btn cookie-btn-primary cookie-prefs-save" onClick={() => save(draft)}>
-              Salva preferenze
+              {copy.cookies.save}
             </button>
           </div>
         </div>

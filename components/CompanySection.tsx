@@ -2,28 +2,28 @@
 
 import { useRef } from "react";
 import { LogoMedallion } from "@/components/LogoMedallion";
-import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-
-const STORY = `HMZ s.r.l.s, guidata da ${BUSINESS.owner}, lavora nell’edilizia in Italia dal ${BUSINESS.sinceItaly} ed è impresa da ${BUSINESS.yearsInBusiness} anni a ${BUSINESS.area}, seguendo ogni ristrutturazione dal cantiere alle finiture con cura artigianale.`;
+import { useLocale } from "@/lib/i18n";
 
 export function CompanySection() {
+  const { copy, locale } = useLocale();
   const rootRef = useRef<HTMLElement>(null);
+  const words = copy.about.story.split(" ");
 
   useGSAP(
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const words = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-word]"));
+      const nodes = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-word]"));
 
       if (prefersReducedMotion()) {
-        gsap.set(words, { autoAlpha: 1, y: 0, color: "#FFD000" });
+        gsap.set(nodes, { autoAlpha: 1, y: 0, color: "#FFD000" });
         return;
       }
 
-      gsap.set(words, { autoAlpha: 0, y: 28, color: "rgba(255,255,255,0.20)" });
+      gsap.set(nodes, { autoAlpha: 0, y: 28, color: "rgba(255,255,255,0.20)" });
 
-      gsap.to(words, {
+      gsap.to(nodes, {
         autoAlpha: 1,
         y: 0,
         duration: 0.7,
@@ -40,40 +40,44 @@ export function CompanySection() {
           scrub: true,
         },
       });
-      words.forEach((word, index) => {
+      nodes.forEach((word, index) => {
         light.to(word, { color: "#FFD000", ease: "none", duration: 0.35 }, index * 0.12);
       });
     },
-    { scope: rootRef },
+    { scope: rootRef, dependencies: [locale], revertOnUpdate: true },
   );
 
   return (
     <section ref={rootRef} id="chi-siamo" className="chi-siamo scroll-mt-28">
-      <p className="chi-siamo-kicker">Chi siamo</p>
+      <p className="chi-siamo-kicker">{copy.about.kicker}</p>
       <LogoMedallion />
       <p className="chi-siamo-story chi-siamo-line">
-        {STORY.split(" ").map((word, index, words) => {
-          if (word === "finiture" && words[index - 1] === "alle") return null;
-          if (word === "alle" && words[index + 1] === "finiture") {
+        {words.map((word, index) => {
+          const keep = copy.about.keepTogether.find(([first]) => first === word);
+          if (keep && words[index + 1] === keep[1]) {
             return (
-              <span key="alle-finiture" className="chi-siamo-keep">
+              <span key={`${locale}-keep-${index}`} className="chi-siamo-keep">
                 <span data-chi-word className="chi-siamo-word">
-                  alle{"\u00A0"}
+                  {keep[0]}
+                  {"\u00A0"}
                 </span>
                 <span data-chi-word className="chi-siamo-word">
-                  finiture
+                  {keep[1]}
                   {index + 2 < words.length ? "\u00A0" : ""}
                 </span>
               </span>
             );
           }
+          if (copy.about.keepTogether.some(([, second]) => second === word) && words[index - 1] === copy.about.keepTogether.find(([, second]) => second === word)?.[0]) {
+            return null;
+          }
           return (
-            <span key={`${word}-${index}`}>
+            <span key={`${locale}-${word}-${index}`}>
               <span data-chi-word className="chi-siamo-word">
                 {word}
                 {index < words.length - 1 ? "\u00A0" : ""}
               </span>
-              {word === "nell’edilizia" || word === "provincia," ? <br className="chi-siamo-break" /> : null}
+              {copy.about.breaksAfter.includes(word) ? <br className="chi-siamo-break" /> : null}
             </span>
           );
         })}

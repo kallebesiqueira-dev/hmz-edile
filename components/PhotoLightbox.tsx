@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { CAROUSEL_ITEMS } from "@/data/projects";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { useLocale } from "@/lib/i18n";
 
 const PHOTO_SIZE: Record<string, { width: number; height: number }> = {
   "/images/hmz/hmz-project-wall-01.webp": { width: 1672, height: 941 },
@@ -63,6 +64,7 @@ function preloadAround(index: number) {
 }
 
 export function PhotoLightbox({ index, onClose, onIndex }: Props) {
+  const { copy } = useLocale();
   const [present, setPresent] = useState(index !== null);
   const [visibleIndex, setVisibleIndex] = useState(index ?? 0);
   const [incomingIndex, setIncomingIndex] = useState<number | null>(null);
@@ -76,8 +78,10 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
   const opened = useRef(false);
   const item = CAROUSEL_ITEMS[visibleIndex];
   const incoming = incomingIndex === null ? null : CAROUSEL_ITEMS[incomingIndex];
-  const captionItem = incoming ?? item;
   const captionIndex = incomingIndex ?? visibleIndex;
+  const captionCopy = copy.works.items[captionIndex] ?? copy.works.items[0];
+  const itemCopy = copy.works.items[visibleIndex] ?? copy.works.items[0];
+  const incomingCopy = incomingIndex === null ? null : (copy.works.items[incomingIndex] ?? copy.works.items[0]);
   const total = String(CAROUSEL_ITEMS.length).padStart(2, "0");
   const current = String(captionIndex + 1).padStart(2, "0");
 
@@ -295,13 +299,13 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
 
   return (
     <div ref={rootRef} className="photo-lightbox" onClick={onClose} role="presentation">
-      <button type="button" className="photo-lightbox-close" onClick={onClose} aria-label="Chiudi">
+      <button type="button" className="photo-lightbox-close" onClick={onClose} aria-label={copy.lightbox.close}>
         <X className="h-4 w-4" />
       </button>
       <button
         type="button"
         className="photo-lightbox-nav photo-lightbox-prev"
-        aria-label="Foto precedente"
+        aria-label={copy.lightbox.previous}
         onClick={(event) => {
           event.stopPropagation();
           go(visibleIndex - 1);
@@ -313,7 +317,7 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
         className="photo-lightbox-stage"
         role="dialog"
         aria-modal="true"
-        aria-label={captionItem.alt}
+        aria-label={captionCopy.alt}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => {
           swipeX.current = event.clientX;
@@ -328,13 +332,13 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
       >
         <div ref={frameRef} className="photo-lightbox-frame">
           <div className="photo-lightbox-layer" data-photo-current>
-            <Image src={item.src} alt={item.alt} width={size.width} height={size.height} sizes="90vw" priority />
+            <Image src={item.src} alt={itemCopy.alt} width={size.width} height={size.height} sizes="90vw" priority />
           </div>
           {incoming && incomingSize ? (
             <div className="photo-lightbox-layer photo-lightbox-layer-incoming" data-photo-incoming>
               <Image
                 src={incoming.src}
-                alt={incoming.alt}
+                alt={incomingCopy?.alt ?? incoming.alt}
                 width={incomingSize.width}
                 height={incomingSize.height}
                 sizes="90vw"
@@ -347,14 +351,14 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
           <p className="photo-lightbox-index">
             {current} / {total}
           </p>
-          <p className="photo-lightbox-title">{captionItem.title}</p>
-          <p className="photo-lightbox-caption">{captionItem.subtitle}</p>
+          <p className="photo-lightbox-title">{captionCopy.title}</p>
+          <p className="photo-lightbox-caption">{captionCopy.subtitle}</p>
         </div>
       </div>
       <button
         type="button"
         className="photo-lightbox-nav photo-lightbox-next"
-        aria-label="Foto successiva"
+        aria-label={copy.lightbox.next}
         onClick={(event) => {
           event.stopPropagation();
           go(visibleIndex + 1);

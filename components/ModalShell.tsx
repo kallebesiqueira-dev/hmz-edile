@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   open: boolean;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export function ModalShell({ open, title, onClose, children, wide = false }: Props) {
+  const { copy } = useLocale();
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -45,7 +47,7 @@ export function ModalShell({ open, title, onClose, children, wide = false }: Pro
             type="button"
             onClick={onClose}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--hairline)]"
-            aria-label="Chiudi"
+            aria-label={copy.lightbox.close}
           >
             <X className="h-4 w-4" />
           </button>

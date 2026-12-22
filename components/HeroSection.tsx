@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { MaskLine } from "@/components/MaskLine";
 import { ProjectImage } from "@/components/ProjectImage";
 import { HERO_SLIDES } from "@/data/projects";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { HERO_CLIP_FALLBACK, heroTrapezoidPath } from "@/lib/heroClip";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   onWorks: () => void;
@@ -17,13 +18,15 @@ const HOLD_MS = 4200;
 const FADE_S = 1.15;
 
 export function HeroSection({ onWorks }: Props) {
+  const { copy } = useLocale();
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const clipId = useId().replace(/:/g, "");
+  const clipId = "hmz-hero-clip";
   const [index, setIndex] = useState(0);
   const [clipPath, setClipPath] = useState(HERO_CLIP_FALLBACK);
   const indexRef = useRef(0);
   const slide = HERO_SLIDES[index];
+  const slideCopy = copy.hero.slides[index] ?? copy.hero.slides[0];
 
   useEffect(() => {
     const media = mediaRef.current;
@@ -116,28 +119,29 @@ export function HeroSection({ onWorks }: Props) {
   }, []);
 
   return (
-    <section ref={rootRef} id="top" className="hero-card float-card" aria-label="Presentazione HMZ">
+    <section ref={rootRef} id="top" className="hero-card float-card" aria-label={copy.hero.label}>
       <div className="hero-copy">
         <p className="kicker mb-5">
-          <MaskLine>Ristrutturazioni / Interni / Finiture</MaskLine>
+          <MaskLine>{copy.hero.eyebrow}</MaskLine>
         </p>
         <div className="hero-headline">
           <h1 className="hero-title display text-[clamp(2.5rem,4.8vw,4.35rem)]">
             <MaskLine>
-              <span className="hero-cutout">Case. Bagni.</span>
+              <span className="hero-cutout">{copy.hero.line1}</span>
             </MaskLine>
             <MaskLine>
-              <span className="hero-cutout">Interni.</span>
+              <span className="hero-cutout">{copy.hero.line2}</span>
             </MaskLine>
             <MaskLine>
               <span className="hero-cutout">
-                Fatti bene<span className="yellow-dot">.</span>
+                {copy.hero.line3}
+                <span className="yellow-dot">.</span>
               </span>
             </MaskLine>
           </h1>
           <div className="hero-cta">
             <a data-hero-anim data-hero-cta href="#lavori" className="pill-btn" onClick={onWorks}>
-              Scopri i nostri lavori
+              {copy.hero.cta}
               <ArrowUpRight />
             </a>
           </div>
@@ -153,30 +157,35 @@ export function HeroSection({ onWorks }: Props) {
       </svg>
 
       <div ref={mediaRef} data-hero-media className="hero-media" style={{ clipPath: `url(#${clipId})` }}>
-        {HERO_SLIDES.map((item, slideIndex) => (
-          <div
-            key={item.id}
-            data-slide={slideIndex}
-            className="hero-slide"
-            style={{ zIndex: FRAME_COUNT - slideIndex, opacity: slideIndex === 0 ? 1 : 0 }}
-            aria-hidden={slideIndex !== index}
-          >
-            <div className="hero-slide-inner">
-              <ProjectImage
-                src={item.src}
-                alt={item.alt}
-                priority={slideIndex === 0}
-                sizes="(max-width: 980px) 78vw, 64vw"
-                objectPosition={item.objectPosition}
-              />
+        {HERO_SLIDES.map((item, slideIndex) => {
+          const localized = copy.hero.slides[slideIndex] ?? copy.hero.slides[0];
+          return (
+            <div
+              key={item.id}
+              data-slide={slideIndex}
+              className="hero-slide"
+              style={{ zIndex: FRAME_COUNT - slideIndex, opacity: slideIndex === 0 ? 1 : 0 }}
+              aria-hidden={slideIndex !== index}
+            >
+              <div className="hero-slide-inner">
+                <ProjectImage
+                  src={item.src}
+                  alt={localized.alt}
+                  priority={slideIndex === 0}
+                  sizes="(max-width: 980px) 78vw, 64vw"
+                  objectPosition={item.objectPosition}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
         <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-black/40 via-black/5 to-transparent" />
         <div data-hero-meta className="hero-overlay">
-          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em]">Cantiere / {slide.cantiere}</p>
-          <p className="mt-1 text-[0.78rem] text-white/90">{slide.caption}</p>
-          <div className="mt-3 flex justify-end gap-3" role="tablist" aria-label="Fasi del cantiere">
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em]">
+            {copy.hero.site} / {slide.cantiere}
+          </p>
+          <p className="mt-1 text-[0.78rem] text-white/90">{slideCopy.caption}</p>
+          <div className="mt-3 flex justify-end gap-3" role="tablist" aria-label={copy.hero.phases}>
             {HERO_SLIDES.map((item, slideIndex) => {
               const active = slideIndex === index;
               return (
@@ -185,7 +194,7 @@ export function HeroSection({ onWorks }: Props) {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  aria-label={`Vai alla fase ${item.id}`}
+                  aria-label={`${copy.hero.goToPhase} ${item.id}`}
                   className="min-w-7 text-[0.72rem] font-semibold tracking-[0.08em] text-white"
                   onClick={() => showFrame(slideIndex, true)}
                 >

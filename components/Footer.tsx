@@ -4,12 +4,15 @@ import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLockup } from "@/components/BrandLockup";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { useLocale } from "@/lib/i18n";
 
 type Props = {
   onCookiePreferences: () => void;
 };
 
 export function Footer({ onCookiePreferences }: Props) {
+  const { copy } = useLocale();
+
   useGSAP(() => {
     if (prefersReducedMotion()) {
       gsap.set("[data-footer]", { autoAlpha: 1, y: 0 });
@@ -32,7 +35,7 @@ export function Footer({ onCookiePreferences }: Props) {
     <a
       href="#top"
       className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--ivory)]"
-      aria-label="Torna su"
+      aria-label={copy.footer.backToTop}
     >
       <ArrowUp className="h-4 w-4" />
     </a>
@@ -44,21 +47,19 @@ export function Footer({ onCookiePreferences }: Props) {
         <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr] md:items-stretch">
           <div className="footer-col md:pr-8">
             <BrandLockup compact />
-            <p className="mt-4 text-[0.82rem] text-ink/50">
-              In Italia dal {BUSINESS.sinceItaly} · Impresa da {BUSINESS.yearsInBusiness} anni
-            </p>
+            <p className="mt-4 text-[0.82rem] text-ink/50">{copy.footer.tagline}</p>
           </div>
           <div className="footer-col md:px-8">
-            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">Naviga</p>
+            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">{copy.footer.navigate}</p>
             <div className="flex flex-col gap-2 text-[0.95rem] text-ink/80">
-              <a href="#chi-siamo">Chi siamo</a>
-              <a href="#servizi">Servizi</a>
-              <a href="#lavori">Lavori</a>
-              <a href="#metodo">Metodo</a>
+              <a href="#chi-siamo">{copy.nav.about}</a>
+              <a href="#servizi">{copy.nav.services}</a>
+              <a href="#lavori">{copy.nav.work}</a>
+              <a href="#metodo">{copy.nav.process}</a>
             </div>
           </div>
           <div className="footer-col md:px-8">
-            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">Contatti</p>
+            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">{copy.footer.contacts}</p>
             <div className="flex flex-col gap-2.5 text-[0.95rem] text-ink/80">
               <a href={`tel:${BUSINESS.phoneTel}`} className="inline-flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5" />
@@ -70,12 +71,12 @@ export function Footer({ onCookiePreferences }: Props) {
               </a>
               <p className="inline-flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5" />
-                {BUSINESS.area}
+                {copy.footer.area}
               </p>
             </div>
           </div>
           <div className="footer-col md:px-8">
-            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">Note</p>
+            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">{copy.footer.notes}</p>
             <p className="text-[0.95rem] text-ink/80">{BUSINESS.company}</p>
             <p className="footer-piva mt-1.5">P.IVA {BUSINESS.vat}</p>
             <p className="mt-2 text-[0.95rem] text-ink/80">
@@ -92,33 +93,31 @@ export function Footer({ onCookiePreferences }: Props) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <BrandLockup compact />
-              <p className="mt-3 text-[0.78rem] text-ink/50">
-                In Italia dal {BUSINESS.sinceItaly} · Impresa da {BUSINESS.yearsInBusiness} anni
-              </p>
+              <p className="mt-3 text-[0.78rem] text-ink/50">{copy.footer.tagline}</p>
             </div>
             {backToTop}
           </div>
 
           <div className="mt-7 grid grid-cols-2 gap-6">
             <div>
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Naviga</p>
+              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">{copy.footer.navigate}</p>
               <div className="flex flex-col gap-2 text-[0.92rem] text-ink/80">
                 <a href="#chi-siamo" className="py-0.5">
-                  Chi siamo
+                  {copy.nav.about}
                 </a>
                 <a href="#servizi" className="py-0.5">
-                  Servizi
+                  {copy.nav.services}
                 </a>
                 <a href="#lavori" className="py-0.5">
-                  Lavori
+                  {copy.nav.work}
                 </a>
                 <a href="#metodo" className="py-0.5">
-                  Metodo
+                  {copy.nav.process}
                 </a>
               </div>
             </div>
             <div>
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Contatti</p>
+              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">{copy.footer.contacts}</p>
               <div className="flex flex-col gap-2 text-[0.86rem] text-ink/80">
                 <a href={`tel:${BUSINESS.phoneTel}`} className="inline-flex items-start gap-2 py-0.5">
                   <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -130,7 +129,7 @@ export function Footer({ onCookiePreferences }: Props) {
                 </a>
                 <p className="inline-flex items-start gap-2 py-0.5">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  {BUSINESS.area}
+                  {copy.footer.area}
                 </p>
               </div>
             </div>
@@ -153,18 +152,11 @@ export function Footer({ onCookiePreferences }: Props) {
 
         <div className="relative mt-6 border-t border-[var(--hairline)] pt-5 md:mt-12 md:pt-6">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:px-16 md:text-[0.8rem]">
-            <span>
-              © 2027 {BUSINESS.company}
-            </span>
+            <span>© 2027 {BUSINESS.company}</span>
             <span className="footer-piva-sep" aria-hidden="true">
               ·
             </span>
-            <a
-              className="footer-credit"
-              href="https://ctrlagency.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="footer-credit" href="https://ctrlagency.dev" target="_blank" rel="noopener noreferrer">
               by: CTRL Agency
             </a>
           </p>

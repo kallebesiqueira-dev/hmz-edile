@@ -3,44 +3,29 @@
 import { Ear, Hammer, Layers } from "lucide-react";
 import { MaskLine } from "@/components/MaskLine";
 import { MotionCard } from "@/components/MotionCard";
+import { useLocale } from "@/lib/i18n";
 
-const STEPS = [
-  {
-    number: "01",
-    title: "Ascolto",
-    body: "In sopralluogo a Milano e provincia capiamo esigenze, spazi e obiettivi.",
-    icon: Ear,
-  },
-  {
-    number: "02",
-    title: "Pianificazione",
-    body: "Definiamo interventi, materiali e tempi, con un preventivo chiaro dopo il sopralluogo.",
-    icon: Layers,
-  },
-  {
-    number: "03",
-    title: "Realizzazione",
-    body: "Seguiamo il lavoro fino alla consegna, con un solo riferimento: Abdelaziz Mohamed.",
-    icon: Hammer,
-  },
-] as const;
+const ICONS = [Ear, Layers, Hammer] as const;
 
 export function MethodSection() {
+  const { copy } = useLocale();
+
   return (
     <MotionCard id="metodo" className="px-6 py-9 md:px-12 md:py-12">
       <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.4fr]">
         <div>
-          <p className="kicker mb-5">Il nostro metodo</p>
+          <p className="kicker mb-5">{copy.method.kicker}</p>
           <h2 className="display text-[clamp(2.3rem,4.2vw,3.6rem)]">
-            <MaskLine>Un percorso</MaskLine>
+            <MaskLine>{copy.method.line1}</MaskLine>
             <MaskLine>
-              chiaro<span className="yellow-dot">.</span>
+              {copy.method.line2}
+              <span className="yellow-dot">.</span>
             </MaskLine>
           </h2>
         </div>
         <div className="grid md:grid-cols-3">
-          {STEPS.map((step) => {
-            const Icon = step.icon;
+          {copy.method.steps.map((step, index) => {
+            const Icon = ICONS[index] ?? Ear;
             return (
               <div key={step.number} className="method-col px-0 py-5 md:px-7 md:py-1">
                 <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(23,23,23,0.05)]">
