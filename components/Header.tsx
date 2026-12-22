@@ -13,6 +13,17 @@ const LINKS = [
   { href: "#azienda", label: "Azienda" },
 ] as const;
 
+function NavLabel({ label }: { label: string }) {
+  return (
+    <span className="nav-roll" aria-hidden="true">
+      <span className="nav-roll-track">
+        <span>{label}</span>
+        <span>{label}</span>
+      </span>
+    </span>
+  );
+}
+
 type Props = {
   onQuote: () => void;
   onCompany: () => void;
@@ -24,6 +35,7 @@ export function Header({ onQuote, onCompany }: Props) {
   const [hovered, setHovered] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [armed, setArmed] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
   const leaveTimer = useRef<number | null>(null);
   const idleTimer = useRef<number | null>(null);
 
@@ -55,6 +67,26 @@ export function Header({ onQuote, onCompany }: Props) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["lavori", "servizi", "metodo", "azienda"] as const;
+    const syncActive = () => {
+      if (window.scrollY < 220) {
+        setActiveHref("");
+        return;
+      }
+      const marker = window.scrollY + 140;
+      let current: (typeof ids)[number] = "lavori";
+      for (const id of ids) {
+        const node = document.getElementById(id);
+        if (node && node.offsetTop <= marker) current = id;
+      }
+      setActiveHref(`#${current}`);
+    };
+    syncActive();
+    window.addEventListener("scroll", syncActive, { passive: true });
+    return () => window.removeEventListener("scroll", syncActive);
   }, []);
 
   useEffect(() => {
@@ -92,12 +124,10 @@ export function Header({ onQuote, onCompany }: Props) {
   return (
     <header
       data-header
-      className={`sticky top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-300 ${
-        scrolled && !collapsed ? "bg-[rgba(243,240,234,0.78)] backdrop-blur-md" : "bg-transparent"
-      }`}
+      className="sticky top-0 z-50 bg-transparent"
     >
       <div
-        className={`nav-pill flex h-[78px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""}`}
+        className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""}`}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
         onFocusCapture={onEnter}
@@ -106,27 +136,32 @@ export function Header({ onQuote, onCompany }: Props) {
         }}
       >
         <BrandLockup />
-        <nav className="nav-links hidden items-center gap-8 md:flex" aria-label="Principale">
-          {LINKS.map((link) =>
-            link.href === "#azienda" ? (
+        <nav className="nav-links hidden items-center gap-1 md:flex" aria-label="Principale">
+          {LINKS.map((link) => {
+            const active = activeHref === link.href;
+            const className = `nav-link ${active ? "is-active" : ""}`;
+            return link.href === "#azienda" ? (
               <button
                 key={link.href}
                 type="button"
                 onClick={onCompany}
-                className="text-[0.92rem] font-semibold tracking-[-0.02em] text-ink/80 hover:text-ink"
+                className={className}
+                aria-label={link.label}
               >
-                {link.label}
+                <NavLabel label={link.label} />
               </button>
             ) : (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[0.92rem] font-semibold tracking-[-0.02em] text-ink/80 hover:text-ink"
+                className={className}
+                aria-label={link.label}
+                aria-current={active ? "true" : undefined}
               >
-                {link.label}
+                <NavLabel label={link.label} />
               </a>
-            ),
-          )}
+            );
+          })}
         </nav>
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">

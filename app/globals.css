@@ -172,10 +172,16 @@ a {
 
 .nav-pill {
   width: var(--shell);
-  margin-inline: auto;
+  max-width: calc(100% - 56px);
+  margin: 12px auto 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(250, 248, 243, 0.9);
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.07);
+  padding-inline: 1.15rem;
+  backdrop-filter: blur(16px);
   transition:
     width 0.62s var(--ease-silk),
-    border-radius 0.5s var(--ease-silk),
     background 0.4s ease,
     box-shadow 0.4s ease,
     padding 0.45s var(--ease-silk);
@@ -183,14 +189,74 @@ a {
 
 .nav-pill.is-collapsed {
   width: min(710px, calc(100% - 56px));
-  border-radius: 999px;
   background: rgba(250, 248, 243, 0.94);
   box-shadow: 0 14px 36px rgba(23, 23, 23, 0.08);
   padding-inline: 1.1rem;
 }
 
 .nav-pill.is-collapsed .nav-links {
-  gap: 1.15rem;
+  gap: 0.15rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.48rem 0.78rem 0.48rem 0.7rem;
+  color: rgba(23, 23, 23, 0.78);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.35s var(--ease-silk);
+}
+
+.nav-link::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--yellow);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-silk);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: var(--ink);
+  background: rgba(23, 23, 23, 0.05);
+}
+
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nav-roll {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+
+.nav-roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.48s var(--ease-silk);
+}
+
+.nav-link:hover .nav-roll-track,
+.nav-link:focus-visible .nav-roll-track {
+  transform: translateY(-50%);
 }
 
 .hero-card {
@@ -437,10 +503,14 @@ a {
   .nav-pill,
   .nav-pill.is-collapsed {
     width: var(--shell);
+    max-width: none;
+    margin-top: 0;
     border-radius: 0;
+    border-color: transparent;
     background: transparent;
     box-shadow: none;
     padding-inline: 0;
+    backdrop-filter: none;
   }
 
   .hero-card {
@@ -486,5 +556,10 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .nav-link:hover .nav-roll-track,
+  .nav-link:focus-visible .nav-roll-track {
+    transform: none;
   }
 }
