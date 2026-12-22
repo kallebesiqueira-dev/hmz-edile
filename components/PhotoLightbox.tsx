@@ -1,10 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { ProjectImage } from "@/components/ProjectImage";
 import { CAROUSEL_ITEMS } from "@/data/projects";
 import { prefersReducedMotion } from "@/lib/gsap";
+
+const PHOTO_SIZE: Record<string, { width: number; height: number }> = {
+  "/images/hmz/hmz-project-wall-01.webp": { width: 1672, height: 941 },
+  "/images/hmz/hmz-hero-cantiere-01.webp": { width: 1672, height: 941 },
+  "/images/hmz/hmz-cartongesso-01.webp": { width: 1448, height: 1086 },
+  "/images/hmz/hmz-bagno-01.webp": { width: 1448, height: 1086 },
+  "/images/hmz/hmz-detail-wall-01.webp": { width: 1254, height: 1254 },
+  "/images/hmz/hmz-project-ceiling-02.webp": { width: 1672, height: 941 },
+  "/images/hmz/hmz-project-interior-03.webp": { width: 1672, height: 941 },
+  "/images/hmz/hmz-isolamento-01.webp": { width: 1448, height: 1086 },
+  "/images/hmz/hmz-finiture-01.webp": { width: 1448, height: 1086 },
+};
 
 type Props = {
   index: number | null;
@@ -15,17 +27,27 @@ type Props = {
 const EXIT_MS = 420;
 
 export function PhotoLightbox({ index, onClose, onIndex }: Props) {
-  const open = index !== null;
-  const [present, setPresent] = useState(open);
+  const [present, setPresent] = useState(index !== null);
   const [visibleIndex, setVisibleIndex] = useState(index ?? 0);
-  const [phase, setPhase] = useState<"open" | "closed">(open ? "open" : "closed");
+  const [phase, setPhase] = useState<"open" | "closed">(index !== null ? "open" : "closed");
+  const [swap, setSwap] = useState<"next" | "prev" | null>(null);
   const swipeX = useRef<number | null>(null);
+  const previousIndex = useRef(index ?? 0);
   const item = CAROUSEL_ITEMS[visibleIndex];
   const total = String(CAROUSEL_ITEMS.length).padStart(2, "0");
   const current = String(visibleIndex + 1).padStart(2, "0");
 
   useEffect(() => {
     if (index !== null) {
+      const from = previousIndex.current;
+      if (present && from !== index) {
+        const forward = (index - from + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length;
+        const backward = (from - index + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length;
+        setSwap(forward <= backward ? "next" : "prev");
+      } else {
+        setSwap(null);
+      }
+      previousIndex.current = index;
       setVisibleIndex(index);
       setPresent(true);
       const frame = window.requestAnimationFrame(() => setPhase("open"));
@@ -56,6 +78,8 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
   if (!present || !item) return null;
 
   const go = (next: number) => onIndex((next + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length);
+  const swapClass = swap === "prev" ? "is-swap is-swap-prev" : swap === "next" ? "is-swap" : "";
+  const size = PHOTO_SIZE[item.src] ?? { width: 1600, height: 1200 };
 
   return (
     <div
@@ -64,7 +88,7 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
       role="presentation"
     >
       <button type="button" className="photo-lightbox-close" onClick={onClose} aria-label="Chiudi">
-        <X className="h-5 w-5" />
+        <X className="h-4 w-4" />
       </button>
       <button
         type="button"
@@ -75,7 +99,7 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
           go(visibleIndex - 1);
         }}
       >
-        <ArrowLeft className="h-5 w-5" />
+        <ArrowLeft className="h-4 w-4" />
       </button>
       <div
         className="photo-lightbox-stage"
@@ -94,8 +118,17 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
           go(delta < 0 ? visibleIndex + 1 : visibleIndex - 1);
         }}
       >
-        <div key={item.src} className="photo-lightbox-frame">
-          <ProjectImage src={item.src} alt={item.alt} sizes="92vw" />
+        <div className="photo-lightbox-frame">
+          <Image
+            key={item.src}
+            className={swapClass}
+            src={item.src}
+            alt={item.alt}
+            width={size.width}
+            height={size.height}
+            sizes="90vw"
+            priority
+          />
         </div>
         <div className="photo-lightbox-meta">
           <p className="photo-lightbox-index">
@@ -114,7 +147,7 @@ export function PhotoLightbox({ index, onClose, onIndex }: Props) {
           go(visibleIndex + 1);
         }}
       >
-        <ArrowRight className="h-5 w-5" />
+        <ArrowRight className="h-4 w-4" />
       </button>
     </div>
   );

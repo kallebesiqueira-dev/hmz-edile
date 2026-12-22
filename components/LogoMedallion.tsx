@@ -19,6 +19,9 @@ export function LogoMedallion() {
   const lastT = useRef(0);
   const moved = useRef(0);
   const frame = useRef(0);
+  const intro = useRef<{ start: number; from: number; duration: number } | null>(null);
+  const introPlayed = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [grabbing, setGrabbing] = useState(false);
 
   useEffect(() => {
@@ -29,14 +32,25 @@ export function LogoMedallion() {
       const dt = Math.min(0.032, (now - last) / 1000);
       last = now;
 
-      if (!dragging.current) {
+      if (intro.current && !dragging.current) {
+        const progress = Math.min(1, (now - intro.current.start) / intro.current.duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        rotation.current = intro.current.from + 360 * eased;
+        velocity.current = 0;
+        tilt.current += (0 - tilt.current) * Math.min(1, dt * 6);
+        if (progress >= 1) {
+          rotation.current = intro.current.from + 360;
+          intro.current = null;
+        }
+      } else if (!dragging.current) {
         rotation.current += velocity.current * dt;
         velocity.current *= Math.pow(0.035, dt);
         if (Math.abs(velocity.current) < 8) velocity.current = 0;
         tilt.current += (0 - tilt.current) * Math.min(1, dt * 6);
       }
 
-      const sway = !reduce && !dragging.current && velocity.current === 0 ? Math.sin(now / 1400) * 7 : 0;
+      const sway =
+        !reduce && !dragging.current && !intro.current && velocity.current === 0 ? Math.sin(now / 1400) * 7 : 0;
       const rotor = rotorRef.current;
       if (rotor) {
         rotor.style.transform = `rotateX(${tilt.current.toFixed(2)}deg) rotateY(${(rotation.current + sway).toFixed(2)}deg)`;
@@ -53,9 +67,30 @@ export function LogoMedallion() {
     return () => cancelAnimationFrame(frame.current);
   }, []);
 
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const node = rootRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (introPlayed.current || dragging.current) return;
+        if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.55)) return;
+        introPlayed.current = true;
+        intro.current = { start: performance.now(), from: rotation.current, duration: 2100 };
+        velocity.current = 0;
+      },
+      { threshold: [0.55] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
     dragging.current = true;
+    intro.current = null;
+    introPlayed.current = true;
     velocity.current = 0;
     moved.current = 0;
     lastX.current = event.clientX;
@@ -92,6 +127,7 @@ export function LogoMedallion() {
 
   return (
     <div
+      ref={rootRef}
       className={`logo-medallion ${grabbing ? "is-grabbing" : ""}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

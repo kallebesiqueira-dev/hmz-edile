@@ -40,9 +40,7 @@ export function Footer() {
         <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr] md:items-stretch">
           <div className="footer-col md:pr-8">
             <BrandLockup compact />
-            <p className="mt-4 max-w-[28ch] text-[0.9rem] leading-relaxed text-[var(--muted)]">{BUSINESS.legalName}</p>
-            <p className="footer-piva mt-1.5">P.IVA {BUSINESS.vat}</p>
-            <p className="mt-2 text-[0.82rem] text-ink/50">
+            <p className="mt-4 text-[0.82rem] text-ink/50">
               In Italia dal {BUSINESS.sinceItaly} · Impresa da {BUSINESS.yearsInBusiness} anni
             </p>
           </div>
@@ -88,9 +86,7 @@ export function Footer() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <BrandLockup compact />
-              <p className="mt-3 text-[0.88rem] leading-relaxed text-[var(--muted)]">{BUSINESS.legalName}</p>
-              <p className="footer-piva mt-1">P.IVA {BUSINESS.vat}</p>
-              <p className="mt-1 text-[0.78rem] text-ink/50">
+              <p className="mt-3 text-[0.78rem] text-ink/50">
                 In Italia dal {BUSINESS.sinceItaly} · Impresa da {BUSINESS.yearsInBusiness} anni
               </p>
             </div>
@@ -150,27 +146,19 @@ export function Footer() {
         <div className="relative mt-6 border-t border-[var(--hairline)] pt-5 md:mt-12 md:pt-6">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:px-16 md:text-[0.8rem]">
             <span>
-              © {new Date().getFullYear()} {BUSINESS.legalName}
+              © {new Date().getFullYear()} {BUSINESS.company}
             </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="footer-piva-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="footer-piva">P.IVA {BUSINESS.vat}</span>
+            <span className="footer-piva-sep" aria-hidden="true">
+              ·
             </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="footer-piva-sep" aria-hidden="true">
-                ·
-              </span>
-              <a
-                className="footer-credit"
-                href="https://ctrlagency.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                by: CTRL Agency
-              </a>
-            </span>
+            <a
+              className="footer-credit"
+              href="https://ctrlagency.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              by: CTRL Agency
+            </a>
           </p>
           <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 md:block">{backToTop}</div>
         </div>
