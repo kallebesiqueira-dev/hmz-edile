@@ -170,6 +170,18 @@ a {
   border: 1.5px solid var(--ink);
 }
 
+.site-header {
+  pointer-events: none;
+}
+
+.site-header .nav-pill {
+  pointer-events: auto;
+}
+
+.nav-spacer {
+  height: 90px;
+}
+
 .nav-pill {
   width: var(--shell);
   max-width: calc(100% - 56px);
@@ -2063,6 +2075,10 @@ a {
   :root {
     --shell: min(1420px, calc(100% - 24px));
     --radius-card: 28px;
+  }
+
+  .nav-spacer {
+    height: 66px;
   }
 
   .nav-pill,

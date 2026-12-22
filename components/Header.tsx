@@ -100,8 +100,7 @@ export function Header({ onQuote }: Props) {
       const footer = document.querySelector("[data-footer]");
       const ctaTop = cta?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
       const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
-      const lead = desktop ? 24 : 72;
-      const hide = ctaTop < window.innerHeight - lead || footerTop < window.innerHeight - 8;
+      const hide = ctaTop < window.innerHeight * 0.42 || footerTop < window.innerHeight * 0.55;
       setTucked(hide);
     };
     syncTuck();
@@ -111,7 +110,7 @@ export function Header({ onQuote }: Props) {
       window.removeEventListener("scroll", syncTuck);
       window.removeEventListener("resize", syncTuck);
     };
-  }, [desktop, open]);
+  }, [open]);
 
   const collapsed = desktop && awayFromTop && !hovered && !open;
 
@@ -128,71 +127,74 @@ export function Header({ onQuote }: Props) {
   };
 
   return (
-    <header
-      data-header
-      className={`sticky top-0 bg-transparent ${open ? "z-[80]" : "z-50"} ${scrolled ? "is-scrolled" : ""}`}
-    >
-      <div
-        className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""} ${
-          tucked ? "is-tucked" : ""
-        }`}
-        aria-hidden={tucked || undefined}
-        inert={tucked || undefined}
-        onMouseEnter={onEnter}
-        onMouseLeave={onLeave}
-        onFocusCapture={onEnter}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onLeave();
-        }}
+    <>
+      <header
+        data-header
+        className={`site-header fixed inset-x-0 top-0 bg-transparent ${open ? "z-[80]" : "z-50"} ${scrolled ? "is-scrolled" : ""}`}
       >
-        <BrandLockup />
-        <div className="nav-lang-mobile">
-          <LanguageSwitch />
-        </div>
-        <nav className="nav-links hidden items-center gap-1 md:flex" aria-label={copy.nav.main}>
-          {links.map((link) => {
-            const active = activeHref === link.href;
-            const className = `nav-link ${active ? "is-active" : ""}`;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={className}
-                aria-label={link.label}
-                aria-current={active ? "true" : undefined}
-              >
-                <NavLabel label={link.label} />
-              </a>
-            );
-          })}
-          <LanguageSwitch />
-        </nav>
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <button type="button" onClick={onQuote} className="pill-btn whitespace-nowrap">
-              {copy.nav.quote}
-              <ArrowUpRight />
+        <div
+          className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""} ${
+            tucked ? "is-tucked" : ""
+          }`}
+          aria-hidden={tucked || undefined}
+          inert={tucked || undefined}
+          onMouseEnter={onEnter}
+          onMouseLeave={onLeave}
+          onFocusCapture={onEnter}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onLeave();
+          }}
+        >
+          <BrandLockup />
+          <div className="nav-lang-mobile">
+            <LanguageSwitch />
+          </div>
+          <nav className="nav-links hidden items-center gap-1 md:flex" aria-label={copy.nav.main}>
+            {links.map((link) => {
+              const active = activeHref === link.href;
+              const className = `nav-link ${active ? "is-active" : ""}`;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={className}
+                  aria-label={link.label}
+                  aria-current={active ? "true" : undefined}
+                >
+                  <NavLabel label={link.label} />
+                </a>
+              );
+            })}
+            <LanguageSwitch />
+          </nav>
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <button type="button" onClick={onQuote} className="pill-btn whitespace-nowrap">
+                {copy.nav.quote}
+                <ArrowUpRight />
+              </button>
+            </div>
+            <button
+              type="button"
+              className={`nav-menu-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden ${
+                open ? "is-open" : ""
+              }`}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
+              onClick={() => setOpen((current) => !current)}
+            >
+              <span className="nav-menu-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
-          <button
-            type="button"
-            className={`nav-menu-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden ${
-              open ? "is-open" : ""
-            }`}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
-            onClick={() => setOpen((current) => !current)}
-          >
-            <span className="nav-menu-lines" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-          </button>
         </div>
-      </div>
-      <MobileMenu open={open} onClose={() => setOpen(false)} onQuote={onQuote} />
-    </header>
+        <MobileMenu open={open} onClose={() => setOpen(false)} onQuote={onQuote} />
+      </header>
+      <div className="nav-spacer" aria-hidden="true" />
+    </>
   );
 }
