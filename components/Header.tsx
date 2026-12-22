@@ -146,6 +146,9 @@ export function Header({ onQuote }: Props) {
         }}
       >
         <BrandLockup />
+        <div className="nav-lang-mobile">
+          <LanguageSwitch />
+        </div>
         <nav className="nav-links hidden items-center gap-1 md:flex" aria-label={copy.nav.main}>
           {links.map((link) => {
             const active = activeHref === link.href;

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useLocale } from "@/lib/i18n";
@@ -99,11 +98,7 @@ export function MobileMenu({ open, onClose, onQuote }: Props) {
       aria-modal="true"
       aria-label={copy.nav.menu}
     >
-      <div className="flex items-center justify-end" data-menu-item>
-        <LanguageSwitch />
-      </div>
-
-      <nav className="mt-10 flex flex-1 flex-col gap-2" aria-label={copy.nav.mobile}>
+      <nav className="mt-4 flex flex-1 flex-col gap-2" aria-label={copy.nav.mobile}>
         {links.map((link) => (
           <a
             key={link.href}
