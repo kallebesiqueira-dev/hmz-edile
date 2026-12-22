@@ -1,107 +1,157 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 import { MaskLine } from "@/components/MaskLine";
 import { MotionCard } from "@/components/MotionCard";
-import { ProjectImage } from "@/components/ProjectImage";
-import { DEFAULT_SERVICE_IMAGE, SERVICES } from "@/data/services";
+import { SERVICES } from "@/data/services";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 export function ServicesSection() {
-  const previewRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active = SERVICES.find((item) => item.id === activeId) ?? null;
-  const preview = active
-    ? { src: active.image, alt: active.alt }
-    : { src: DEFAULT_SERVICE_IMAGE.src, alt: DEFAULT_SERVICE_IMAGE.alt };
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const node = previewRef.current;
-      if (!node || prefersReducedMotion()) return;
-      gsap.fromTo(node, { scale: 1.02, autoAlpha: 0.7 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "power3.out" });
-    },
-    { dependencies: [preview.src] },
-  );
+      const root = rootRef.current;
+      if (!root) return;
+      const items = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-service-item]"));
 
-  useGSAP(
-    () => {
-      const frame = frameRef.current;
-      const inner = frame?.querySelector("[data-service-parallax]");
-      if (!frame || !inner || prefersReducedMotion()) return;
-      gsap.fromTo(
-        frame,
-        { clipPath: "inset(10% 10% 10% 10% round 28px)" },
-        {
-          clipPath: "inset(0% 0% 0% 0% round 28px)",
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: frame, start: "top 84%", once: true },
-        },
-      );
-      gsap.fromTo(
-        inner,
-        { yPercent: -2, scale: 1 },
-        {
-          yPercent: 2,
-          scale: 1.02,
+      const settle = (item: HTMLElement) => {
+        const accent = item.querySelector("[data-service-accent]");
+        gsap.set(item, { autoAlpha: 1, y: 0 });
+        if (accent) gsap.set(accent, { scaleX: 1 });
+        item.classList.add("is-active");
+      };
+
+      const revealAll = () => {
+        items.forEach((item) => {
+          const accent = item.querySelector("[data-service-accent]");
+          gsap.getTweensOf(item).forEach((tween) => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+          });
+          if (accent) {
+            gsap.getTweensOf(accent).forEach((tween) => {
+              tween.scrollTrigger?.kill();
+              tween.kill();
+            });
+          }
+          settle(item);
+        });
+      };
+
+      if (prefersReducedMotion()) {
+        revealAll();
+        return;
+      }
+
+      items.forEach((item) => {
+        const accent = item.querySelector("[data-service-accent]");
+        gsap.set(item, { autoAlpha: 0.16, y: 34 });
+        if (accent) gsap.set(accent, { scaleX: 0 });
+
+        const tween = gsap.to(item, {
+          autoAlpha: 1,
+          y: 0,
           ease: "none",
-          scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
-        },
-      );
+          scrollTrigger: {
+            trigger: item,
+            start: "top 92%",
+            end: "bottom 72%",
+            scrub: 0.55,
+            onUpdate: (self) => {
+              item.classList.toggle("is-active", self.progress > 0.45);
+              if (self.progress >= 0.98) {
+                settle(item);
+                tween.scrollTrigger?.kill();
+                tween.kill();
+              }
+            },
+            onLeave: () => {
+              settle(item);
+              tween.scrollTrigger?.kill();
+              tween.kill();
+            },
+          },
+        });
+
+        if (accent) {
+          const accentTween = gsap.to(accent, {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 90%",
+              end: "bottom 74%",
+              scrub: 0.55,
+              onUpdate: (self) => {
+                if (self.progress >= 0.98) {
+                  gsap.set(accent, { scaleX: 1 });
+                  accentTween.scrollTrigger?.kill();
+                  accentTween.kill();
+                }
+              },
+              onLeave: () => {
+                gsap.set(accent, { scaleX: 1 });
+                accentTween.scrollTrigger?.kill();
+                accentTween.kill();
+              },
+            },
+          });
+        }
+      });
+
+      const lockPassed = () => {
+        items.forEach((item) => {
+          if (item.getBoundingClientRect().top < window.innerHeight * 0.62) {
+            const accent = item.querySelector("[data-service-accent]");
+            gsap.getTweensOf(item).forEach((tween) => {
+              tween.scrollTrigger?.kill();
+              tween.kill();
+            });
+            if (accent) {
+              gsap.getTweensOf(accent).forEach((tween) => {
+                tween.scrollTrigger?.kill();
+                tween.kill();
+              });
+            }
+            settle(item);
+          }
+        });
+      };
+      window.addEventListener("scroll", lockPassed, { passive: true });
+      lockPassed();
+
+      const safety = window.setTimeout(lockPassed, 4200);
+      return () => {
+        window.clearTimeout(safety);
+        window.removeEventListener("scroll", lockPassed);
+      };
     },
-    { scope: frameRef },
+    { scope: rootRef },
   );
 
   return (
-    <MotionCard id="servizi" className="px-6 py-9 md:px-12 md:py-12">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.15fr_0.95fr]">
-        <div>
+    <MotionCard id="servizi" className="px-6 py-10 md:px-12 md:py-14">
+      <div ref={rootRef} className="services-editorial">
+        <div className="services-heading">
           <p className="kicker mb-5">Servizi</p>
-          <h2 className="display text-[clamp(2.3rem,4.2vw,3.7rem)]">
-            <MaskLine>Dove</MaskLine>
-            <MaskLine>possiamo</MaskLine>
+          <h2 className="display text-[clamp(2.2rem,4.4vw,3.6rem)]">
+            <MaskLine>Dove possiamo</MaskLine>
             <MaskLine>
               intervenire<span className="yellow-dot">.</span>
             </MaskLine>
           </h2>
-          <p className="mt-5 max-w-[28ch] text-[0.95rem] leading-relaxed text-[var(--muted)]">
-            Lavori residenziali seguiti da vicino, dal sopralluogo alla consegna.
-          </p>
         </div>
-        <div onMouseLeave={() => setActiveId(null)}>
+
+        <div className="services-stack">
           {SERVICES.map((service) => (
-            <button
-              key={service.id}
-              type="button"
-              className={`service-row ${activeId === service.id ? "is-active" : ""}`}
-              onMouseEnter={() => setActiveId(service.id)}
-              onFocus={() => setActiveId(service.id)}
-              onClick={() => setActiveId(service.id)}
-            >
-              <span className="text-[0.78rem] font-semibold tracking-[0.08em] text-ink/45">{service.number}</span>
-              <span>
-                <span className="service-title">{service.title}</span>
-                <span className="service-summary">{service.summary}</span>
-              </span>
-              <ArrowUpRight className="service-arrow h-4 w-4" />
-            </button>
+            <article key={service.id} data-service-item className="service-item">
+              <span className="service-number">{service.number}</span>
+              <span data-service-accent className="service-accent" />
+              <h3 className="service-title">{service.title}</h3>
+              <p className="service-summary">{service.summary}</p>
+            </article>
           ))}
-        </div>
-        <div
-          ref={frameRef}
-          className="photo-frame relative mx-auto aspect-square w-full max-w-[280px] lg:max-w-none"
-        >
-          <div ref={previewRef} data-service-parallax className="photo-frame-inner">
-            <ProjectImage
-              src={preview.src}
-              alt={preview.alt}
-              sizes="(max-width: 980px) 280px, 320px"
-              objectPosition="center"
-            />
-          </div>
         </div>
       </div>
     </MotionCard>

@@ -1,21 +1,34 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { MaskLine } from "@/components/MaskLine";
 import { ProjectImage } from "@/components/ProjectImage";
 import { HERO_SLIDES } from "@/data/projects";
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { HERO_CLIP_FALLBACK, heroTrapezoidPath, roundedRectPath } from "@/lib/heroClip";
 
 type Props = {
   onWorks: () => void;
-  onWatch: () => void;
 };
 
-export function HeroSection({ onWorks, onWatch }: Props) {
+const FRAME_COUNT = HERO_SLIDES.length;
+
+function frameOpacity(progress: number, index: number) {
+  const t = progress * (FRAME_COUNT - 1);
+  const dist = Math.abs(t - index);
+  if (dist >= 1) return 0;
+  return 1 - dist;
+}
+
+function dominantFrame(progress: number) {
+  return Math.round(progress * (FRAME_COUNT - 1));
+}
+
+export function HeroSection({ onWorks }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const clipId = useId().replace(/:/g, "");
   const [index, setIndex] = useState(0);
   const [clipPath, setClipPath] = useState(HERO_CLIP_FALLBACK);
@@ -49,8 +62,24 @@ export function HeroSection({ onWorks, onWatch }: Props) {
       if (!root) return;
       const media = root.querySelector("[data-hero-media]");
       const inner = root.querySelectorAll("[data-hero-parallax]");
+      const slides = root.querySelectorAll<HTMLElement>("[data-slide]");
+      const bars = root.querySelectorAll<HTMLElement>("[data-hero-bar]");
+
+      const applyProgress = (progress: number) => {
+        slides.forEach((node, slideIndex) => {
+          gsap.set(node, { autoAlpha: frameOpacity(progress, slideIndex) });
+        });
+        bars.forEach((bar, barIndex) => {
+          const fill = Math.min(1, Math.max(0, progress * FRAME_COUNT - barIndex));
+          gsap.set(bar, { scaleX: fill });
+        });
+        const next = dominantFrame(progress);
+        setIndex((current) => (current === next ? current : next));
+      };
+
       if (prefersReducedMotion()) {
         gsap.set(root.querySelectorAll("[data-hero-anim], [data-mask-inner]"), { autoAlpha: 1, y: 0, yPercent: 0 });
+        applyProgress(0);
         return;
       }
 
@@ -66,14 +95,13 @@ export function HeroSection({ onWorks, onWatch }: Props) {
         { yPercent: 0, stagger: 0.08, duration: 0.85, ease: "power4.out" },
         0.38,
       )
-        .fromTo(root.querySelector("[data-hero-sub]"), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5 }, 0.82)
         .fromTo(
           root.querySelectorAll("[data-hero-cta]"),
           { y: 12, autoAlpha: 0, scale: 0.96 },
-          { y: 0, autoAlpha: 1, scale: 1, stagger: 0.08, duration: 0.5, ease: "back.out(1.6)" },
-          0.96,
+          { y: 0, autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" },
+          0.9,
         )
-        .fromTo(root.querySelector("[data-hero-meta]"), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4 }, 1.16);
+        .fromTo(root.querySelector("[data-hero-meta]"), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4 }, 1.08);
 
       gsap.fromTo(
         inner,
@@ -90,19 +118,44 @@ export function HeroSection({ onWorks, onWatch }: Props) {
           },
         },
       );
+
+      applyProgress(0);
+      const mobile = window.matchMedia("(max-width: 980px)").matches;
+      const trigger = ScrollTrigger.create({
+        trigger: root,
+        start: mobile ? "top 76px" : "top 86px",
+        end: mobile ? "+=100%" : "+=135%",
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.55,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => applyProgress(self.progress),
+      });
+      triggerRef.current = trigger;
+
+      return () => {
+        trigger.kill();
+        triggerRef.current = null;
+      };
     },
     { scope: rootRef },
   );
 
   const goTo = (next: number) => {
-    if (next === index) return;
-    const root = rootRef.current;
-    const current = root?.querySelector(`[data-slide="${index}"]`);
-    const incoming = root?.querySelector(`[data-slide="${next}"]`);
-    setIndex(next);
-    if (!root || prefersReducedMotion() || !current || !incoming) return;
-    gsap.fromTo(incoming, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power2.out" });
-    gsap.to(current, { autoAlpha: 0, duration: 0.4, ease: "power2.out" });
+    const trigger = triggerRef.current;
+    if (!trigger || prefersReducedMotion()) {
+      const root = rootRef.current;
+      const slides = root?.querySelectorAll<HTMLElement>("[data-slide]");
+      slides?.forEach((node, slideIndex) => {
+        gsap.set(node, { autoAlpha: slideIndex === next ? 1 : 0 });
+      });
+      setIndex(next);
+      return;
+    }
+    const progress = next / (FRAME_COUNT - 1);
+    const y = trigger.start + (trigger.end - trigger.start) * progress;
+    window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (
@@ -118,22 +171,11 @@ export function HeroSection({ onWorks, onWatch }: Props) {
             Fatti bene<span className="yellow-dot">.</span>
           </MaskLine>
         </h1>
-        <p data-hero-anim data-hero-sub className="mt-6 max-w-[32ch] text-[1.02rem] leading-relaxed text-[var(--muted)]">
-          Edilizia e finiture, seguite da vicino.
-          <br />
-          Dall&apos;idea alla realizzazione.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="hero-cta">
           <a data-hero-anim data-hero-cta href="#lavori" className="pill-btn" onClick={onWorks}>
             Scopri i nostri lavori
             <ArrowUpRight />
           </a>
-          <button data-hero-anim data-hero-cta type="button" className="ghost-btn" onClick={onWatch}>
-            <span className="play-circle">
-              <Play className="h-3.5 w-3.5 fill-current" />
-            </span>
-            Guarda un cantiere
-          </button>
         </div>
       </div>
 
@@ -145,18 +187,13 @@ export function HeroSection({ onWorks, onWatch }: Props) {
         </defs>
       </svg>
 
-      <div
-        ref={mediaRef}
-        data-hero-media
-        className="hero-media"
-        style={{ clipPath: `url(#${clipId})` }}
-      >
+      <div ref={mediaRef} data-hero-media className="hero-media" style={{ clipPath: `url(#${clipId})` }}>
         {HERO_SLIDES.map((item, slideIndex) => (
           <div
             key={item.id}
             data-slide={slideIndex}
             className="hero-slide"
-            style={{ opacity: slideIndex === index ? 1 : 0, zIndex: slideIndex === index ? 2 : 1 }}
+            style={{ zIndex: FRAME_COUNT - slideIndex }}
             aria-hidden={slideIndex !== index}
           >
             <div data-hero-parallax className="hero-slide-inner">
@@ -174,7 +211,7 @@ export function HeroSection({ onWorks, onWatch }: Props) {
         <div data-hero-meta className="hero-overlay">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em]">Cantiere / {slide.cantiere}</p>
           <p className="mt-1 text-[0.78rem] text-white/90">{slide.caption}</p>
-          <div className="mt-3 flex justify-end gap-3" role="tablist" aria-label="Foto del cantiere">
+          <div className="mt-3 flex justify-end gap-3" role="tablist" aria-label="Fasi del cantiere">
             {HERO_SLIDES.map((item, slideIndex) => {
               const active = slideIndex === index;
               return (
@@ -183,12 +220,14 @@ export function HeroSection({ onWorks, onWatch }: Props) {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  aria-label={`Mostra foto ${item.id}`}
+                  aria-label={`Vai alla fase ${item.id}`}
                   className="min-w-7 text-[0.72rem] font-semibold tracking-[0.08em] text-white"
                   onClick={() => goTo(slideIndex)}
                 >
                   {item.id}
-                  <span className={`mt-1 block h-[2px] rounded-full ${active ? "bg-[var(--yellow)]" : "bg-white/35"}`} />
+                  <span className="hero-progress">
+                    <span data-hero-bar className="hero-progress-fill" />
+                  </span>
                 </button>
               );
             })}

@@ -1126,6 +1126,18 @@ const FlexCarousel = ({
       return [e.clientX - rect.left, e.clientY - rect.top];
     };
 
+    const imageBandContains = (clientY: number) => {
+      const s = settingsRef.current;
+      if (!s) return false;
+      const rect = container.getBoundingClientRect();
+      const y = clientY - rect.top;
+      const cardH = Math.max(24, s.cardHeight * height);
+      const pad = Math.max(18, cardH * 0.08);
+      const top = height / 2 - cardH / 2 - pad;
+      const bottom = height / 2 + cardH / 2 + pad;
+      return y >= top && y <= bottom;
+    };
+
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== undefined && e.button > 0) return;
       skipIntro();
@@ -1154,16 +1166,17 @@ const FlexCarousel = ({
       pointer.x = x;
       pointer.y = y;
       pointer.over = true;
+      container.toggleAttribute('data-hovering-images', imageBandContains(e.clientY));
       if (pointer.down && e.pointerId === pointer.id) {
         const dx = x - pointer.startX;
         const dy = y - pointer.startY;
         const slop = pointer.touch ? 10 : 5;
         if (!pointer.dragging) {
-          if (pointer.touch && Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx)) {
+          if (pointer.touch && Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) > slop) {
             pointer.down = false;
             return;
           }
-          if (Math.abs(dx) > slop) {
+          if (Math.abs(dx) > slop && Math.abs(dx) > Math.abs(dy)) {
             pointer.dragging = true;
             pointer.startX = x;
             pointer.startPos = pos;
@@ -1232,6 +1245,7 @@ const FlexCarousel = ({
 
     const onPointerLeave = () => {
       pointer.over = false;
+      container.removeAttribute('data-hovering-images');
       dirty = true;
       start();
     };
@@ -1250,6 +1264,9 @@ const FlexCarousel = ({
     const onWheel = (e: WheelEvent) => {
       const s = settingsRef.current;
       if (!s || e.ctrlKey) return;
+      const hoveringImages = imageBandContains(e.clientY);
+      container.toggleAttribute('data-hovering-images', hoveringImages);
+      if (!hoveringImages) return;
       let dx = e.deltaX;
       let dy = e.deltaY;
       if (e.shiftKey && Math.abs(dx) < Math.abs(dy)) {

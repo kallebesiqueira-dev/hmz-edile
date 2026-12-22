@@ -41,7 +41,7 @@ export function Footer({ onCompany }: Props) {
   return (
     <footer data-footer id="azienda" className="site-shell scroll-mt-28 pb-8 pt-12 md:pb-12 md:pt-16">
       <div className="border-t border-[var(--hairline)] pt-8 md:pt-12">
-        <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr_auto] md:items-stretch">
+        <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr] md:items-stretch">
           <div className="footer-col md:pr-8">
             <BrandLockup compact />
             <p className="mt-4 max-w-[28ch] text-[0.9rem] leading-relaxed text-[var(--muted)]">{BUSINESS.legalName}</p>
@@ -86,7 +86,6 @@ export function Footer({ onCompany }: Props) {
               <a href="/cookie">Cookie</a>
             </p>
           </div>
-          <div className="footer-col flex items-start justify-end md:pl-8">{backToTop}</div>
         </div>
 
         <div className="md:hidden">
@@ -148,9 +147,12 @@ export function Footer({ onCompany }: Props) {
           </div>
         </div>
 
-        <p className="mt-6 border-t border-[var(--hairline)] pt-5 text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:mt-12 md:pt-6 md:text-[0.8rem]">
-          © {new Date().getFullYear()} {BUSINESS.legalName}
-        </p>
+        <div className="relative mt-6 border-t border-[var(--hairline)] pt-5 md:mt-12 md:pt-6">
+          <p className="text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:text-[0.8rem]">
+            © {new Date().getFullYear()} {BUSINESS.legalName}
+          </p>
+          <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 md:block">{backToTop}</div>
+        </div>
       </div>
     </footer>
   );

@@ -16,15 +16,15 @@ export function ProjectsSection({ onOpenGallery }: Props) {
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 980px)");
-    const sync = () => setCardHeight(media.matches ? 0.34 : 0.51);
+    const sync = () => setCardHeight(media.matches ? 0.4 : 0.51);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
 
   return (
-    <MotionCard id="lavori" className="overflow-hidden px-4 py-6 md:px-8 md:py-8">
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <MotionCard id="lavori" className="overflow-hidden py-6 md:py-8">
+      <div className="flex flex-col gap-5 px-4 md:flex-row md:items-end md:justify-between md:px-8">
         <div className="max-w-[40rem]">
           <p className="kicker mb-4">Cantieri</p>
           <h2 className="display text-[clamp(2.2rem,4vw,3.5rem)]">
@@ -55,7 +55,7 @@ export function ProjectsSection({ onOpenGallery }: Props) {
             preset="liquid"
             intro="rise"
             cardHeight={cardHeight}
-            gap={22}
+            gap={12}
             squeeze={0.2}
             focusOnClick
             captions
