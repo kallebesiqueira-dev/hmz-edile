@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { LogoMedallion } from "@/components/LogoMedallion";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
@@ -58,15 +58,7 @@ export function CompanySection() {
   return (
     <section ref={rootRef} id="chi-siamo" className="chi-siamo scroll-mt-28">
       <p className="chi-siamo-kicker">Chi siamo</p>
-      <Image
-        src="/images/hmz/hmz-logo-yellow-badge.jpg"
-        alt="HMZ"
-        width={1254}
-        height={1254}
-        className="chi-siamo-logo"
-        sizes="160px"
-        quality={100}
-      />
+      <LogoMedallion />
       <div className="chi-siamo-story">
         {STORY.map((line) => (
           <p key={line} data-chi-line className="chi-siamo-line">
