@@ -1,19 +1,38 @@
+import Image from "next/image";
+
 type Props = {
   compact?: boolean;
 };
 
 export function BrandLockup({ compact = false }: Props) {
+  if (compact) {
+    return (
+      <a href="#top" className="inline-flex items-center" aria-label="HMZ Edilizia e Finiture, torna all'inizio">
+        <Image
+          src="/images/hmz/hmz-logo-edilizia-finiture.png"
+          alt="HMZ Edilizia e Finiture"
+          width={758}
+          height={632}
+          className="h-14 w-auto object-contain md:h-16"
+          sizes="180px"
+          quality={100}
+        />
+      </a>
+    );
+  }
+
   return (
-    <a href="#top" className="flex items-baseline gap-2.5 text-ink" aria-label="HMZ Edilizia e Finiture, torna all'inizio">
-      <span
-        className={`font-black tracking-[-0.06em] ${compact ? "text-[1.35rem]" : "text-[1.55rem]"}`}
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        HMZ
-      </span>
-      <span className="brand-line text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink/80">
-        Edilizia & Finiture
-      </span>
+    <a href="#top" className="inline-flex items-center" aria-label="HMZ Edilizia e Finiture, torna all'inizio">
+      <Image
+        src="/images/hmz/hmz-logo-mark.png"
+        alt="HMZ"
+        width={760}
+        height={531}
+        priority
+        className="h-7 w-auto object-contain md:h-8"
+        sizes="64px"
+        quality={100}
+      />
     </a>
   );
 }
