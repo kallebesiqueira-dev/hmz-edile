@@ -173,7 +173,7 @@ a {
 .nav-pill {
   width: var(--shell);
   max-width: calc(100% - 56px);
-  margin: 12px auto 0;
+  margin: 18px auto 0;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.82);
   background: rgba(250, 248, 243, 0.9);
@@ -184,7 +184,15 @@ a {
     width 0.62s var(--ease-silk),
     background 0.4s ease,
     box-shadow 0.4s ease,
-    padding 0.45s var(--ease-silk);
+    padding 0.45s var(--ease-silk),
+    opacity 0.4s var(--ease-silk),
+    transform 0.45s var(--ease-silk);
+}
+
+.nav-pill.is-tucked {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
 }
 
 .nav-pill.is-collapsed {
@@ -442,15 +450,22 @@ a {
   inset: 0;
 }
 
+.cantieri-card {
+  overflow: visible;
+}
+
 .cantieri-stage {
   position: relative;
-  width: 100%;
-  height: 560px;
+  width: 100vw;
+  max-width: 100vw;
+  height: 700px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 @media (max-width: 980px) {
   .cantieri-stage {
-    height: 460px;
+    height: 560px;
   }
 }
 

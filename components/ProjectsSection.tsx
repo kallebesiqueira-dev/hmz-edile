@@ -16,14 +16,14 @@ export function ProjectsSection({ onOpenGallery }: Props) {
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 980px)");
-    const sync = () => setCardHeight(media.matches ? 0.4 : 0.51);
+    const sync = () => setCardHeight(media.matches ? 0.32 : 0.44);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
 
   return (
-    <MotionCard id="lavori" className="overflow-hidden py-6 md:py-8">
+    <MotionCard id="lavori" className="cantieri-card overflow-visible py-6 md:py-8">
       <div className="flex flex-col gap-5 px-4 md:flex-row md:items-end md:justify-between md:px-8">
         <div className="max-w-[40rem]">
           <p className="kicker mb-4">Cantieri</p>

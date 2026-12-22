@@ -36,6 +36,7 @@ export function Header({ onQuote, onCompany }: Props) {
   const [desktop, setDesktop] = useState(false);
   const [armed, setArmed] = useState(false);
   const [activeHref, setActiveHref] = useState("");
+  const [tucked, setTucked] = useState(false);
   const leaveTimer = useRef<number | null>(null);
   const idleTimer = useRef<number | null>(null);
 
@@ -90,6 +91,28 @@ export function Header({ onQuote, onCompany }: Props) {
   }, []);
 
   useEffect(() => {
+    const syncTuck = () => {
+      if (!desktop || open) {
+        setTucked(false);
+        return;
+      }
+      const cta = document.getElementById("preventivo");
+      const footer = document.getElementById("azienda");
+      const ctaTop = cta?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      const hide = ctaTop < window.innerHeight - 24 || footerTop < window.innerHeight - 8;
+      setTucked(hide);
+    };
+    syncTuck();
+    window.addEventListener("scroll", syncTuck, { passive: true });
+    window.addEventListener("resize", syncTuck);
+    return () => {
+      window.removeEventListener("scroll", syncTuck);
+      window.removeEventListener("resize", syncTuck);
+    };
+  }, [desktop, open]);
+
+  useEffect(() => {
     const armIdle = () => {
       if (idleTimer.current) window.clearTimeout(idleTimer.current);
       idleTimer.current = window.setTimeout(() => {
@@ -127,7 +150,11 @@ export function Header({ onQuote, onCompany }: Props) {
       className="sticky top-0 z-50 bg-transparent"
     >
       <div
-        className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""}`}
+        className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""} ${
+          tucked ? "is-tucked" : ""
+        }`}
+        aria-hidden={tucked || undefined}
+        inert={tucked || undefined}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
         onFocusCapture={onEnter}
