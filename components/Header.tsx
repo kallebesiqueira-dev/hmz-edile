@@ -26,10 +26,9 @@ function NavLabel({ label }: { label: string }) {
 
 type Props = {
   onQuote: () => void;
-  onCompany: () => void;
 };
 
-export function Header({ onQuote, onCompany }: Props) {
+export function Header({ onQuote }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -97,7 +96,7 @@ export function Header({ onQuote, onCompany }: Props) {
         return;
       }
       const cta = document.getElementById("preventivo");
-      const footer = document.getElementById("azienda");
+      const footer = document.querySelector("[data-footer]");
       const ctaTop = cta?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
       const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
       const hide = ctaTop < window.innerHeight - 24 || footerTop < window.innerHeight - 8;
@@ -167,17 +166,7 @@ export function Header({ onQuote, onCompany }: Props) {
           {LINKS.map((link) => {
             const active = activeHref === link.href;
             const className = `nav-link ${active ? "is-active" : ""}`;
-            return link.href === "#azienda" ? (
-              <button
-                key={link.href}
-                type="button"
-                onClick={onCompany}
-                className={className}
-                aria-label={link.label}
-              >
-                <NavLabel label={link.label} />
-              </button>
-            ) : (
+            return (
               <a
                 key={link.href}
                 href={link.href}
@@ -213,7 +202,6 @@ export function Header({ onQuote, onCompany }: Props) {
         open={open}
         onClose={() => setOpen(false)}
         onQuote={onQuote}
-        onCompany={onCompany}
       />
     </header>
   );

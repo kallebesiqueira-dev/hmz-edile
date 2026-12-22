@@ -18,10 +18,9 @@ type Props = {
   open: boolean;
   onClose: () => void;
   onQuote: () => void;
-  onCompany: () => void;
 };
 
-export function MobileMenu({ open, onClose, onQuote, onCompany }: Props) {
+export function MobileMenu({ open, onClose, onQuote }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -86,22 +85,7 @@ export function MobileMenu({ open, onClose, onQuote, onCompany }: Props) {
       </div>
 
       <nav className="mt-12 flex flex-1 flex-col gap-2" aria-label="Mobile">
-        {LINKS.map((link) =>
-          link.href === "#azienda" ? (
-            <button
-              key={link.href}
-              type="button"
-              data-menu-item
-              className="flex items-baseline gap-4 py-2 text-left"
-              onClick={() => {
-                onClose();
-                onCompany();
-              }}
-            >
-              <span className="w-8 text-[0.78rem] font-semibold tracking-[0.12em] text-ink/40">{link.number}</span>
-              <span className="menu-link">{link.label}</span>
-            </button>
-          ) : (
+        {LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}

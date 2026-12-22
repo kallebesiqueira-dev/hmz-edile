@@ -5,11 +5,7 @@ import { BrandLockup } from "@/components/BrandLockup";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
-type Props = {
-  onCompany: () => void;
-};
-
-export function Footer({ onCompany }: Props) {
+export function Footer() {
   useGSAP(() => {
     if (prefersReducedMotion()) {
       gsap.set("[data-footer]", { autoAlpha: 1, y: 0 });
@@ -39,7 +35,7 @@ export function Footer({ onCompany }: Props) {
   );
 
   return (
-    <footer data-footer id="azienda" className="site-shell scroll-mt-28 pb-8 pt-12 md:pb-12 md:pt-16">
+    <footer data-footer className="site-shell pb-8 pt-12 md:pb-12 md:pt-16">
       <div className="border-t border-[var(--hairline)] pt-8 md:pt-12">
         <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr] md:items-stretch">
           <div className="footer-col md:pr-8">
@@ -55,9 +51,7 @@ export function Footer({ onCompany }: Props) {
               <a href="#lavori">Lavori</a>
               <a href="#servizi">Servizi</a>
               <a href="#metodo">Metodo</a>
-              <button type="button" onClick={onCompany} className="text-left">
-                Azienda
-              </button>
+              <a href="#azienda">Azienda</a>
             </div>
           </div>
           <div className="footer-col md:px-8">
@@ -113,9 +107,9 @@ export function Footer({ onCompany }: Props) {
                 <a href="#metodo" className="py-0.5">
                   Metodo
                 </a>
-                <button type="button" onClick={onCompany} className="py-0.5 text-left">
+                <a href="#azienda" className="py-0.5">
                   Azienda
-                </button>
+                </a>
               </div>
             </div>
             <div>

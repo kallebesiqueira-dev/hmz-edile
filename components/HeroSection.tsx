@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { MaskLine } from "@/components/MaskLine";
 import { ProjectImage } from "@/components/ProjectImage";
 import { HERO_SLIDES } from "@/data/projects";
-import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { HERO_CLIP_FALLBACK, heroTrapezoidPath, roundedRectPath } from "@/lib/heroClip";
 
 type Props = {
@@ -13,25 +13,16 @@ type Props = {
 };
 
 const FRAME_COUNT = HERO_SLIDES.length;
-
-function frameOpacity(progress: number, index: number) {
-  const t = progress * (FRAME_COUNT - 1);
-  const dist = Math.abs(t - index);
-  if (dist >= 1) return 0;
-  return 1 - dist;
-}
-
-function dominantFrame(progress: number) {
-  return Math.round(progress * (FRAME_COUNT - 1));
-}
+const HOLD_MS = 4200;
+const FADE_S = 1.15;
 
 export function HeroSection({ onWorks }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
   const clipId = useId().replace(/:/g, "");
   const [index, setIndex] = useState(0);
   const [clipPath, setClipPath] = useState(HERO_CLIP_FALLBACK);
+  const indexRef = useRef(0);
   const slide = HERO_SLIDES[index];
 
   useEffect(() => {
@@ -56,30 +47,40 @@ export function HeroSection({ onWorks }: Props) {
     };
   }, []);
 
+  const showFrame = (next: number, animate: boolean) => {
+    const root = rootRef.current;
+    if (!root) return;
+    const slides = root.querySelectorAll<HTMLElement>("[data-slide]");
+    const bars = root.querySelectorAll<HTMLElement>("[data-hero-bar]");
+    slides.forEach((node, slideIndex) => {
+      const active = slideIndex === next;
+      if (!animate || prefersReducedMotion()) {
+        gsap.set(node, { autoAlpha: active ? 1 : 0 });
+        return;
+      }
+      gsap.to(node, { autoAlpha: active ? 1 : 0, duration: FADE_S, ease: "power2.inOut", overwrite: true });
+    });
+    bars.forEach((bar, barIndex) => {
+      gsap.killTweensOf(bar);
+      if (barIndex < next) gsap.set(bar, { scaleX: 1 });
+      else if (barIndex > next) gsap.set(bar, { scaleX: 0 });
+      else if (!animate || prefersReducedMotion()) gsap.set(bar, { scaleX: 1 });
+      else gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: HOLD_MS / 1000, ease: "none" });
+    });
+    indexRef.current = next;
+    setIndex(next);
+  };
+
   useGSAP(
     () => {
       const root = rootRef.current;
       if (!root) return;
       const media = root.querySelector("[data-hero-media]");
-      const inner = root.querySelectorAll("[data-hero-parallax]");
-      const slides = root.querySelectorAll<HTMLElement>("[data-slide]");
-      const bars = root.querySelectorAll<HTMLElement>("[data-hero-bar]");
 
-      const applyProgress = (progress: number) => {
-        slides.forEach((node, slideIndex) => {
-          gsap.set(node, { autoAlpha: frameOpacity(progress, slideIndex) });
-        });
-        bars.forEach((bar, barIndex) => {
-          const fill = Math.min(1, Math.max(0, progress * FRAME_COUNT - barIndex));
-          gsap.set(bar, { scaleX: fill });
-        });
-        const next = dominantFrame(progress);
-        setIndex((current) => (current === next ? current : next));
-      };
+      showFrame(0, false);
 
       if (prefersReducedMotion()) {
         gsap.set(root.querySelectorAll("[data-hero-anim], [data-mask-inner]"), { autoAlpha: 1, y: 0, yPercent: 0 });
-        applyProgress(0);
         return;
       }
 
@@ -102,61 +103,17 @@ export function HeroSection({ onWorks }: Props) {
           0.9,
         )
         .fromTo(root.querySelector("[data-hero-meta]"), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4 }, 1.08);
-
-      gsap.fromTo(
-        inner,
-        { yPercent: -2, scale: 1 },
-        {
-          yPercent: 2,
-          scale: 1.02,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        },
-      );
-
-      applyProgress(0);
-      const mobile = window.matchMedia("(max-width: 980px)").matches;
-      const trigger = ScrollTrigger.create({
-        trigger: root,
-        start: mobile ? "top 76px" : "top 86px",
-        end: mobile ? "+=100%" : "+=135%",
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.55,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => applyProgress(self.progress),
-      });
-      triggerRef.current = trigger;
-
-      return () => {
-        trigger.kill();
-        triggerRef.current = null;
-      };
     },
     { scope: rootRef },
   );
 
-  const goTo = (next: number) => {
-    const trigger = triggerRef.current;
-    if (!trigger || prefersReducedMotion()) {
-      const root = rootRef.current;
-      const slides = root?.querySelectorAll<HTMLElement>("[data-slide]");
-      slides?.forEach((node, slideIndex) => {
-        gsap.set(node, { autoAlpha: slideIndex === next ? 1 : 0 });
-      });
-      setIndex(next);
-      return;
-    }
-    const progress = next / (FRAME_COUNT - 1);
-    const y = trigger.start + (trigger.end - trigger.start) * progress;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const timer = window.setInterval(() => {
+      showFrame((indexRef.current + 1) % FRAME_COUNT, true);
+    }, HOLD_MS);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <section ref={rootRef} id="top" className="hero-card float-card" aria-label="Presentazione HMZ">
@@ -193,10 +150,10 @@ export function HeroSection({ onWorks }: Props) {
             key={item.id}
             data-slide={slideIndex}
             className="hero-slide"
-            style={{ zIndex: FRAME_COUNT - slideIndex }}
+            style={{ zIndex: FRAME_COUNT - slideIndex, opacity: slideIndex === 0 ? 1 : 0 }}
             aria-hidden={slideIndex !== index}
           >
-            <div data-hero-parallax className="hero-slide-inner">
+            <div className="hero-slide-inner">
               <ProjectImage
                 src={item.src}
                 alt={item.alt}
@@ -222,7 +179,7 @@ export function HeroSection({ onWorks }: Props) {
                   aria-selected={active}
                   aria-label={`Vai alla fase ${item.id}`}
                   className="min-w-7 text-[0.72rem] font-semibold tracking-[0.08em] text-white"
-                  onClick={() => goTo(slideIndex)}
+                  onClick={() => showFrame(slideIndex, true)}
                 >
                   {item.id}
                   <span className="hero-progress">
