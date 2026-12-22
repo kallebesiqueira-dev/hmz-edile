@@ -869,11 +869,13 @@ a {
 .chi-siamo {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   border-radius: var(--radius-card);
   background: #141414;
   padding: 2.6rem 1.5rem 2.8rem;
   color: #fff;
+  text-align: center;
 }
 
 .chi-siamo-kicker {
@@ -888,6 +890,7 @@ a {
   width: 7.4rem;
   height: 7.4rem;
   margin-top: 1.15rem;
+  margin-inline: auto;
   perspective: 900px;
   cursor: grab;
   touch-action: none;
@@ -971,23 +974,22 @@ a {
 }
 
 .chi-siamo-story {
-  display: flex;
   width: 100%;
-  max-width: none;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin-top: 1.45rem;
+  max-width: 72rem;
+  margin: 1.45rem auto 0;
+  text-align: center;
 }
 
 .chi-siamo-line {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.4vw, 3.15rem);
+  font-size: clamp(1.28rem, 2.05vw, 1.92rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.08;
+  letter-spacing: -0.04em;
+  line-height: 1.22;
 }
 
 .chi-siamo-word {
+  display: inline-block;
   color: rgba(255, 255, 255, 0.2);
 }
 
@@ -1086,6 +1088,18 @@ a {
   border-left: 1px solid rgba(23, 23, 23, 0.14);
 }
 
+.footer-piva {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(23, 23, 23, 0.62);
+}
+
+.footer-piva-sep {
+  padding: 0 0.45rem;
+  color: rgba(23, 23, 23, 0.32);
+}
+
 .quote-drawer-root {
   position: fixed;
   inset: 0;
@@ -1119,7 +1133,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.25rem 0.4rem;
+  padding: 1.2rem 1.35rem 0.55rem;
 }
 
 .quote-drawer-brand {
@@ -1145,56 +1159,107 @@ a {
   border: 1px solid rgba(23, 23, 23, 0.1);
   border-radius: 999px;
   background: #fff;
+  transition:
+    border-color 0.22s var(--ease-silk),
+    background 0.22s var(--ease-silk),
+    transform 0.22s var(--ease-silk),
+    box-shadow 0.22s var(--ease-silk);
+}
+
+.quote-drawer-close:hover,
+.quote-drawer-close:focus-visible {
+  border-color: #171717;
+  background: #fff8dc;
+  box-shadow: 0 8px 18px rgba(23, 23, 23, 0.08);
+  transform: translateY(-1px);
 }
 
 .quote-drawer-body {
   flex: 1;
   overflow: auto;
-  padding: 1.1rem 1.25rem 1.4rem;
+  padding: 1.15rem 1.35rem 1.5rem;
 }
 
 .quote-drawer-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-size: clamp(2.05rem, 4vw, 2.75rem);
   font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
 }
 
 .quote-drawer-sub {
-  margin-top: 0.7rem;
-  max-width: 34ch;
+  margin-top: 0.75rem;
+  max-width: 36ch;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .quote-form {
   display: grid;
-  gap: 0.95rem;
-  margin-top: 1.4rem;
+  gap: 1.05rem;
+  margin-top: 1.5rem;
 }
 
 .quote-form-row {
   display: grid;
-  gap: 0.75rem;
-}
-
-.quote-form label,
-.quote-form legend {
-  display: grid;
-  gap: 0.4rem;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(23, 23, 23, 0.52);
+  gap: 0.85rem;
 }
 
 .quote-form fieldset {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.quote-field {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.quote-field-nested {
+  margin-top: 0.35rem;
+}
+
+.quote-field-label,
+.quote-form legend.quote-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(23, 23, 23, 0.46);
+  transition: color 0.22s var(--ease-silk);
+}
+
+.quote-field-label::before {
+  content: "";
+  width: 0.34rem;
+  height: 0.34rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #ffd000;
+  opacity: 0.2;
+  transform: scale(0.7);
+  transition:
+    opacity 0.22s var(--ease-silk),
+    transform 0.22s var(--ease-silk);
+}
+
+.quote-field:hover > .quote-field-label,
+.quote-field:focus-within > .quote-field-label {
+  color: #171717;
+}
+
+.quote-field:hover > .quote-field-label::before,
+.quote-field:focus-within > .quote-field-label::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .quote-form input,
@@ -1205,14 +1270,24 @@ a {
   background: #fff;
   padding: 0 0.95rem;
   color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: -0.015em;
   text-transform: none;
+  transition:
+    border-color 0.22s var(--ease-silk),
+    box-shadow 0.22s var(--ease-silk),
+    transform 0.22s var(--ease-silk),
+    background 0.22s var(--ease-silk);
 }
 
 .quote-form input {
-  height: 3rem;
+  height: 3.05rem;
+}
+
+.quote-form input::placeholder {
+  color: rgba(23, 23, 23, 0.34);
 }
 
 .quote-form textarea {
@@ -1222,11 +1297,25 @@ a {
   resize: vertical;
 }
 
+.quote-field:hover input,
+.quote-field:hover textarea {
+  border-color: rgba(23, 23, 23, 0.28);
+  background: #fffdf8;
+  box-shadow: 0 10px 22px rgba(23, 23, 23, 0.06);
+  transform: translateY(-1px);
+}
+
 .quote-form input:focus,
-.quote-form textarea:focus {
-  outline: 2px solid #171717;
-  outline-offset: 1px;
-  box-shadow: 0 0 0 3px rgba(255, 208, 0, 0.55);
+.quote-form textarea:focus,
+.quote-field:focus-within input,
+.quote-field:focus-within textarea {
+  outline: none;
+  border-color: #171717;
+  background: #fff;
+  box-shadow:
+    0 12px 24px rgba(23, 23, 23, 0.08),
+    0 0 0 3px rgba(255, 208, 0, 0.42);
+  transform: translateY(-1px);
 }
 
 .quote-chips {
@@ -1236,31 +1325,60 @@ a {
 }
 
 .quote-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
   border: 1px solid rgba(23, 23, 23, 0.1);
   border-radius: 999px;
   background: #fff;
-  padding: 0.48rem 0.8rem;
+  padding: 0.5rem 0.82rem;
   color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
+  transition:
+    background 0.22s var(--ease-silk),
+    border-color 0.22s var(--ease-silk),
+    color 0.22s var(--ease-silk),
+    transform 0.22s var(--ease-silk),
+    box-shadow 0.22s var(--ease-silk);
 }
 
-.quote-chip.is-active {
+.quote-chip:hover,
+.quote-chip:focus-visible {
+  border-color: #171717;
+  background: #fff6cc;
+  box-shadow: 0 8px 16px rgba(23, 23, 23, 0.06);
+  transform: translateY(-1px);
+}
+
+.quote-chip.is-active,
+.quote-chip.is-active:hover,
+.quote-chip.is-active:focus-visible {
   border-color: #171717;
   background: #171717;
   color: #fff;
+  box-shadow: 0 8px 18px rgba(23, 23, 23, 0.12);
+}
+
+.quote-chip.is-active::before {
+  content: "";
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 999px;
+  background: #ffd000;
 }
 
 .quote-drawer-action {
-  padding: 0.35rem 1.25rem 0.7rem;
+  padding: 0.4rem 1.35rem 0.75rem;
 }
 
 .quote-submit {
   display: inline-flex;
   width: 100%;
-  height: 3.15rem;
+  height: 3.2rem;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
@@ -1269,14 +1387,22 @@ a {
   border-radius: 999px;
   background: #171717;
   color: #fff;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
+  transition:
+    background 0.22s var(--ease-silk),
+    color 0.22s var(--ease-silk),
+    transform 0.22s var(--ease-silk),
+    box-shadow 0.22s var(--ease-silk);
 }
 
 .quote-submit:hover,
 .quote-submit:focus-visible {
   background: #ffd000;
   color: #171717;
+  box-shadow: 0 12px 24px rgba(23, 23, 23, 0.1);
+  transform: translateY(-1px);
 }
 
 .quote-drawer-confirm {
@@ -1308,9 +1434,19 @@ a {
   align-items: center;
   gap: 0.45rem;
   border-top: 1px solid rgba(23, 23, 23, 0.1);
-  padding: 0.95rem 1.25rem 1.15rem;
+  padding: 0.95rem 1.35rem 1.2rem;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 600;
+}
+
+.quote-drawer-foot a {
+  transition: color 0.22s var(--ease-silk);
+}
+
+.quote-drawer-foot a:hover,
+.quote-drawer-foot a:focus-visible {
+  color: #171717;
 }
 
 @keyframes quote-drawer-in {
@@ -1329,8 +1465,17 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quote-drawer {
+  .quote-drawer,
+  .quote-drawer-close,
+  .quote-field-label,
+  .quote-field-label::before,
+  .quote-form input,
+  .quote-form textarea,
+  .quote-chip,
+  .quote-submit {
     animation: none;
+    transition: none;
+    transform: none;
   }
 }
 

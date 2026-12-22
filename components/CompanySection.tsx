@@ -5,12 +5,7 @@ import { LogoMedallion } from "@/components/LogoMedallion";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
-const STORY = [
-  `${BUSINESS.legalName}.`,
-  `In Italia dal ${BUSINESS.sinceItaly}. Impresa da ${BUSINESS.yearsInBusiness} anni.`,
-  `${BUSINESS.area}.`,
-  "Il lavoro è seguito da vicino, dalla struttura e dal cartongesso fino alla finitura.",
-] as const;
+const STORY = `HMZ s.r.l.s, guidata da ${BUSINESS.owner}, lavora nell’edilizia in Italia dal ${BUSINESS.sinceItaly} ed è impresa da ${BUSINESS.yearsInBusiness} anni a ${BUSINESS.area}, seguendo ogni ristrutturazione dal cantiere alle finiture con cura artigianale.`;
 
 export function CompanySection() {
   const rootRef = useRef<HTMLElement>(null);
@@ -19,23 +14,20 @@ export function CompanySection() {
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const lines = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-line]"));
       const words = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-word]"));
 
       if (prefersReducedMotion()) {
-        gsap.set(lines, { autoAlpha: 1, y: 0 });
-        gsap.set(words, { color: "#FFD000" });
+        gsap.set(words, { autoAlpha: 1, y: 0, color: "#FFD000" });
         return;
       }
 
-      gsap.set(lines, { autoAlpha: 0, y: 42 });
-      gsap.set(words, { color: "rgba(255,255,255,0.20)" });
+      gsap.set(words, { autoAlpha: 0, y: 28, color: "rgba(255,255,255,0.20)" });
 
-      gsap.to(lines, {
+      gsap.to(words, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.85,
-        stagger: 0.16,
+        duration: 0.7,
+        stagger: 0.035,
         ease: "power3.out",
         scrollTrigger: { trigger: root, start: "top 76%", once: true },
       });
@@ -59,17 +51,14 @@ export function CompanySection() {
     <section ref={rootRef} id="chi-siamo" className="chi-siamo scroll-mt-28">
       <p className="chi-siamo-kicker">Chi siamo</p>
       <LogoMedallion />
-      <div className="chi-siamo-story">
-        {STORY.map((line) => (
-          <p key={line} data-chi-line className="chi-siamo-line">
-            {line.split(" ").map((word, index) => (
-              <span key={`${line}-${index}`} data-chi-word className="chi-siamo-word">
-                {word}{" "}
-              </span>
-            ))}
-          </p>
+      <p className="chi-siamo-story chi-siamo-line">
+        {STORY.split(" ").map((word, index, words) => (
+          <span key={`${word}-${index}`} data-chi-word className="chi-siamo-word">
+            {word}
+            {index < words.length - 1 ? "\u00A0" : ""}
+          </span>
         ))}
-      </div>
+      </p>
     </section>
   );
 }

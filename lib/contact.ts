@@ -3,6 +3,7 @@ export const BUSINESS = {
   brandLine: "EDILIZIA & FINITURE",
   legalName: "HMZ s.r.l.s — Abdelaziz Mohamed",
   company: "HMZ s.r.l.s",
+  vat: "13028160961",
   owner: "Abdelaziz Mohamed",
   phoneDisplay: "+39 366 166 3347",
   phoneTel: "+393661663347",

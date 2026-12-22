@@ -12,6 +12,19 @@ type Props = {
 };
 
 const INTERVENTIONS = ["Ristrutturazioni", "Bagni", "Cartongesso", "Finiture"] as const;
+const ZONES = [
+  "Milano città",
+  "Provincia di Milano",
+  "Monza e Brianza",
+  "Bergamo",
+  "Como",
+  "Varese",
+  "Pavia",
+  "Altra zona",
+] as const;
+
+type Intervention = (typeof INTERVENTIONS)[number];
+type Zone = (typeof ZONES)[number];
 
 export function ContactModal({ open, onClose }: Props) {
   const [mounted, setMounted] = useState(false);
@@ -19,7 +32,9 @@ export function ContactModal({ open, onClose }: Props) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
-  const [service, setService] = useState<(typeof INTERVENTIONS)[number]>("Ristrutturazioni");
+  const [place, setPlace] = useState("");
+  const [service, setService] = useState<Intervention>("Ristrutturazioni");
+  const [zone, setZone] = useState<Zone>("Provincia di Milano");
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -44,10 +59,13 @@ export function ContactModal({ open, onClose }: Props) {
     if (!open) setSent(false);
   }, [open]);
 
+  const placeLabel = place.trim();
+  const zoneLine = placeLabel ? `Zona: ${zone}, ${placeLabel}.` : `Zona: ${zone}.`;
+
   const message = [
     `Buongiorno, sono ${name || "un cliente"}.`,
     `Vorrei un sopralluogo e un preventivo per: ${service}.`,
-    `Zona: ${BUSINESS.area}.`,
+    zoneLine,
     phone ? `Telefono: ${phone}.` : "",
     email ? `Email: ${email}.` : "",
     notes ? `Lavoro: ${notes}` : "",
@@ -94,7 +112,9 @@ export function ContactModal({ open, onClose }: Props) {
           <h2 id="quote-drawer-title" className="quote-drawer-title">
             Richiedi un preventivo.
           </h2>
-          <p className="quote-drawer-sub">Rispondiamo rapidamente per sopralluoghi a Milano e provincia.</p>
+          <p className="quote-drawer-sub">
+            Indica intervento e zona: ti rispondiamo per organizzare il sopralluogo.
+          </p>
 
           {sent ? (
             <div className="quote-drawer-confirm">
@@ -104,12 +124,12 @@ export function ContactModal({ open, onClose }: Props) {
           ) : (
             <form id="quote-form" className="quote-form" onSubmit={onSubmit}>
               <div className="quote-form-row">
-                <label>
-                  Nome e cognome
+                <label className="quote-field">
+                  <span className="quote-field-label">Nome e cognome</span>
                   <input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
                 </label>
-                <label>
-                  Telefono
+                <label className="quote-field">
+                  <span className="quote-field-label">Telefono</span>
                   <input
                     required
                     value={phone}
@@ -119,8 +139,8 @@ export function ContactModal({ open, onClose }: Props) {
                   />
                 </label>
               </div>
-              <label>
-                Email
+              <label className="quote-field">
+                <span className="quote-field-label">Email</span>
                 <input
                   type="email"
                   value={email}
@@ -128,8 +148,8 @@ export function ContactModal({ open, onClose }: Props) {
                   autoComplete="email"
                 />
               </label>
-              <fieldset>
-                <legend>Tipo di intervento</legend>
+              <fieldset className="quote-field">
+                <legend className="quote-field-label">Tipo di intervento</legend>
                 <div className="quote-chips">
                   {INTERVENTIONS.map((item) => (
                     <button
@@ -144,16 +164,34 @@ export function ContactModal({ open, onClose }: Props) {
                   ))}
                 </div>
               </fieldset>
-              <fieldset>
-                <legend>Zona</legend>
+              <fieldset className="quote-field">
+                <legend className="quote-field-label">Zona</legend>
                 <div className="quote-chips">
-                  <button type="button" className="quote-chip is-active" aria-pressed="true">
-                    {BUSINESS.area}
-                  </button>
+                  {ZONES.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className={`quote-chip ${zone === item ? "is-active" : ""}`}
+                      aria-pressed={zone === item}
+                      onClick={() => setZone(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
                 </div>
+                <label className="quote-field quote-field-nested">
+                  <span className="quote-field-label">Comune o quartiere</span>
+                  <input
+                    required={zone === "Altra zona"}
+                    value={place}
+                    onChange={(event) => setPlace(event.target.value)}
+                    autoComplete="address-level2"
+                    placeholder="Es. Città Studi, Sesto San Giovanni…"
+                  />
+                </label>
               </fieldset>
-              <label>
-                Raccontaci il lavoro
+              <label className="quote-field">
+                <span className="quote-field-label">Raccontaci il lavoro</span>
                 <textarea rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} />
               </label>
             </form>
