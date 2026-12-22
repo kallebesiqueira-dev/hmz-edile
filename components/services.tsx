@@ -7,7 +7,7 @@ export function Services() {
   const { copy } = useLanguage();
 
   return (
-    <section className="section section-white" id="servizi">
+    <section className="section section-white float-card" id="servizi">
       <div className="shell services-intro">
         <div className="services-photo chamfer" data-reveal>
           <Image

@@ -22,7 +22,7 @@ html,
 body {
   max-width: 100%;
   overflow-x: clip;
-  background: var(--white);
+  background: var(--canvas);
   color: var(--ink);
 }
 
@@ -326,6 +326,31 @@ footer {
   display: none;
 }
 
+.page-stack {
+  width: var(--shell);
+  margin: 18px auto 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+
+.float-card {
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-card);
+}
+
+.section-black.float-card {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.float-card .shell,
+.float-card .hero-inner,
+.float-card .cta-inner {
+  width: auto;
+  margin-inline: 32px;
+}
+
 .hero {
   position: relative;
   background: var(--yellow);
@@ -441,7 +466,7 @@ footer {
 .word-strip {
   overflow: hidden;
   background: var(--white);
-  padding: 28px 0 8px;
+  padding: 28px 0 16px;
 }
 
 .word-strip-inner {
@@ -503,8 +528,6 @@ footer {
   overflow: hidden;
   background: #f4f4f4;
   padding: 22px 0;
-  border-top: 1px solid rgba(10, 10, 10, 0.08);
-  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
 }
 
 .marquee-track {
@@ -1117,6 +1140,17 @@ footer {
   .services-photo,
   .company-photo {
     min-height: 320px;
+  }
+
+  .page-stack {
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+
+  .float-card .shell,
+  .float-card .hero-inner,
+  .float-card .cta-inner {
+    margin-inline: 18px;
   }
 
   .hero {

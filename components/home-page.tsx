@@ -30,7 +30,7 @@ function HomePageContent() {
   return (
     <>
       <SiteNav onContact={() => setContactOpen(true)} />
-      <main>
+      <main className="page-stack">
         <Hero />
         <WordStrip />
         <Services />

@@ -8,7 +8,7 @@ export function Company() {
   const { copy } = useLanguage();
 
   return (
-    <section className="section section-white company-section" id="azienda">
+    <section className="section section-white company-section float-card" id="azienda">
       <div className="shell company-grid">
         <div className="company-copy">
           <h2 className="section-title" data-reveal>

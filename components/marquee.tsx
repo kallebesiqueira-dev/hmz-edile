@@ -7,7 +7,7 @@ export function Marquee() {
   const sequence = [...copy.marquee, ...copy.marquee];
 
   return (
-    <section className="marquee" aria-hidden="true">
+    <section className="marquee float-card" aria-hidden="true">
       <div className="marquee-track" data-marquee>
         {sequence.map((item, index) => (
           <span key={`${item}-${index}`}>{item}</span>

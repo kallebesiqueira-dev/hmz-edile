@@ -9,6 +9,10 @@
   --hairline-strong: rgba(10, 10, 10, 0.55);
   --hairline-light: rgba(255, 255, 255, 0.28);
   --shell: min(1280px, calc(100% - 40px));
+  --canvas: #f3f0ea;
+  --radius-card: 32px;
+  --card-gap: 20px;
+  --shadow-card: 0 18px 48px rgba(23, 23, 23, 0.08), 0 2px 8px rgba(23, 23, 23, 0.04);
   --nav-offset: 6.5rem;
   --font-display: var(--font-satoshi), "Satoshi", sans-serif;
   --font-sans: var(--font-inter), "Inter", sans-serif;
@@ -17,6 +21,8 @@
 @media (max-width: 720px) {
   :root {
     --shell: min(1280px, calc(100% - 28px));
+    --radius-card: 22px;
+    --card-gap: 14px;
     --nav-offset: 5.5rem;
   }
 }

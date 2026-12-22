@@ -35,7 +35,7 @@ export function Hero() {
   }, [modalOpen]);
 
   return (
-    <section className="hero" id="top">
+    <section className="hero float-card" id="top">
       <div className="hero-inner">
         <div className="hero-copy">
           <h1 className="hero-title">

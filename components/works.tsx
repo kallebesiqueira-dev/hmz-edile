@@ -28,7 +28,7 @@ export function Works() {
   }, [activeId]);
 
   return (
-    <section className="section section-black" id="lavori">
+    <section className="section section-black float-card" id="lavori">
       <div className="shell">
         <div className="works-head">
           <h2 className="works-title" data-reveal>

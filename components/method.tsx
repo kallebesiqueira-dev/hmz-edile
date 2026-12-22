@@ -6,7 +6,7 @@ export function Method() {
   const { copy } = useLanguage();
 
   return (
-    <section className="section section-white" id="metodo">
+    <section className="section section-white float-card" id="metodo">
       <div className="shell method-grid">
         <h2 className="section-title" data-reveal>
           {copy.methodTitle}
