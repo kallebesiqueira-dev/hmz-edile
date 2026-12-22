@@ -52,10 +52,10 @@ export function ContactSection({ onQuote }: Props) {
     <section
       ref={ref}
       id="preventivo"
-      className="rounded-[32px] bg-[var(--yellow)] px-6 py-8 shadow-[var(--shadow-card)] md:px-10 md:py-9"
+      className="rounded-[36px] bg-[var(--yellow)] px-6 py-10 shadow-[var(--shadow-card)] md:px-12 md:py-12"
     >
       <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_auto_1fr_auto]">
-        <h2 data-cta-title className="display text-[clamp(2.2rem,4.4vw,3.5rem)]">
+        <h2 data-cta-title className="display text-[clamp(2.4rem,4.6vw,3.8rem)]">
           Hai un lavoro
           <br />
           da fare<span className="text-white">?</span>

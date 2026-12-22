@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandLockup } from "@/components/BrandLockup";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
@@ -20,22 +20,56 @@ type Props = {
 export function Header({ onQuote, onCompany }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const [armed, setArmed] = useState(false);
+  const leaveTimer = useRef<number | null>(null);
+  const idleTimer = useRef<number | null>(null);
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
     gsap.from("[data-header]", {
       y: -18,
       autoAlpha: 0,
-      duration: 0.7,
+      duration: 0.75,
       ease: "power3.out",
     });
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const media = window.matchMedia("(min-width: 981px)");
+    const sync = () => setDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 18;
+      setScrolled(next);
+      if (next) setArmed(true);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const armIdle = () => {
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(() => {
+        if (window.scrollY > 18) setArmed(true);
+      }, 2400);
+    };
+    armIdle();
+    window.addEventListener("mousemove", armIdle, { passive: true });
+    window.addEventListener("keydown", armIdle);
+    return () => {
+      window.removeEventListener("mousemove", armIdle);
+      window.removeEventListener("keydown", armIdle);
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,16 +79,39 @@ export function Header({ onQuote, onCompany }: Props) {
     };
   }, [open]);
 
+  const collapsed = desktop && !hovered && !open && (scrolled || armed);
+
+  const onEnter = () => {
+    if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
+    setHovered(true);
+  };
+
+  const onLeave = () => {
+    if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => {
+      setHovered(false);
+      setArmed(true);
+    }, 120);
+  };
+
   return (
     <header
       data-header
       className={`sticky top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-300 ${
-        scrolled ? "bg-[rgba(243,240,234,0.88)] shadow-[0_8px_24px_rgba(23,23,23,0.04)] backdrop-blur-md" : "bg-transparent"
+        scrolled && !collapsed ? "bg-[rgba(243,240,234,0.78)] backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <div className="site-shell flex h-[76px] items-center justify-between gap-4">
+      <div
+        className={`nav-pill flex h-[78px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""}`}
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+        onFocusCapture={onEnter}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onLeave();
+        }}
+      >
         <BrandLockup />
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principale">
+        <nav className="nav-links hidden items-center gap-8 md:flex" aria-label="Principale">
           {LINKS.map((link) =>
             link.href === "#azienda" ? (
               <button

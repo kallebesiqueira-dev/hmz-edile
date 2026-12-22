@@ -20,7 +20,7 @@ export function ProjectsLightbox({ open, onClose }: Props) {
 
   return (
     <ModalShell open={open} title="Cantieri e progetti" onClose={onClose} wide>
-      <div className="relative h-[min(58vh,520px)] overflow-hidden rounded-[22px] bg-[#ece7de]">
+      <div className="relative h-[min(68vh,640px)] overflow-hidden rounded-[22px] bg-[#ece7de]">
         <ProjectImage src={project.src} alt={project.alt} sizes="90vw" />
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">

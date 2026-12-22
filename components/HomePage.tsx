@@ -22,7 +22,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--panna)] text-ink">
       <Header onQuote={() => setQuoteOpen(true)} onCompany={() => setCompanyOpen(true)} />
-      <main className="site-shell flex flex-col gap-5 pb-4 pt-2">
+      <main className="site-shell flex flex-col gap-7 pb-6 pt-3 md:gap-8">
         <HeroSection onWorks={() => undefined} onWatch={() => setVideoOpen(true)} />
         <ServicesSection />
         <ProjectsSection onOpenGallery={() => setGalleryOpen(true)} />
