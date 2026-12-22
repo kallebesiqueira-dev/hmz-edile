@@ -39,7 +39,7 @@ export function ProjectsSection({ onOpenPhoto }: Props) {
         </div>
       </div>
 
-      <div className="cantieri-stage mt-6">
+      <div className="cantieri-stage">
         {cardHeight !== null ? (
           <FlexCarousel
             items={[...CAROUSEL_ITEMS]}

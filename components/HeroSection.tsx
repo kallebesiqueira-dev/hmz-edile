@@ -6,7 +6,7 @@ import { MaskLine } from "@/components/MaskLine";
 import { ProjectImage } from "@/components/ProjectImage";
 import { HERO_SLIDES } from "@/data/projects";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-import { HERO_CLIP_FALLBACK, heroTrapezoidPath, roundedRectPath } from "@/lib/heroClip";
+import { HERO_CLIP_FALLBACK, heroTrapezoidPath } from "@/lib/heroClip";
 
 type Props = {
   onWorks: () => void;
@@ -34,7 +34,7 @@ export function HeroSection({ onWorks }: Props) {
       const height = media.offsetHeight;
       if (width < 2 || height < 2) return;
       const mobile = window.matchMedia("(max-width: 980px)").matches;
-      setClipPath(mobile ? roundedRectPath(width, height, 22) : heroTrapezoidPath(width, height, 32));
+      setClipPath(heroTrapezoidPath(width, height, mobile ? 22 : 32));
     };
 
     updateClip();
@@ -164,7 +164,7 @@ export function HeroSection({ onWorks }: Props) {
                 src={item.src}
                 alt={item.alt}
                 priority={slideIndex === 0}
-                sizes="(max-width: 980px) 100vw, 64vw"
+                sizes="(max-width: 980px) 78vw, 64vw"
                 objectPosition={item.objectPosition}
               />
             </div>

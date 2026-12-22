@@ -91,7 +91,7 @@ export function Header({ onQuote }: Props) {
 
   useEffect(() => {
     const syncTuck = () => {
-      if (!desktop || open) {
+      if (open) {
         setTucked(false);
         return;
       }
@@ -99,7 +99,8 @@ export function Header({ onQuote }: Props) {
       const footer = document.querySelector("[data-footer]");
       const ctaTop = cta?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
       const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
-      const hide = ctaTop < window.innerHeight - 24 || footerTop < window.innerHeight - 8;
+      const lead = desktop ? 24 : 72;
+      const hide = ctaTop < window.innerHeight - lead || footerTop < window.innerHeight - 8;
       setTucked(hide);
     };
     syncTuck();
@@ -146,7 +147,7 @@ export function Header({ onQuote }: Props) {
   return (
     <header
       data-header
-      className="sticky top-0 z-50 bg-transparent"
+      className={`sticky top-0 z-50 bg-transparent ${scrolled ? "is-scrolled" : ""}`}
     >
       <div
         className={`nav-pill flex h-[72px] items-center justify-between gap-4 ${collapsed ? "is-collapsed" : ""} ${
@@ -188,7 +189,7 @@ export function Header({ onQuote }: Props) {
           </div>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden"
+            className="nav-menu-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Apri navigazione"

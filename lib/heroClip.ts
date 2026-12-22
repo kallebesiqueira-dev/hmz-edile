@@ -46,16 +46,4 @@ export function heroTrapezoidPath(width: number, height: number, radius = 32) {
   );
 }
 
-export function roundedRectPath(width: number, height: number, radius = 22) {
-  return roundedPolygonPath(
-    [
-      { x: 0, y: 0 },
-      { x: width, y: 0 },
-      { x: width, y: height },
-      { x: 0, y: height },
-    ],
-    radius,
-  );
-}
-
 export const HERO_CLIP_FALLBACK = heroTrapezoidPath(840, 612, 32);
