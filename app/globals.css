@@ -330,7 +330,10 @@ a {
     z-index: 20;
   }
 
-  .hero-copy .kicker,
+  .hero-copy .kicker {
+    transform: translateX(calc(10.4rem + 40px));
+  }
+
   .hero-title {
     transform: translateX(10.4rem);
   }
