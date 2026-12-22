@@ -122,10 +122,16 @@ export function HeroSection({ onWorks }: Props) {
           <MaskLine>Ristrutturazioni / Interni / Finiture</MaskLine>
         </p>
         <h1 className="hero-title display text-[clamp(2.5rem,4.8vw,4.35rem)]">
-          <MaskLine>Case. Bagni.</MaskLine>
-          <MaskLine>Interni.</MaskLine>
           <MaskLine>
-            Fatti bene<span className="yellow-dot">.</span>
+            <span className="hero-cutout">Case. Bagni.</span>
+          </MaskLine>
+          <MaskLine>
+            <span className="hero-cutout">Interni.</span>
+          </MaskLine>
+          <MaskLine>
+            <span className="hero-cutout">
+              Fatti bene<span className="yellow-dot">.</span>
+            </span>
           </MaskLine>
         </h1>
         <div className="hero-cta">
