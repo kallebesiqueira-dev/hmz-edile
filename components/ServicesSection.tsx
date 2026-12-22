@@ -21,7 +21,7 @@ export function ServicesSection() {
     () => {
       const node = previewRef.current;
       if (!node || prefersReducedMotion()) return;
-      gsap.fromTo(node, { scale: 1.06, autoAlpha: 0.55 }, { scale: 1, autoAlpha: 1, duration: 0.55, ease: "power3.out" });
+      gsap.fromTo(node, { scale: 1.02, autoAlpha: 0.7 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "power3.out" });
     },
     { dependencies: [preview.src] },
   );
@@ -43,9 +43,10 @@ export function ServicesSection() {
       );
       gsap.fromTo(
         inner,
-        { yPercent: -5 },
+        { yPercent: -2, scale: 1 },
         {
-          yPercent: 5,
+          yPercent: 2,
+          scale: 1.02,
           ease: "none",
           scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
         },
@@ -91,10 +92,15 @@ export function ServicesSection() {
         </div>
         <div
           ref={frameRef}
-          className="photo-frame relative mx-auto aspect-[4/5] w-full max-w-[340px] lg:max-w-none lg:min-h-[420px]"
+          className="photo-frame relative mx-auto aspect-square w-full max-w-[280px] lg:max-w-none"
         >
           <div ref={previewRef} data-service-parallax className="photo-frame-inner">
-            <ProjectImage src={preview.src} alt={preview.alt} sizes="(max-width: 980px) 340px, 380px" />
+            <ProjectImage
+              src={preview.src}
+              alt={preview.alt}
+              sizes="(max-width: 980px) 280px, 320px"
+              objectPosition="center"
+            />
           </div>
         </div>
       </div>

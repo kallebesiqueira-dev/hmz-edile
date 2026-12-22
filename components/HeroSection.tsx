@@ -77,9 +77,10 @@ export function HeroSection({ onWorks, onWatch }: Props) {
 
       gsap.fromTo(
         inner,
-        { yPercent: -4 },
+        { yPercent: -2, scale: 1 },
         {
-          yPercent: 4,
+          yPercent: 2,
+          scale: 1.02,
           ease: "none",
           scrollTrigger: {
             trigger: root,
@@ -100,7 +101,7 @@ export function HeroSection({ onWorks, onWatch }: Props) {
     const incoming = root?.querySelector(`[data-slide="${next}"]`);
     setIndex(next);
     if (!root || prefersReducedMotion() || !current || !incoming) return;
-    gsap.fromTo(incoming, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "power2.out" });
+    gsap.fromTo(incoming, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power2.out" });
     gsap.to(current, { autoAlpha: 0, duration: 0.4, ease: "power2.out" });
   };
 
@@ -159,7 +160,13 @@ export function HeroSection({ onWorks, onWatch }: Props) {
             aria-hidden={slideIndex !== index}
           >
             <div data-hero-parallax className="hero-slide-inner">
-              <ProjectImage src={item.src} alt={item.alt} priority={slideIndex === 0} sizes="(max-width: 980px) 100vw, 64vw" />
+              <ProjectImage
+                src={item.src}
+                alt={item.alt}
+                priority={slideIndex === 0}
+                sizes="(max-width: 980px) 100vw, 64vw"
+                objectPosition={item.objectPosition}
+              />
             </div>
           </div>
         ))}

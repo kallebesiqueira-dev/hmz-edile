@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { BrandLockup } from "@/components/BrandLockup";
+import { MobileMenu } from "@/components/MobileMenu";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 const LINKS = [
@@ -33,6 +34,7 @@ export function Header({ onQuote, onCompany }: Props) {
       autoAlpha: 0,
       duration: 0.75,
       ease: "power3.out",
+      clearProps: "transform",
     });
   });
 
@@ -71,13 +73,6 @@ export function Header({ onQuote, onCompany }: Props) {
       if (idleTimer.current) window.clearTimeout(idleTimer.current);
     };
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
 
   const collapsed = desktop && !hovered && !open && (scrolled || armed);
 
@@ -145,54 +140,19 @@ export function Header({ onQuote, onCompany }: Props) {
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--hairline)] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Chiudi navigazione" : "Apri navigazione"}
-            onClick={() => setOpen((value) => !value)}
+            aria-label="Apri navigazione"
+            onClick={() => setOpen(true)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <Menu className="h-5 w-5" />
           </button>
         </div>
       </div>
-      {open ? (
-        <div id="mobile-nav" className="border-t border-[var(--hairline)] bg-[var(--panna)] md:hidden">
-          <nav className="site-shell flex flex-col gap-1 py-4" aria-label="Mobile">
-            {LINKS.map((link) =>
-              link.href === "#azienda" ? (
-                <button
-                  key={link.href}
-                  type="button"
-                  className="rounded-2xl px-3 py-3 text-left text-lg font-semibold"
-                  onClick={() => {
-                    setOpen(false);
-                    onCompany();
-                  }}
-                >
-                  {link.label}
-                </button>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-2xl px-3 py-3 text-lg font-semibold"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
-            <button
-              type="button"
-              className="pill-btn mt-2 w-full"
-              onClick={() => {
-                setOpen(false);
-                onQuote();
-              }}
-            >
-              Richiedi un preventivo
-              <ArrowUpRight />
-            </button>
-          </nav>
-        </div>
-      ) : null}
+      <MobileMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        onQuote={onQuote}
+        onCompany={onCompany}
+      />
     </header>
   );
 }

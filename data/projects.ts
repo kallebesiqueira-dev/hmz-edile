@@ -13,6 +13,7 @@ export const HERO_SLIDES = [
     src: "/images/hmz/hmz-hero-cantiere-01.webp",
     alt: "Cantiere HMZ: controsoffitto aperto con isolamento e struttura metallica",
     caption: "Controsoffitto e isolamento",
+    objectPosition: "center 42%",
   },
   {
     id: "02",
@@ -20,6 +21,7 @@ export const HERO_SLIDES = [
     src: "/images/hmz/hmz-project-ceiling-02.webp",
     alt: "Posa di controsoffitto con struttura metallica e isolamento",
     caption: "Posa del controsoffitto",
+    objectPosition: "center 38%",
   },
   {
     id: "03",
@@ -27,6 +29,7 @@ export const HERO_SLIDES = [
     src: "/images/hmz/hmz-project-interior-03.webp",
     alt: "Interni in ristrutturazione, corridoio con pareti in cartongesso",
     caption: "Interni in ristrutturazione",
+    objectPosition: "center 48%",
   },
 ] as const;
 

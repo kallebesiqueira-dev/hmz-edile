@@ -6,9 +6,17 @@ type Props = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  objectPosition?: string;
 };
 
-export function ProjectImage({ src, alt, className, sizes = "100vw", priority = false }: Props) {
+export function ProjectImage({
+  src,
+  alt,
+  className,
+  sizes = "100vw",
+  priority = false,
+  objectPosition = "center",
+}: Props) {
   return (
     <Image
       src={src}
@@ -17,6 +25,7 @@ export function ProjectImage({ src, alt, className, sizes = "100vw", priority = 
       sizes={sizes}
       priority={priority}
       className={`object-cover ${className ?? ""}`}
+      style={{ objectPosition }}
     />
   );
 }

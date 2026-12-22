@@ -28,10 +28,20 @@ export function Footer({ onCompany }: Props) {
     return () => window.clearTimeout(safety);
   });
 
+  const backToTop = (
+    <a
+      href="#top"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--ivory)]"
+      aria-label="Torna su"
+    >
+      <ArrowUp className="h-4 w-4" />
+    </a>
+  );
+
   return (
-    <footer data-footer id="azienda" className="site-shell pb-12 pt-16">
-      <div className="border-t border-[var(--hairline)] pt-12">
-        <div className="grid gap-10 md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr_auto] md:items-stretch">
+    <footer data-footer id="azienda" className="site-shell scroll-mt-28 pb-8 pt-12 md:pb-12 md:pt-16">
+      <div className="border-t border-[var(--hairline)] pt-8 md:pt-12">
+        <div className="hidden md:grid md:grid-cols-[1.15fr_0.75fr_1.2fr_0.95fr_auto] md:items-stretch">
           <div className="footer-col md:pr-8">
             <BrandLockup compact />
             <p className="mt-4 max-w-[28ch] text-[0.9rem] leading-relaxed text-[var(--muted)]">{BUSINESS.legalName}</p>
@@ -76,17 +86,69 @@ export function Footer({ onCompany }: Props) {
               <a href="/cookie">Cookie</a>
             </p>
           </div>
-          <div className="footer-col flex items-start md:justify-end md:pl-8">
-            <a
-              href="#top"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--ivory)] shadow-[0_10px_24px_rgba(23,23,23,0.06)]"
-              aria-label="Torna su"
-            >
-              <ArrowUp className="h-4 w-4" />
-            </a>
+          <div className="footer-col flex items-start justify-end md:pl-8">{backToTop}</div>
+        </div>
+
+        <div className="md:hidden">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <BrandLockup compact />
+              <p className="mt-3 text-[0.88rem] leading-relaxed text-[var(--muted)]">{BUSINESS.legalName}</p>
+              <p className="mt-1 text-[0.78rem] text-ink/50">
+                In Italia dal {BUSINESS.sinceItaly} · Impresa da {BUSINESS.yearsInBusiness} anni
+              </p>
+            </div>
+            {backToTop}
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-6">
+            <div>
+              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Naviga</p>
+              <div className="flex flex-col gap-2 text-[0.92rem] text-ink/80">
+                <a href="#lavori" className="py-0.5">
+                  Lavori
+                </a>
+                <a href="#servizi" className="py-0.5">
+                  Servizi
+                </a>
+                <a href="#metodo" className="py-0.5">
+                  Metodo
+                </a>
+                <button type="button" onClick={onCompany} className="py-0.5 text-left">
+                  Azienda
+                </button>
+              </div>
+            </div>
+            <div>
+              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Contatti</p>
+              <div className="flex flex-col gap-2 text-[0.86rem] text-ink/80">
+                <a href={`tel:${BUSINESS.phoneTel}`} className="inline-flex items-start gap-2 py-0.5">
+                  <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {BUSINESS.phoneDisplay}
+                </a>
+                <a href={`mailto:${BUSINESS.email}`} className="inline-flex items-start gap-2 py-0.5 break-all">
+                  <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {BUSINESS.email}
+                </a>
+                <p className="inline-flex items-start gap-2 py-0.5">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {BUSINESS.area}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-center justify-between border-t border-[var(--hairline)] pt-4 text-[0.82rem] text-ink/70">
+            <span>{BUSINESS.company}</span>
+            <span>
+              <a href="/privacy">Privacy</a>
+              <span className="px-2 text-ink/35">/</span>
+              <a href="/cookie">Cookie</a>
+            </span>
           </div>
         </div>
-        <p className="mt-12 border-t border-[var(--hairline)] pt-6 text-center text-[0.8rem] tracking-[0.02em] text-ink/50">
+
+        <p className="mt-6 border-t border-[var(--hairline)] pt-5 text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:mt-12 md:pt-6 md:text-[0.8rem]">
           © {new Date().getFullYear()} {BUSINESS.legalName}
         </p>
       </div>

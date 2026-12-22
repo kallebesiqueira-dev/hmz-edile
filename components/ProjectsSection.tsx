@@ -39,9 +39,9 @@ export function ProjectsSection({ onOpenGallery }: Props) {
 
       gsap.fromTo(
         image,
-        { yPercent: -6, scale: 1.08 },
+        { yPercent: -2, scale: 1 },
         {
-          yPercent: 6,
+          yPercent: 2,
           scale: 1.02,
           ease: "none",
           scrollTrigger: {
@@ -59,9 +59,14 @@ export function ProjectsSection({ onOpenGallery }: Props) {
   return (
     <MotionCard id="lavori" className="overflow-hidden p-4 md:p-5">
       <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.75fr]">
-        <div ref={mediaRef} className="photo-frame relative h-[280px] md:h-[460px]">
+        <div ref={mediaRef} className="photo-frame relative aspect-[16/9] w-full">
           <div ref={imageRef} className="photo-frame-inner">
-            <ProjectImage src={FEATURED_PROJECT.src} alt={FEATURED_PROJECT.alt} sizes="(max-width: 980px) 100vw, 68vw" />
+            <ProjectImage
+              src={FEATURED_PROJECT.src}
+              alt={FEATURED_PROJECT.alt}
+              sizes="(max-width: 980px) 100vw, 68vw"
+              objectPosition="center 55%"
+            />
           </div>
         </div>
         <div className="px-3 pb-5 lg:px-8 lg:pb-3">
@@ -93,10 +98,10 @@ export function ProjectsSection({ onOpenGallery }: Props) {
             key={project.id}
             type="button"
             onClick={onOpenGallery}
-            className="photo-frame relative aspect-[4/3] overflow-hidden"
+            className="photo-frame relative aspect-[16/10] overflow-hidden"
             aria-label={`Apri ${project.title}`}
           >
-            <ProjectImage src={project.src} alt={project.alt} sizes="160px" />
+            <ProjectImage src={project.src} alt={project.alt} sizes="180px" objectPosition="center" />
           </button>
         ))}
       </div>
