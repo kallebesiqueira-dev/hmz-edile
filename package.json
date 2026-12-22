@@ -1,14 +1,12 @@
 {
-  "name": "hmz-srl",
+  "name": "hmz-edile",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint",
-    "generate:frames": "node scripts/generate-construction-frames.mjs",
-    "generate:images": "node scripts/generate-project-images.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -23,13 +21,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
     "playwright": "^1.66.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4",
-    "three": "^0.188.0",
     "typescript": "^5"
   }
 }

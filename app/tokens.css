@@ -1,51 +1,28 @@
 :root {
-  --navy-void: #030913;
-  --navy: #071426;
-  --navy-deep: #0a1a33;
-  --panel: #0b1e38;
-  --panel-raised: #10294c;
-  --indigo: #132b4f;
+  --yellow: #ffe600;
+  --yellow-deep: #ffd600;
+  --black: #000000;
+  --ink: #0a0a0a;
   --white: #ffffff;
-  --ink: #ffffff;
-  --body: #dce8f8;
-  --label: #8faad0;
-  --accent: #3b82f6;
-  --accent-soft: #60a5fa;
-  --sapphire: #1d5ea8;
-  --hairline: rgba(255, 255, 255, 0.14);
-  --hairline-strong: rgba(255, 255, 255, 0.28);
-  --glass: rgba(11, 30, 56, 0.78);
-  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-  --font-display: var(--font-jost), "Jost", sans-serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  --font-mono: var(--font-plex), "IBM Plex Mono", monospace;
-
-  --step-kicker: 0.6875rem;
-  --step-body: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
-  --step-title: clamp(2.4rem, 1.6rem + 2.6vw, 4.6rem);
-  --step-display: clamp(3.2rem, 2rem + 4vw, 6.4rem);
-
-  --grid-columns: 12;
-  --grid-gap: 1.25rem;
-  --shell: min(1180px, calc(100% - 40px));
-  --nav-offset: 7.5rem;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --duration-fast: 280ms;
-  --duration-med: 640ms;
-  --duration-slow: 1100ms;
-
-  --radius-card: 28px;
-  --radius-pill: 999px;
-  --background: var(--navy-void);
-  --foreground: var(--white);
+  --muted: #3a3a3a;
+  --hairline: rgba(10, 10, 10, 0.18);
+  --hairline-strong: rgba(10, 10, 10, 0.55);
+  --hairline-light: rgba(255, 255, 255, 0.28);
+  --shell: min(1280px, calc(100% - 40px));
+  --canvas: #f3f0ea;
+  --radius-card: 32px;
+  --card-gap: 20px;
+  --shadow-card: 0 18px 48px rgba(23, 23, 23, 0.08), 0 2px 8px rgba(23, 23, 23, 0.04);
+  --nav-offset: 6.5rem;
+  --font-display: var(--font-satoshi), "Satoshi", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
 }
 
 @media (max-width: 720px) {
   :root {
-    --shell: min(1180px, calc(100% - 28px));
-    --nav-offset: 6.5rem;
+    --shell: min(1280px, calc(100% - 28px));
+    --radius-card: 22px;
+    --card-gap: 14px;
+    --nav-offset: 5.5rem;
   }
 }
