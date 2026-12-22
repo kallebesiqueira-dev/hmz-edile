@@ -5,7 +5,11 @@ import { BrandLockup } from "@/components/BrandLockup";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
-export function Footer() {
+type Props = {
+  onCookiePreferences: () => void;
+};
+
+export function Footer({ onCookiePreferences }: Props) {
   useGSAP(() => {
     if (prefersReducedMotion()) {
       gsap.set("[data-footer]", { autoAlpha: 1, y: 0 });
@@ -77,7 +81,9 @@ export function Footer() {
             <p className="mt-2 text-[0.95rem] text-ink/80">
               <a href="/privacy">Privacy</a>
               <span className="px-2 text-ink/35">/</span>
-              <a href="/cookie">Cookie</a>
+              <button type="button" className="footer-cookie-link" onClick={onCookiePreferences}>
+                Cookie
+              </button>
             </p>
           </div>
         </div>
@@ -138,7 +144,9 @@ export function Footer() {
             <span>
               <a href="/privacy">Privacy</a>
               <span className="px-2 text-ink/35">/</span>
-              <a href="/cookie">Cookie</a>
+              <button type="button" className="footer-cookie-link" onClick={onCookiePreferences}>
+                Cookie
+              </button>
             </span>
           </div>
         </div>
