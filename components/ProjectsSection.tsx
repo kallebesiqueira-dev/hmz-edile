@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import FlexCarousel from "@/components/FlexCarousel";
 import { MaskLine } from "@/components/MaskLine";
 import { MotionCard } from "@/components/MotionCard";
 import { CAROUSEL_ITEMS } from "@/data/projects";
 
 type Props = {
-  onOpenGallery: () => void;
+  onOpenPhoto: (index: number) => void;
 };
 
-export function ProjectsSection({ onOpenGallery }: Props) {
+export function ProjectsSection({ onOpenPhoto }: Props) {
   const [cardHeight, setCardHeight] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,14 +37,6 @@ export function ProjectsSection({ onOpenGallery }: Props) {
             HMZ.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onOpenGallery}
-          className="inline-flex items-center gap-2 self-start border-b border-ink pb-1 text-[0.95rem] font-semibold md:self-auto"
-        >
-          Vedi i progetti
-          <ArrowUpRight className="h-4 w-4" />
-        </button>
       </div>
 
       <div className="cantieri-stage mt-6">
@@ -57,13 +48,14 @@ export function ProjectsSection({ onOpenGallery }: Props) {
             cardHeight={cardHeight}
             gap={22}
             squeeze={0.2}
-            focusOnClick
+            focusOnClick={false}
             captions
             radius={23}
             lensWidth={0.89}
             tilt={-25}
             reach={0.31}
             liquid={0.52}
+            onSelect={(index) => onOpenPhoto(index)}
           />
         ) : null}
       </div>

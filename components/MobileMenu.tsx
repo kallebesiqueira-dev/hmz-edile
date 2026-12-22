@@ -8,10 +8,10 @@ import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 const LINKS = [
-  { href: "#lavori", number: "01", label: "Lavori" },
+  { href: "#chi-siamo", number: "01", label: "Chi siamo" },
   { href: "#servizi", number: "02", label: "Servizi" },
-  { href: "#metodo", number: "03", label: "Metodo" },
-  { href: "#azienda", number: "04", label: "Azienda" },
+  { href: "#lavori", number: "03", label: "Lavori" },
+  { href: "#metodo", number: "04", label: "Metodo" },
 ] as const;
 
 type Props = {

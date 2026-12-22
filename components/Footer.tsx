@@ -48,10 +48,10 @@ export function Footer() {
           <div className="footer-col md:px-8">
             <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">Naviga</p>
             <div className="flex flex-col gap-2 text-[0.95rem] text-ink/80">
-              <a href="#lavori">Lavori</a>
+              <a href="#chi-siamo">Chi siamo</a>
               <a href="#servizi">Servizi</a>
+              <a href="#lavori">Lavori</a>
               <a href="#metodo">Metodo</a>
-              <a href="#azienda">Azienda</a>
             </div>
           </div>
           <div className="footer-col md:px-8">
@@ -98,17 +98,17 @@ export function Footer() {
             <div>
               <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Naviga</p>
               <div className="flex flex-col gap-2 text-[0.92rem] text-ink/80">
-                <a href="#lavori" className="py-0.5">
-                  Lavori
+                <a href="#chi-siamo" className="py-0.5">
+                  Chi siamo
                 </a>
                 <a href="#servizi" className="py-0.5">
                   Servizi
                 </a>
+                <a href="#lavori" className="py-0.5">
+                  Lavori
+                </a>
                 <a href="#metodo" className="py-0.5">
                   Metodo
-                </a>
-                <a href="#azienda" className="py-0.5">
-                  Azienda
                 </a>
               </div>
             </div>

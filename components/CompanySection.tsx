@@ -1,119 +1,83 @@
 "use client";
 
 import { useRef } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { MaskLine } from "@/components/MaskLine";
-import { MotionCard } from "@/components/MotionCard";
-import { ProjectImage } from "@/components/ProjectImage";
+import Image from "next/image";
 import { BUSINESS } from "@/lib/contact";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
-const FACTS = [
-  { label: "Impresa", value: BUSINESS.legalName },
-  { label: "In Italia", value: `Dal ${BUSINESS.sinceItaly}` },
-  { label: "Attività", value: `Impresa da ${BUSINESS.yearsInBusiness} anni` },
-  { label: "Area", value: BUSINESS.area },
+const STORY = [
+  `${BUSINESS.legalName}.`,
+  `In Italia dal ${BUSINESS.sinceItaly}. Impresa da ${BUSINESS.yearsInBusiness} anni.`,
+  `${BUSINESS.area}.`,
+  "Il lavoro è seguito da vicino, dalla struttura e dal cartongesso fino alla finitura.",
 ] as const;
 
 export function CompanySection() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const frame = root.querySelector("[data-company-frame]");
-      const image = root.querySelector("[data-company-parallax]");
-      if (!frame || !image) return;
+      const lines = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-line]"));
+      const words = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-chi-word]"));
 
       if (prefersReducedMotion()) {
-        gsap.set(frame, { clipPath: "inset(0% 0% 0% 0%)" });
-        gsap.set(image, { yPercent: 0, scale: 1 });
+        gsap.set(lines, { autoAlpha: 1, y: 0 });
+        gsap.set(words, { color: "#FFD000" });
         return;
       }
 
-      gsap.fromTo(
-        frame,
-        { clipPath: "inset(12% 8% 12% 8%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: frame, start: "top 84%", once: true },
+      gsap.set(lines, { autoAlpha: 0, y: 42 });
+      gsap.set(words, { color: "rgba(255,255,255,0.20)" });
+
+      gsap.to(lines, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.16,
+        ease: "power3.out",
+        scrollTrigger: { trigger: root, start: "top 76%", once: true },
+      });
+
+      const light = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top 62%",
+          end: "bottom 82%",
+          scrub: true,
         },
-      );
-      gsap.fromTo(
-        image,
-        { yPercent: -6 },
-        {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
-        },
-      );
+      });
+      words.forEach((word, index) => {
+        light.to(word, { color: "#FFD000", ease: "none", duration: 0.35 }, index * 0.12);
+      });
     },
     { scope: rootRef },
   );
 
   return (
-    <MotionCard id="azienda" hover={false} className="scroll-mt-28 overflow-hidden px-5 py-10 md:px-10 md:py-14">
-      <div ref={rootRef} className="company-editorial">
-        <header className="company-head">
-          <p className="kicker">Azienda</p>
-          <h2 className="display company-title">
-            <MaskLine>HMZ.</MaskLine>
-            <MaskLine>
-              Seguita da vicino<span className="yellow-dot">.</span>
-            </MaskLine>
-          </h2>
-        </header>
-
-        <div className="company-rule" aria-hidden="true" />
-
-        <div className="company-spread">
-          <div data-company-frame className="company-frame">
-            <div data-company-parallax className="company-media">
-              <ProjectImage
-                src="/images/hmz/hmz-detail-wall-01.webp"
-                alt="Dettaglio di parete chiara con luce laterale"
-                sizes="(max-width: 980px) 100vw, 46vw"
-              />
-            </div>
-          </div>
-
-          <div className="company-copy">
-            <p className="company-manifesto">
-              {BUSINESS.legalName} segue ristrutturazioni di interni, bagni e appartamenti, cartongesso, finiture e
-              riparazioni a {BUSINESS.area}. {BUSINESS.owner} è in Italia dal {BUSINESS.sinceItaly}. L&apos;impresa opera
-              da {BUSINESS.yearsInBusiness} anni.
-            </p>
-
-            <dl className="company-facts">
-              {FACTS.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="company-contacts">
-              <a href={`tel:${BUSINESS.phoneTel}`}>
-                <Phone className="h-3.5 w-3.5" />
-                {BUSINESS.phoneDisplay}
-              </a>
-              <a href={`mailto:${BUSINESS.email}`}>
-                <Mail className="h-3.5 w-3.5" />
-                {BUSINESS.email}
-              </a>
-              <p>
-                <MapPin className="h-3.5 w-3.5" />
-                {BUSINESS.area}
-              </p>
-            </div>
-          </div>
-        </div>
+    <section ref={rootRef} id="chi-siamo" className="chi-siamo scroll-mt-28">
+      <p className="chi-siamo-kicker">Chi siamo</p>
+      <Image
+        src="/images/hmz/hmz-logo-yellow-badge.jpg"
+        alt="HMZ"
+        width={1254}
+        height={1254}
+        className="chi-siamo-logo"
+        sizes="160px"
+        quality={100}
+      />
+      <div className="chi-siamo-story">
+        {STORY.map((line) => (
+          <p key={line} data-chi-line className="chi-siamo-line">
+            {line.split(" ").map((word, index) => (
+              <span key={`${line}-${index}`} data-chi-word className="chi-siamo-word">
+                {word}{" "}
+              </span>
+            ))}
+          </p>
+        ))}
       </div>
-    </MotionCard>
+    </section>
   );
 }

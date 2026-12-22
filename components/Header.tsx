@@ -7,10 +7,10 @@ import { MobileMenu } from "@/components/MobileMenu";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 const LINKS = [
-  { href: "#lavori", label: "Lavori" },
+  { href: "#chi-siamo", label: "Chi siamo" },
   { href: "#servizi", label: "Servizi" },
+  { href: "#lavori", label: "Lavori" },
   { href: "#metodo", label: "Metodo" },
-  { href: "#azienda", label: "Azienda" },
 ] as const;
 
 function NavLabel({ label }: { label: string }) {
@@ -70,14 +70,14 @@ export function Header({ onQuote }: Props) {
   }, []);
 
   useEffect(() => {
-    const ids = ["lavori", "servizi", "metodo", "azienda"] as const;
+    const ids = ["chi-siamo", "servizi", "lavori", "metodo"] as const;
     const syncActive = () => {
       if (window.scrollY < 220) {
         setActiveHref("");
         return;
       }
       const marker = window.scrollY + 140;
-      let current: (typeof ids)[number] = "lavori";
+      let current: (typeof ids)[number] = "chi-siamo";
       for (const id of ids) {
         const node = document.getElementById(id);
         if (node && node.offsetTop <= marker) current = id;

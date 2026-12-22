@@ -340,10 +340,9 @@ a {
 
 #servizi,
 #lavori,
-#progetti,
+#chi-siamo,
 #metodo,
 #preventivo,
-#azienda,
 #top {
   scroll-margin-top: 104px;
 }
@@ -864,6 +863,151 @@ a {
 
   .project-pair-frame {
     height: 240px;
+  }
+}
+
+.chi-siamo {
+  display: flex;
+  min-height: 78vh;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: var(--radius-card);
+  background: #141414;
+  padding: 4.2rem 1.5rem 4.6rem;
+  color: #fff;
+}
+
+.chi-siamo-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.chi-siamo-logo {
+  width: 7.2rem;
+  height: 7.2rem;
+  margin-top: 1.4rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.chi-siamo-story {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 2.2rem;
+}
+
+.chi-siamo-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 3.15rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.chi-siamo-word {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 10, 0.96);
+  padding: 4.5rem 4.2rem;
+}
+
+.photo-lightbox-frame {
+  position: relative;
+  width: min(1120px, 100%);
+  height: min(78vh, 760px);
+}
+
+.photo-lightbox-frame img {
+  object-fit: contain;
+}
+
+.photo-lightbox-close,
+.photo-lightbox-nav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.55);
+  color: #fff;
+}
+
+.photo-lightbox-close {
+  top: 1.1rem;
+  right: 1.1rem;
+}
+
+.photo-lightbox-prev {
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.photo-lightbox-next {
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 981px) {
+  .chi-siamo {
+    min-height: 92vh;
+    padding: 5.5rem 4.5rem 6rem;
+  }
+
+  .chi-siamo-logo {
+    width: 8.4rem;
+    height: 8.4rem;
+  }
+
+  .chi-siamo-story {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .chi-siamo {
+    min-height: 0;
+    padding: 2.6rem 1.25rem 2.8rem;
+  }
+
+  .chi-siamo-story {
+    max-width: none;
+  }
+
+  .photo-lightbox {
+    padding: 4.2rem 0.8rem 1.2rem;
+  }
+
+  .photo-lightbox-prev,
+  .photo-lightbox-next {
+    top: auto;
+    bottom: 1.15rem;
+    transform: none;
+  }
+
+  .photo-lightbox-prev {
+    left: 1rem;
+  }
+
+  .photo-lightbox-next {
+    right: 1rem;
   }
 }
 
