@@ -121,24 +121,26 @@ export function HeroSection({ onWorks }: Props) {
         <p className="kicker mb-5">
           <MaskLine>Ristrutturazioni / Interni / Finiture</MaskLine>
         </p>
-        <h1 className="hero-title display text-[clamp(2.5rem,4.8vw,4.35rem)]">
-          <MaskLine>
-            <span className="hero-cutout">Case. Bagni.</span>
-          </MaskLine>
-          <MaskLine>
-            <span className="hero-cutout">Interni.</span>
-          </MaskLine>
-          <MaskLine>
-            <span className="hero-cutout">
-              Fatti bene<span className="yellow-dot">.</span>
-            </span>
-          </MaskLine>
-        </h1>
-        <div className="hero-cta">
-          <a data-hero-anim data-hero-cta href="#lavori" className="pill-btn" onClick={onWorks}>
-            Scopri i nostri lavori
-            <ArrowUpRight />
-          </a>
+        <div className="hero-headline">
+          <h1 className="hero-title display text-[clamp(2.5rem,4.8vw,4.35rem)]">
+            <MaskLine>
+              <span className="hero-cutout">Case. Bagni.</span>
+            </MaskLine>
+            <MaskLine>
+              <span className="hero-cutout">Interni.</span>
+            </MaskLine>
+            <MaskLine>
+              <span className="hero-cutout">
+                Fatti bene<span className="yellow-dot">.</span>
+              </span>
+            </MaskLine>
+          </h1>
+          <div className="hero-cta">
+            <a data-hero-anim data-hero-cta href="#lavori" className="pill-btn" onClick={onWorks}>
+              Scopri i nostri lavori
+              <ArrowUpRight />
+            </a>
+          </div>
         </div>
       </div>
 

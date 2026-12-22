@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { BrandLockup } from "@/components/BrandLockup";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -33,11 +33,9 @@ export function Header({ onQuote }: Props) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [desktop, setDesktop] = useState(false);
-  const [armed, setArmed] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const [tucked, setTucked] = useState(false);
   const leaveTimer = useRef<number | null>(null);
-  const idleTimer = useRef<number | null>(null);
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -50,7 +48,7 @@ export function Header({ onQuote }: Props) {
     });
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const media = window.matchMedia("(min-width: 981px)");
     const sync = () => setDesktop(media.matches);
     sync();
@@ -60,9 +58,7 @@ export function Header({ onQuote }: Props) {
 
   useEffect(() => {
     const onScroll = () => {
-      const next = window.scrollY > 18;
-      setScrolled(next);
-      if (next) setArmed(true);
+      setScrolled(window.scrollY > 18);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -112,24 +108,7 @@ export function Header({ onQuote }: Props) {
     };
   }, [desktop, open]);
 
-  useEffect(() => {
-    const armIdle = () => {
-      if (idleTimer.current) window.clearTimeout(idleTimer.current);
-      idleTimer.current = window.setTimeout(() => {
-        if (window.scrollY > 18) setArmed(true);
-      }, 2400);
-    };
-    armIdle();
-    window.addEventListener("mousemove", armIdle, { passive: true });
-    window.addEventListener("keydown", armIdle);
-    return () => {
-      window.removeEventListener("mousemove", armIdle);
-      window.removeEventListener("keydown", armIdle);
-      if (idleTimer.current) window.clearTimeout(idleTimer.current);
-    };
-  }, []);
-
-  const collapsed = desktop && !hovered && !open && (scrolled || armed);
+  const collapsed = desktop && !hovered && !open;
 
   const onEnter = () => {
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
@@ -140,7 +119,6 @@ export function Header({ onQuote }: Props) {
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
     leaveTimer.current = window.setTimeout(() => {
       setHovered(false);
-      setArmed(true);
     }, 120);
   };
 
