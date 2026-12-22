@@ -146,7 +146,7 @@ export function Footer() {
         <div className="relative mt-6 border-t border-[var(--hairline)] pt-5 md:mt-12 md:pt-6">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[0.78rem] tracking-[0.02em] text-ink/50 md:px-16 md:text-[0.8rem]">
             <span>
-              © {new Date().getFullYear()} {BUSINESS.company}
+              © 2027 {BUSINESS.company}
             </span>
             <span className="footer-piva-sep" aria-hidden="true">
               ·
