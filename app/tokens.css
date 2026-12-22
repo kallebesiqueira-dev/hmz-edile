@@ -10,7 +10,7 @@
   --hairline-light: rgba(255, 255, 255, 0.28);
   --shell: min(1280px, calc(100% - 40px));
   --nav-offset: 6.5rem;
-  --font-display: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-display: var(--font-satoshi), "Satoshi", sans-serif;
   --font-sans: var(--font-inter), "Inter", sans-serif;
 }
 

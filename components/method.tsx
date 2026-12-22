@@ -1,13 +1,17 @@
-import { METHOD } from "@/lib/content";
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 
 export function Method() {
+  const { copy } = useLanguage();
+
   return (
     <section className="section section-white" id="metodo">
       <div className="shell method-grid">
         <h2 className="section-title" data-reveal>
-          Un percorso chiaro.
+          {copy.methodTitle}
         </h2>
-        {METHOD.map((step, index) => (
+        {copy.method.map((step, index) => (
           <article
             className="method-col"
             key={step.index}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { BUSINESS, CONTACT_MESSAGE, mailtoHref, whatsappHref } from "@/lib/contact";
+import { useLanguage } from "@/components/language-provider";
+import { BUSINESS, mailtoHref, whatsappHref } from "@/lib/contact";
 
 type ContactModalProps = {
   open: boolean;
@@ -9,6 +10,8 @@ type ContactModalProps = {
 };
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
+  const { copy } = useLanguage();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -23,23 +26,20 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="contact-title" onClick={onClose}>
       <div className="dialog contact-dialog" onClick={(event) => event.stopPropagation()}>
-        <button className="dialog-close" type="button" aria-label="Chiudi contatto" onClick={onClose}>
+        <button className="dialog-close" type="button" aria-label={copy.contactClose} onClick={onClose}>
           ×
         </button>
-        <h2 id="contact-title">Parliamone.</h2>
-        <p>
-          Per un sopralluogo a {BUSINESS.area} chiama, scrivi su WhatsApp o manda una email.{" "}
-          {BUSINESS.legalName}.
-        </p>
+        <h2 id="contact-title">{copy.ctaTalk}</h2>
+        <p>{copy.contactLead}</p>
         <div className="contact-actions">
           <a href={`tel:${BUSINESS.phoneTel}`}>
-            Telefono <span>{BUSINESS.phoneDisplay}</span>
+            {copy.phone} <span>{BUSINESS.phoneDisplay}</span>
           </a>
-          <a href={whatsappHref(CONTACT_MESSAGE)} target="_blank" rel="noreferrer">
+          <a href={whatsappHref(copy.contactMessage)} target="_blank" rel="noreferrer">
             WhatsApp <span>{BUSINESS.phoneDisplay}</span>
           </a>
-          <a href={mailtoHref("Richiesta di contatto HMZ", CONTACT_MESSAGE)}>
-            Email <span>{BUSINESS.email}</span>
+          <a href={mailtoHref(copy.contactSubject, copy.contactMessage)}>
+            {copy.email} <span>{BUSINESS.email}</span>
           </a>
         </div>
       </div>

@@ -1,15 +1,10 @@
-const ITEMS = [
-  "Bagni",
-  "Appartamenti",
-  "Cartongesso",
-  "Cappotto",
-  "Finiture",
-  "Riparazioni",
-  "Milano e provincia",
-];
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 
 export function Marquee() {
-  const sequence = [...ITEMS, ...ITEMS];
+  const { copy } = useLanguage();
+  const sequence = [...copy.marquee, ...copy.marquee];
 
   return (
     <section className="marquee" aria-hidden="true">

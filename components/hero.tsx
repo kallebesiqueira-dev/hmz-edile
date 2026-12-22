@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
 
 export function Hero() {
+  const { copy } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -37,11 +39,11 @@ export function Hero() {
       <div className="hero-inner">
         <div className="hero-copy">
           <h1 className="hero-title">
-            <span>Case, bagni,</span>
-            <span>interni.</span>
-            <span>Fatti bene.</span>
+            {copy.heroLines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
           </h1>
-          <p className="hero-lead">Edilizia e finiture, seguite da vicino.</p>
+          <p className="hero-lead">{copy.heroLead}</p>
         </div>
         <div className="hero-media">
           <video
@@ -65,14 +67,14 @@ export function Hero() {
           <button
             className="play-button"
             type="button"
-            aria-label="Apri il video del cantiere"
+            aria-label={copy.heroPlay}
             onClick={() => setModalOpen(true)}
           >
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
               <path d="M7 4.5v13l11-6.5-11-6.5z" fill="currentColor" />
             </svg>
           </button>
-          <p className="hero-badge">CANTIERE / 01</p>
+          <p className="hero-badge">{copy.heroBadge}</p>
         </div>
       </div>
       {modalOpen ? (
@@ -80,14 +82,14 @@ export function Hero() {
           className="overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Video del cantiere"
+          aria-label={copy.heroVideo}
           onClick={() => setModalOpen(false)}
         >
           <div className="dialog dialog-dark" onClick={(event) => event.stopPropagation()}>
             <button
               className="dialog-close"
               type="button"
-              aria-label="Chiudi video"
+              aria-label={copy.heroCloseVideo}
               onClick={() => setModalOpen(false)}
             >
               ×

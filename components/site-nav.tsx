@@ -2,17 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { NAV_ITEMS } from "@/lib/content";
+import { ArrowUpRight } from "@/components/arrow-up-right";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLanguage } from "@/components/language-provider";
 
 type SiteNavProps = {
   onContact: () => void;
 };
 
 export function SiteNav({ onContact }: SiteNavProps) {
+  const { copy } = useLanguage();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   const close = () => setOpen(false);
+  const compact = collapsed && !hovered && !open;
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -56,36 +61,49 @@ export function SiteNav({ onContact }: SiteNavProps) {
   }, [open]);
 
   return (
-    <header className={`site-nav${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`}>
-      <div className="nav-pill">
-        <a className="nav-logo" href="#top" aria-label="HMZ, torna all'inizio">
+    <header className={`site-nav${compact ? " is-compact" : ""}${open ? " is-open" : ""}`}>
+      <div
+        className="nav-pill"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setHovered(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHovered(false);
+          }
+        }}
+      >
+        <a className="nav-logo" href="#top" aria-label={copy.navHome}>
           <Image src="/brand/hmz-logo-mark.png" alt="HMZ" width={116} height={82} priority />
         </a>
-        <span className="nav-rule" aria-hidden="true" />
-        <nav className="nav-links" aria-label="Sezioni">
-          {NAV_ITEMS.map((item) => (
+        <nav className="nav-links" aria-label={copy.navSections}>
+          {copy.navItems.map((item) => (
             <a key={item.href} className="nav-link" href={item.href}>
               <span className="nav-index">{item.index}</span>
               {item.label}
             </a>
           ))}
         </nav>
-        <button className="nav-cta nav-cta-desktop" type="button" onClick={onContact}>
-          Parliamone ↗
-        </button>
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Chiudi navigazione" : "Apri navigazione"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span />
-        </button>
+        <div className="nav-actions">
+          <LanguageSwitcher />
+          <button className="nav-cta nav-cta-desktop" type="button" onClick={onContact}>
+            {copy.cta}
+            <ArrowUpRight />
+          </button>
+          <button
+            className={`nav-toggle${open ? " is-open" : ""}`}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? copy.navClose : copy.navOpen}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span />
+          </button>
+        </div>
       </div>
       <div id="mobile-nav" className={`mobile-panel${open ? " is-open" : ""}`}>
-        {NAV_ITEMS.map((item, index) => (
+        {copy.navItems.map((item, index) => (
           <a
             key={item.href}
             className="nav-link"
@@ -97,6 +115,7 @@ export function SiteNav({ onContact }: SiteNavProps) {
             {item.label}
           </a>
         ))}
+        <LanguageSwitcher />
         <button
           className="nav-cta"
           type="button"
@@ -105,7 +124,8 @@ export function SiteNav({ onContact }: SiteNavProps) {
             onContact();
           }}
         >
-          Parliamone ↗
+          {copy.cta}
+          <ArrowUpRight />
         </button>
       </div>
     </header>

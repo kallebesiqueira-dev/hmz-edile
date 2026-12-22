@@ -1,18 +1,17 @@
-type CtaStripProps = {
-  onContact: () => void;
-};
+"use client";
 
-export function CtaStrip({ onContact }: CtaStripProps) {
+import { useLanguage } from "@/components/language-provider";
+
+export function CtaStrip() {
+  const { copy } = useLanguage();
+
   return (
     <section className="cta-strip" id="contatto">
       <div className="cta-inner">
         <h2 className="cta-title" data-reveal>
-          Hai un lavoro da fare?
+          {copy.ctaTitle}
         </h2>
         <span className="cta-line" aria-hidden="true" />
-        <button className="cta-button" type="button" data-reveal data-reveal-delay="0.08" onClick={onContact}>
-          Parliamone ↗
-        </button>
       </div>
     </section>
   );

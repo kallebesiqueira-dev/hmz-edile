@@ -1,32 +1,41 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
 import { BUSINESS } from "@/lib/contact";
-import { NAV_ITEMS } from "@/lib/content";
 
 type SiteFooterProps = {
   onContact: () => void;
 };
 
 export function SiteFooter({ onContact }: SiteFooterProps) {
+  const { copy } = useLanguage();
+
   return (
     <footer className="site-footer">
       <div className="footer-top" data-reveal>
-        <a className="footer-logo" href="#top" aria-label="HMZ Edilizia Finiture">
+        <a className="footer-logo" href="#top" aria-label={copy.footerLogo}>
           <Image
             src="/brand/hmz-logo-edilizia-finiture-white.png"
-            alt="HMZ Edilizia · Finiture"
+            alt={copy.footerLogoAlt}
             width={280}
             height={234}
           />
         </a>
         <span className="footer-rule" aria-hidden="true" />
-        <button className="footer-talk-btn" type="button" onClick={onContact}>
-          <span className="footer-talk display">Parliamone.</span>
+        <button
+          className="footer-talk-btn"
+          type="button"
+          onClick={onContact}
+          aria-haspopup="dialog"
+        >
+          <span className="footer-talk display">{copy.ctaTalk}</span>
         </button>
       </div>
       <div className="footer-line" />
       <div className="footer-bottom" data-reveal data-reveal-delay="0.08">
-        <nav className="footer-nav" aria-label="Footer">
-          {NAV_ITEMS.map((item) => (
+        <nav className="footer-nav" aria-label={copy.footerNav}>
+          {copy.navItems.map((item) => (
             <a key={item.href} href={item.href}>
               <span>{item.index}</span>
               {item.label}
@@ -37,7 +46,7 @@ export function SiteFooter({ onContact }: SiteFooterProps) {
         <div className="footer-contact">
           <div className="footer-contact-label">
             <PhoneIcon />
-            Telefono
+            {copy.phone}
           </div>
           <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
         </div>
@@ -45,7 +54,7 @@ export function SiteFooter({ onContact }: SiteFooterProps) {
         <div className="footer-contact">
           <div className="footer-contact-label">
             <MailIcon />
-            Email
+            {copy.email}
           </div>
           <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
         </div>
@@ -53,9 +62,9 @@ export function SiteFooter({ onContact }: SiteFooterProps) {
         <div className="footer-contact">
           <div className="footer-contact-label">
             <PinIcon />
-            Zona operativa
+            {copy.areaLabel}
           </div>
-          <p>{BUSINESS.area}</p>
+          <p>{copy.areaValue}</p>
         </div>
       </div>
       <p className="footer-copy">© 2026 {BUSINESS.legalName}</p>
