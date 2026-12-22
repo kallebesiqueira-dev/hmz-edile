@@ -349,8 +349,16 @@ a {
   .hero-cutout {
     display: inline-block;
     background: #faf8f3;
-    padding: 0.04em 0.32em 0.1em 0.02em;
+    padding: 0.04em 0.32em 0.1em 0;
     border-radius: 0 0.42em 0.42em 0;
+  }
+
+  .hero-copy .kicker {
+    padding-left: 0;
+  }
+
+  .hero-cta {
+    transform: translateX(14.7rem);
   }
 }
 
@@ -1267,10 +1275,6 @@ a {
   gap: 0.48rem;
 }
 
-.quote-field-nested {
-  margin-top: 0.35rem;
-}
-
 .quote-field-label,
 .quote-form legend.quote-field-label {
   display: inline-flex;
@@ -1346,7 +1350,8 @@ a {
 }
 
 .quote-field:hover input,
-.quote-field:hover textarea {
+.quote-field:hover textarea,
+.quote-field:hover .quote-select-trigger {
   border-color: rgba(23, 23, 23, 0.28);
   background: #fffdf8;
   box-shadow: 0 10px 22px rgba(23, 23, 23, 0.06);
@@ -1356,7 +1361,9 @@ a {
 .quote-form input:focus,
 .quote-form textarea:focus,
 .quote-field:focus-within input,
-.quote-field:focus-within textarea {
+.quote-field:focus-within textarea,
+.quote-select-trigger:focus-visible,
+.quote-select.is-open .quote-select-trigger {
   outline: none;
   border-color: #171717;
   background: #fff;
@@ -1366,55 +1373,109 @@ a {
   transform: translateY(-1px);
 }
 
-.quote-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.quote-select {
+  position: relative;
+  min-width: 0;
 }
 
-.quote-chip {
-  display: inline-flex;
+.quote-select-trigger {
+  display: flex;
+  width: 100%;
+  height: 3.05rem;
   align-items: center;
-  gap: 0.38rem;
+  justify-content: space-between;
+  gap: 0.6rem;
   border: 1px solid rgba(23, 23, 23, 0.1);
-  border-radius: 999px;
+  border-radius: 1rem;
   background: #fff;
-  padding: 0.5rem 0.82rem;
+  padding: 0 0.85rem 0 0.95rem;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-transform: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-align: left;
   transition:
-    background 0.22s var(--ease-silk),
     border-color 0.22s var(--ease-silk),
-    color 0.22s var(--ease-silk),
+    box-shadow 0.22s var(--ease-silk),
     transform 0.22s var(--ease-silk),
-    box-shadow 0.22s var(--ease-silk);
+    background 0.22s var(--ease-silk);
 }
 
-.quote-chip:hover,
-.quote-chip:focus-visible {
-  border-color: #171717;
+.quote-select-trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quote-select-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: rgba(23, 23, 23, 0.55);
+  transition: transform 0.22s var(--ease-silk), color 0.22s var(--ease-silk);
+}
+
+.quote-select.is-open .quote-select-chevron,
+.quote-select-trigger:hover .quote-select-chevron {
+  color: #171717;
+}
+
+.quote-select.is-open .quote-select-chevron {
+  transform: rotate(180deg);
+}
+
+.quote-select-menu {
+  position: fixed;
+  z-index: 90;
+  display: grid;
+  gap: 0.15rem;
+  overflow: auto;
+  padding: 0.4rem;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.12);
+}
+
+.quote-select-menu.is-up {
+  transform: translateY(-100%);
+}
+
+.quote-select-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  padding: 0.62rem 0.7rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-align: left;
+  transition: background 0.18s var(--ease-silk);
+}
+
+.quote-select-option:hover,
+.quote-select-option:focus-visible {
   background: #fff6cc;
-  box-shadow: 0 8px 16px rgba(23, 23, 23, 0.06);
-  transform: translateY(-1px);
+  outline: none;
 }
 
-.quote-chip.is-active,
-.quote-chip.is-active:hover,
-.quote-chip.is-active:focus-visible {
-  border-color: #171717;
+.quote-select-option.is-active {
   background: #171717;
   color: #fff;
-  box-shadow: 0 8px 18px rgba(23, 23, 23, 0.12);
 }
 
-.quote-chip.is-active::before {
+.quote-select-option.is-active::before {
   content: "";
   width: 0.36rem;
   height: 0.36rem;
+  flex: 0 0 auto;
   border-radius: 999px;
   background: #ffd000;
 }
@@ -1519,7 +1580,9 @@ a {
   .quote-field-label::before,
   .quote-form input,
   .quote-form textarea,
-  .quote-chip,
+  .quote-select-trigger,
+  .quote-select-chevron,
+  .quote-select-option,
   .quote-submit {
     animation: none;
     transition: none;
@@ -1607,6 +1670,10 @@ a {
     background: transparent;
     padding: 0;
     border-radius: 0;
+  }
+
+  .hero-cta {
+    transform: none;
   }
 
   .hero-media {

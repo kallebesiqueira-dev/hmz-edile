@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
+import { QuoteSelect } from "@/components/QuoteSelect";
 import { BUSINESS, whatsappHref } from "@/lib/contact";
 
 type Props = {
@@ -35,6 +36,7 @@ export function ContactModal({ open, onClose }: Props) {
   const [place, setPlace] = useState("");
   const [service, setService] = useState<Intervention>("Ristrutturazioni");
   const [zone, setZone] = useState<Zone>("Provincia di Milano");
+  const [openSelect, setOpenSelect] = useState<"service" | "zone" | null>(null);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -46,17 +48,25 @@ export function ContactModal({ open, onClose }: Props) {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (openSelect) {
+        setOpenSelect(null);
+        return;
+      }
+      onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose, open]);
+  }, [onClose, open, openSelect]);
 
   useEffect(() => {
-    if (!open) setSent(false);
+    if (!open) {
+      setSent(false);
+      setOpenSelect(null);
+    }
   }, [open]);
 
   const placeLabel = place.trim();
@@ -148,48 +158,34 @@ export function ContactModal({ open, onClose }: Props) {
                   autoComplete="email"
                 />
               </label>
-              <fieldset className="quote-field">
-                <legend className="quote-field-label">Tipo di intervento</legend>
-                <div className="quote-chips">
-                  {INTERVENTIONS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      className={`quote-chip ${service === item ? "is-active" : ""}`}
-                      aria-pressed={service === item}
-                      onClick={() => setService(item)}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="quote-field">
-                <legend className="quote-field-label">Zona</legend>
-                <div className="quote-chips">
-                  {ZONES.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      className={`quote-chip ${zone === item ? "is-active" : ""}`}
-                      aria-pressed={zone === item}
-                      onClick={() => setZone(item)}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-                <label className="quote-field quote-field-nested">
-                  <span className="quote-field-label">Comune o quartiere</span>
-                  <input
-                    required={zone === "Altra zona"}
-                    value={place}
-                    onChange={(event) => setPlace(event.target.value)}
-                    autoComplete="address-level2"
-                    placeholder="Es. Città Studi, Sesto San Giovanni…"
-                  />
-                </label>
-              </fieldset>
+              <div className="quote-form-row">
+                <QuoteSelect
+                  label="Tipo di intervento"
+                  value={service}
+                  options={INTERVENTIONS}
+                  open={openSelect === "service"}
+                  onOpenChange={(next) => setOpenSelect(next ? "service" : null)}
+                  onChange={setService}
+                />
+                <QuoteSelect
+                  label="Zona"
+                  value={zone}
+                  options={ZONES}
+                  open={openSelect === "zone"}
+                  onOpenChange={(next) => setOpenSelect(next ? "zone" : null)}
+                  onChange={setZone}
+                />
+              </div>
+              <label className="quote-field">
+                <span className="quote-field-label">Comune o quartiere</span>
+                <input
+                  required={zone === "Altra zona"}
+                  value={place}
+                  onChange={(event) => setPlace(event.target.value)}
+                  autoComplete="address-level2"
+                  placeholder="Es. Città Studi, Sesto San Giovanni…"
+                />
+              </label>
               <label className="quote-field">
                 <span className="quote-field-label">Raccontaci il lavoro</span>
                 <textarea rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} />
