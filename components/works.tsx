@@ -27,18 +27,30 @@ export function Works() {
     <section className="section section-black" id="lavori">
       <div className="shell">
         <div className="works-head">
-          <h2 className="works-title">Il lavoro, passo dopo passo.</h2>
-          <p className="works-kicker">/ Lavorazioni in corso</p>
+          <h2 className="works-title" data-reveal>
+            Il lavoro, passo dopo passo.
+          </h2>
+          <p className="works-kicker" data-reveal data-reveal-delay="0.08">
+            / Lavorazioni in corso
+          </p>
         </div>
         <div className="works-gallery">
-          {WORKS.map((work) => (
+          {WORKS.map((work, index) => (
             <button
               key={work.id}
-              className={`work-card ${SLOT_CLASS[work.slot]}`}
+              className={`work-card chamfer ${SLOT_CLASS[work.slot]}`}
               type="button"
+              data-reveal
+              data-reveal-delay={String(index * 0.08)}
               onClick={() => setActive(work)}
             >
-              <Image src={work.src} alt={work.alt} fill sizes="(max-width: 980px) 100vw, 40vw" />
+              <Image
+                src={work.src}
+                alt={work.alt}
+                fill
+                sizes="(max-width: 980px) 100vw, 40vw"
+                data-parallax
+              />
               <span className="work-caption">{work.caption}</span>
             </button>
           ))}

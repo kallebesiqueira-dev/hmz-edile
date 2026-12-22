@@ -9,7 +9,7 @@ type SiteFooterProps = {
 export function SiteFooter({ onContact }: SiteFooterProps) {
   return (
     <footer className="site-footer">
-      <div className="footer-top">
+      <div className="footer-top" data-reveal>
         <a className="footer-logo" href="#top" aria-label="HMZ Edilizia Finiture">
           <Image
             src="/brand/hmz-logo-edilizia-finiture-white.png"
@@ -24,7 +24,7 @@ export function SiteFooter({ onContact }: SiteFooterProps) {
         </button>
       </div>
       <div className="footer-line" />
-      <div className="footer-bottom">
+      <div className="footer-bottom" data-reveal data-reveal-delay="0.08">
         <nav className="footer-nav" aria-label="Footer">
           {NAV_ITEMS.map((item) => (
             <a key={item.href} href={item.href}>
